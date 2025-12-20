@@ -317,6 +317,124 @@ SENSOR_TYPES = {
         "state_class": "measurement",
         "enabled_default": True,
     },
+    "btw_add1operation_hour": {
+        "key": "pg60_status_26",  # Index 26 = BTW add1operation hour
+        "name": "BTW Add1 Operation Hour", 
+        "unit": "h",
+        "icon": "mdi:water-pump",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "btw_add2operation_hour": {
+        "key": "pg60_status_27",  # Index 27 = BTW add2operation hour
+        "name": "BTW Add2 Operation Hour", 
+        "unit": "h",
+        "icon": "mdi:water-pump",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "dhw_add_operation_hour": {
+        "key": "pg60_status_28",  # Index 28 = DHW add operation hour
+        "name": "DHW Add Operation Hour", 
+        "unit": "h",
+        "icon": "mdi:water-boiler",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "pump_operation_time": {
+        "key": "pg60_status_29",  # Index 29 = Pump operation time
+        "name": "Pump Operation Time", 
+        "unit": "min",
+        "icon": "mdi:pump",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "comp_operation_time": {
+        "key": "pg60_status_30",  # Index 30 = Comp operation time
+        "name": "Comp Operation Time", 
+        "unit": "min",
+        "icon": "mdi:engine",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "btw_add1operation_time": {
+        "key": "pg60_status_31",  # Index 31 = BTW add1operation time
+        "name": "BTW Add1 Operation Time", 
+        "unit": "min",
+        "icon": "mdi:water-pump",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "btw_add2operation_time": {
+        "key": "pg60_status_32",  # Index 32 = BTW add2operation time
+        "name": "BTW Add2 Operation Time", 
+        "unit": "min",
+        "icon": "mdi:water-pump",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "dhw_add_operation_time": {
+        "key": "pg60_status_33",  # Index 33 = DHW add operation time
+        "name": "DHW Add Operation Time", 
+        "unit": "min",
+        "icon": "mdi:water-boiler",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "dxpump_operation_hour": {
+        "key": "pg60_status_34",  # Index 34 = DXpump operation hour
+        "name": "DXpump Operation Hour", 
+        "unit": "h",
+        "icon": "mdi:pump-off",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "dxpump_operation_time": {
+        "key": "pg60_status_35",  # Index 35 = DXpump operation time
+        "name": "DXpump Operation Time", 
+        "unit": "min",
+        "icon": "mdi:pump-off",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "ac_current": {
+        "key": "pg60_status_36",  # Index 36 = AC current
+        "name": "AC Current", 
+        "unit": "A",
+        "icon": "mdi:current-ac",
+        "device_class": "current",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "ac_voltage": {
+        "key": "pg60_status_37",  # Index 37 = AC voltage
+        "name": "AC Voltage", 
+        "unit": "V",
+        "icon": "mdi:lightning-bolt",
+        "device_class": "voltage",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "power": {
+        "key": "pg60_status_38",  # Index 38 = Power
+        "name": "Power", 
+        "unit": "W",
+        "icon": "mdi:flash",
+        "device_class": "power",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    
     # Temperature sensors from decoded pg60_group1 data  
     "tank_temp": {
         "key": "pg60_group1_0",  # Index 0 = 56°C
