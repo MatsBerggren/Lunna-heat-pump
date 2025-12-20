@@ -203,9 +203,6 @@ SENSOR_TYPES = {
         "icon": "mdi:pipe-valve",
         "state_class": "measurement",   
     },
-        "icon": "mdi:sine-wave",
-        "state_class": "measurement",   
-    },
     "m_eev": {
         "key": "m_eev",
         "name": "Main EEV Position",
