@@ -24,12 +24,12 @@ async def async_setup_entry(
     
     switches = []
     for switch_type in SWITCH_TYPES:
-        # Lägg endast till switches som finns i data
+        # Lägg till alla definierade switches
+        switches.append(TuyaHeatpumpSwitch(coordinator, switch_type))
         if coordinator.data and switch_type in coordinator.data:
-            switches.append(TuyaHeatpumpSwitch(coordinator, switch_type))
-            _LOGGER.info("Adding switch: %s", switch_type)
+            _LOGGER.info("Adding switch with data: %s", switch_type)
         else:
-            _LOGGER.warning("Switch %s not found in device data, skipping", switch_type)
+            _LOGGER.info("Adding switch without current data: %s", switch_type)
     
     async_add_entities(switches)
 

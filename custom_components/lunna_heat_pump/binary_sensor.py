@@ -27,13 +27,13 @@ async def async_setup_entry(
     binary_sensors.append(TuyaHeatpumpOnlineSensor(coordinator))
     _LOGGER.info("Adding online status binary sensor")
     
-    # Lägg till andra binärsensorer
+    # Lägg till alla definierade binärsensorer
     for binary_sensor_type in BINARY_SENSOR_TYPES:
+        binary_sensors.append(TuyaHeatpumpBinarySensor(coordinator, binary_sensor_type))
         if coordinator.data and binary_sensor_type in coordinator.data:
-            binary_sensors.append(TuyaHeatpumpBinarySensor(coordinator, binary_sensor_type))
-            _LOGGER.info("Adding binary sensor: %s", binary_sensor_type)
+            _LOGGER.info("Adding binary sensor with data: %s", binary_sensor_type)
         else:
-            _LOGGER.warning("Binary sensor %s not found in device data, skipping", binary_sensor_type)
+            _LOGGER.info("Adding binary sensor without current data: %s", binary_sensor_type)
     
     async_add_entities(binary_sensors)
 

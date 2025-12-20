@@ -24,18 +24,22 @@ async def async_setup_entry(
     
     sensors = []
     
-    # Lägg till normala sensorer
+    _LOGGER.info("Setting up sensors. Available data keys: %s", list(coordinator.data.keys()) if coordinator.data else "No data yet")
+    
+    # Lägg till normala sensorer - visa alla definierade sensorer även om de inte har data än
     for sensor_type in SENSOR_TYPES:
         if sensor_type == 'total_energy':
             continue  # Lägg till denna separat
         elif sensor_type in ['calculated_power']:
             sensors.append(TuyaHeatpumpSensor(coordinator, sensor_type))
             _LOGGER.info("Adding calculated sensor: %s", sensor_type)
-        elif coordinator.data and sensor_type in coordinator.data:
-            sensors.append(TuyaHeatpumpSensor(coordinator, sensor_type))
-            _LOGGER.info("Adding sensor: %s", sensor_type)
         else:
-            _LOGGER.debug("Sensor %s not found in device data, skipping", sensor_type)
+            # Lägg till alla sensorer, även om de inte har data än
+            sensors.append(TuyaHeatpumpSensor(coordinator, sensor_type))
+            if coordinator.data and sensor_type in coordinator.data:
+                _LOGGER.info("Adding sensor with data: %s", sensor_type)
+            else:
+                _LOGGER.info("Adding sensor without current data (will show when available): %s", sensor_type)
     
     # Lägg till total energy-sensorn separat
     sensors.append(TuyaEnergySensor(coordinator))
@@ -47,6 +51,7 @@ async def async_setup_entry(
             if code in existing:
                 continue
             sensors.append(TuyaExtraPropertySensor(coordinator, code))
+            _LOGGER.info("Adding extra property sensor: %s", code)
 
     
     async_add_entities(sensors)

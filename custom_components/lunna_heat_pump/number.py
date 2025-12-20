@@ -24,11 +24,11 @@ async def async_setup_entry(
     
     numbers = []
     for number_type in NUMBER_TYPES:
+        numbers.append(TuyaHeatpumpNumber(coordinator, number_type))
         if coordinator.data and number_type in coordinator.data:
-            numbers.append(TuyaHeatpumpNumber(coordinator, number_type))
-            _LOGGER.info("Adding number: %s", number_type)
+            _LOGGER.info("Adding number with data: %s", number_type)
         else:
-            _LOGGER.warning("Number %s not found in device data, skipping", number_type)
+            _LOGGER.info("Adding number without current data: %s", number_type)
     
     async_add_entities(numbers)
 

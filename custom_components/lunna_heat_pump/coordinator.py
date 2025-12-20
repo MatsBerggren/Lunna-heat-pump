@@ -343,6 +343,10 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
                     'last_update': datetime.fromtimestamp(timestamp / 1000).strftime('%Y-%m-%d %H:%M:%S')
                 }
             
+            # Log all received properties for debugging
+            _LOGGER.info("Received properties from Tuya API: %s", list(data.keys()))
+            _LOGGER.debug("Full property data: %s", data)
+            
             return data
             
         except Exception as err:

@@ -24,11 +24,11 @@ async def async_setup_entry(
     
     selects = []
     for select_type in SELECT_TYPES:
+        selects.append(TuyaHeatpumpSelect(coordinator, select_type))
         if coordinator.data and select_type in coordinator.data:
-            selects.append(TuyaHeatpumpSelect(coordinator, select_type))
-            _LOGGER.info("Adding select: %s", select_type)
+            _LOGGER.info("Adding select with data: %s", select_type)
         else:
-            _LOGGER.warning("Select %s not found in device data, skipping", select_type)
+            _LOGGER.info("Adding select without current data: %s", select_type)
     
     async_add_entities(selects)
 
