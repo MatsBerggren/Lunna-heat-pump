@@ -434,6 +434,91 @@ SENSOR_TYPES = {
         "state_class": "measurement",
         "enabled_default": True,
     },
+    "heating_capacity": {
+        "key": "pg60_status_39",  # Index 39 = Heating capacity
+        "name": "Heating Capacity", 
+        "unit": "W",
+        "icon": "mdi:heating-coil",
+        "device_class": "power",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "cop": {
+        "key": "pg60_status_40",  # Index 40 = COP
+        "name": "COP", 
+        "unit": "",
+        "icon": "mdi:percent",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "water_flow": {
+        "key": "pg60_status_41",  # Index 41 = Water flow
+        "name": "Water Flow", 
+        "unit": "m³/h",
+        "icon": "mdi:waves",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "heating_zone_2_temp": {
+        "key": "pg60_status_42",  # Index 42 = Heating zone 2 temp
+        "name": "Heating Zone 2 Temperature", 
+        "unit": "°C",
+        "icon": "mdi:thermometer-lines",
+        "device_class": "temperature",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "heating_zone_3_temp": {
+        "key": "pg60_status_43",  # Index 43 = Heating zone 3 temp
+        "name": "Heating Zone 3 Temperature", 
+        "unit": "°C",
+        "icon": "mdi:thermometer-lines",
+        "device_class": "temperature",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "heating_zone_2_valve": {
+        "key": "pg60_status_44",  # Index 44 = Heating zone 2 valve
+        "name": "Heating Zone 2 Valve", 
+        "unit": "%",
+        "icon": "mdi:valve",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "heating_zone_3_valve": {
+        "key": "pg60_status_45",  # Index 45 = Heating zone 3 valve
+        "name": "Heating Zone 3 Valve", 
+        "unit": "%",
+        "icon": "mdi:valve",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "antifreeze_temperature": {
+        "key": "pg60_status_46",  # Index 46 = Antifreeze temperature
+        "name": "Antifreeze Temperature", 
+        "unit": "°C",
+        "icon": "mdi:snowflake-alert",
+        "device_class": "temperature",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "total_outlet_water_temperature": {
+        "key": "pg60_status_47",  # Index 47 = Total outlet water temperature
+        "name": "Total Outlet Water Temperature", 
+        "unit": "°C",
+        "icon": "mdi:thermometer-water",
+        "device_class": "temperature",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "main_ver": {
+        "key": "pg60_status_48",  # Index 48 = Main Ver.
+        "name": "Main Version", 
+        "unit": "",
+        "icon": "mdi:information-outline",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
     
     # Temperature sensors from decoded pg60_group1 data  
     "tank_temp": {
