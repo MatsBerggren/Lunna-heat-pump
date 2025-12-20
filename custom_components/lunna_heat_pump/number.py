@@ -115,12 +115,29 @@ class TuyaHeatpumpNumber(NumberEntity):
         else:
             _LOGGER.warning("❌ Failed to set %s to %s°C", self._number_type, value)
             
-            # Visa Home Assistant-notis till användaren
-            raise HomeAssistantError(
-                f"{NUMBER_TYPES[self._number_type]['name']} değeri değiştirilemiyor. "
-                f"Cihazınız bu ayarı değiştirmeye izin vermiyor. "
-                f"Lütfen ayarı cihaz üzerinden yapın."
-            )
+            # Visa svenskt felmeddelande baserat på inställningstyp
+            setting_name = NUMBER_TYPES[self._number_type]['name']
+            
+            if self._number_type == 'heat_settemplow':
+                error_msg = (
+                    f"Min temperatur kan inte ändras via Home Assistant. "
+                    f"Din värmepump tillåter inte fjärrstyrning av denna inställning. "
+                    f"Ändra inställningen direkt på värmepumpen."
+                )
+            elif self._number_type == 'heat_settempup': 
+                error_msg = (
+                    f"Max temperatur kan inte ändras via Home Assistant. "
+                    f"Din värmepump tillåter inte fjärrstyrning av denna inställning. "
+                    f"Ändra inställningen direkt på värmepumpen."
+                )
+            else:
+                error_msg = (
+                    f"{setting_name} kunde inte ändras. "
+                    f"Värmepumpen tillåter inte att denna inställning ändras via fjärrstyrning. "
+                    f"Prova att ändra inställningen direkt på enheten."
+                )
+            
+            raise HomeAssistantError(error_msg)
 
     @property
     def available(self) -> bool:

@@ -366,6 +366,7 @@ NUMBER_TYPES = {
         "max": 80,
         "step": 1,
         "icon": "mdi:thermometer-high",
+        "note": "May not be changeable on all heat pump models"
     },
     "heat_settemplow": {
         "key": "heat_settemplow",
@@ -375,6 +376,7 @@ NUMBER_TYPES = {
         "max": 60,
         "step": 1,
         "icon": "mdi:thermometer-low",
+        "note": "May not be changeable on all heat pump models"
     },
 }
 

@@ -94,11 +94,11 @@ class TuyaHeatpumpSelect(SelectEntity):
         else:
             _LOGGER.warning("❌ Failed to change %s to %s", self._select_type, option)
             
-            # Show Home Assistant notification to user
+            # Visa svenskt felmeddelande till användaren
             raise HomeAssistantError(
-                f"Work mode could not be changed. "
-                f"Your device does not allow changing this mode. "
-                f"Please change mode directly on the device."
+                f"Arbetsläget kunde inte ändras. "
+                f"Din värmepump tillåter inte att detta läge ändras via fjärrstyrning. " 
+                f"Ändra läget direkt på värmepumpen."
             )
 
     @property
