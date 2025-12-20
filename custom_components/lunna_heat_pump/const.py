@@ -13,7 +13,7 @@ PLATFORMS = [
     Platform.BINARY_SENSOR,
     Platform.SWITCH,
     Platform.NUMBER,
-    Platform.SELECT,  # Yeni ekledik
+    Platform.SELECT
 ]
 
 DEFAULT_SCAN_INTERVAL = 3
@@ -56,7 +56,7 @@ ERROR_TIMEOUT = "Connection timeout"
 CURRENT_USER = "MatsBerggren"
 CURRENT_TIME = "2025-05-29 14:10:10"
 
-# Sensor Types - Updated for Arçelik/Beko heat pump format
+# Sensor Types - Updated for Lunna LT-XXXX heat pump format
 SENSOR_TYPES = {
     # Direct mappable sensors from API
     "target_temp": {
@@ -85,7 +85,7 @@ SENSOR_TYPES = {
     },
     # Temperature sensors from decoded pg60_status data (mapped to Tuya app)
     "dhw_temp": {
-        "key": "pg60_status_0",  # Index 0 = 24°C = DHW temp
+        "key": "pg60_status_0",  # Index 0 = DHW temp
         "name": "DHW Temperature",
         "unit": "°C",
         "icon": "mdi:water-thermometer",
@@ -93,7 +93,7 @@ SENSOR_TYPES = {
         "state_class": "measurement",
     },
     "btw_temp": {
-        "key": "pg60_status_1",  # Index 1 = 49°C = BTW temp
+        "key": "pg60_status_1",  # Index 1 = BTW temp
         "name": "BTW Temperature", 
         "unit": "°C",
         "icon": "mdi:thermometer-water",
@@ -101,7 +101,7 @@ SENSOR_TYPES = {
         "state_class": "measurement",
     },
     "btw_inlet_temp": {
-        "key": "pg60_status_2",  # Index 2 = 49°C = BTW inlet temp  
+        "key": "pg60_status_2",  # Index 2 = BTW inlet temp  
         "name": "BTW Inlet Temperature",
         "unit": "°C",
         "icon": "mdi:thermometer-water",
@@ -109,15 +109,23 @@ SENSOR_TYPES = {
         "state_class": "measurement",
     },
     "btw_outlet_temp": {
-        "key": "pg60_status_3",  # Index 3 = 50°C = BTW outlet temp
+        "key": "pg60_status_3",  # Index 3 = BTW outlet temp
         "name": "BTW Outlet Temperature",
         "unit": "°C",
         "icon": "mdi:thermometer-water",
         "device_class": "temperature",
         "state_class": "measurement",
     },
+    "heating_coil_temp": {
+        "key": "pg60_status_4",  # Index 4 = Heating coil temp
+        "name": "Heating Coil Temperature",
+        "unit": "°C",
+        "icon": "mdi:sun",
+        "device_class": "temperature",
+        "state_class": "measurement",
+    },
     "cooling_coil_temp": {
-        "key": "pg60_status_5",  # Index 5 = 22°C = Cooling coil temp
+        "key": "pg60_status_5",  # Index 5 = Cooling coil temp
         "name": "Cooling Coil Temperature",
         "unit": "°C",
         "icon": "mdi:snowflake",
@@ -125,7 +133,7 @@ SENSOR_TYPES = {
         "state_class": "measurement",
     },
     "exhaust_coil_temp": {
-        "key": "pg60_status_6",  # Index 6 = 17°C = Exhaust coil temp
+        "key": "pg60_status_6",  # Index 6 = Exhaust coil temp
         "name": "Exhaust Coil Temperature",
         "unit": "°C",
         "icon": "mdi:fan",
@@ -133,13 +141,21 @@ SENSOR_TYPES = {
         "state_class": "measurement",
     },
     "evap_temp": {
-        "key": "pg60_status_7",  # Index 7 = 15°C = Evap temp
+        "key": "pg60_status_7",  # Index 7 = Evap temp
         "name": "Evaporator Temperature", 
         "unit": "°C",
         "icon": "mdi:snowflake-thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
     },
+    "ambient_temp": {
+        "key": "pg60_status_8",  # Index 8 = Ambient temp
+        "name": "Ambient Temperature", 
+        "unit": "°C",
+        "icon": "mdi:sun-thermometer",
+        "device_class": "temperature",
+        "state_class": "measurement",
+    },    
     # Temperature sensors from decoded pg60_group1 data  
     "tank_temp": {
         "key": "pg60_group1_0",  # Index 0 = 56°C

@@ -115,7 +115,11 @@ class TuyaHeatpumpSensor(SensorEntity):
         if data_key.startswith('pg60_'):
             return value
         
-        # Convert original API temperature values (divide by 10)
+        # heat_settemp, heat_settempup, heat_settemplow come as correct values from API (no scaling needed)
+        if data_key in ['heat_settemp', 'heat_settempup', 'heat_settemplow']:
+            return value
+        
+        # Convert other original API temperature values (divide by 10)
         if self._sensor_type in ['in_water_temp', 'out_water_temp', 'tank_temp', 'amb_temp', 
                                 'disc_temp', 'back_temp', 'tidr', 'ac_curr', 'flow_rate']:
             if isinstance(value, (int, float)):

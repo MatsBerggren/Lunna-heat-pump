@@ -76,11 +76,15 @@ class TuyaHeatpumpNumber(NumberEntity):
             
         value = self.coordinator.data[data_key]['value']
         
-        # For pg60 decoded data, use value directly. For original API data, convert
+        # For pg60 decoded data, use value directly. For original API data, convert if needed
         if data_key.startswith('pg60_'):
             return float(value) if isinstance(value, (int, float)) else None
         
-        # Konvertera värde från API till °C (dela med 10) for original API values
+        # heat_settemp, heat_settempup, heat_settemplow come as correct values from API (no scaling needed)
+        if data_key in ['heat_settemp', 'heat_settempup', 'heat_settemplow']:
+            return float(value) if isinstance(value, (int, float)) else None
+        
+        # Other values might need scaling (divide by 10)
         if isinstance(value, (int, float)):
             return value / 10.0
         
@@ -89,8 +93,15 @@ class TuyaHeatpumpNumber(NumberEntity):
 
     async def async_set_native_value(self, value: float) -> None:
         """Set new value - try to write, show error if fails."""
-        # Konvertera värde till API-format (multiplicera med 10 och gör till integer)
-        api_value = int(value * 10)
+        # Get the data key for this number type
+        data_key = NUMBER_TYPES[self._number_type]['key']
+        
+        # heat_settemp, heat_settempup, heat_settemplow use values directly (no scaling)
+        if data_key in ['heat_settemp', 'heat_settempup', 'heat_settemplow']:
+            api_value = int(value)
+        else:
+            # Other values need to be scaled up (multiply by 10)  
+            api_value = int(value * 10)
         
         _LOGGER.info("Attempting to set %s to %s°C (API value: %s)", 
                     self._number_type, value, api_value)
