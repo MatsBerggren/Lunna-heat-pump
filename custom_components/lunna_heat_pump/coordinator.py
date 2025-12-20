@@ -20,6 +20,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 
 from .const import (
     DOMAIN,
+    VERSION,
     DEFAULT_SCAN_INTERVAL,
     CONF_SCAN_INTERVAL,
     REGIONS,
@@ -38,6 +39,7 @@ from .const import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+_LOGGER.info("🔧 LUNNA HEAT PUMP v%s COORDINATOR LOADED", VERSION)
 
 def make_api_request(url: str, headers: dict, method: str = "GET", data: dict = None) -> requests.Response:
     """Make API request."""
@@ -59,7 +61,7 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
 
     def __init__(self, hass: HomeAssistant, config_entry: ConfigEntry) -> None:
         """Initialize the coordinator."""
-        _LOGGER.info("🔧 Initializing TuyaScaleDataUpdateCoordinator")
+        _LOGGER.info("🔧 Initializing Lunna Heat Pump Coordinator v%s", VERSION)
         
         scan_interval = timedelta(
             minutes=config_entry.options.get(

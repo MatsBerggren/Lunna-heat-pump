@@ -1,19 +1,19 @@
-"""The Tuya Heatpump integration."""
+"""The Lunna Heat Pump integration."""
 import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from .const import DOMAIN, PLATFORMS
+from .const import DOMAIN, PLATFORMS, VERSION
 from .coordinator import TuyaScaleDataUpdateCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
 # Test logging to verify module loads
-_LOGGER.warning("🔥 LUNNA HEAT PUMP MODULE LOADED - This should appear in logs!")
+_LOGGER.warning("🔥 LUNNA HEAT PUMP v%s MODULE LOADED - This should appear in logs!", VERSION)
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Set up Tuya Heatpump from a config entry."""
-    _LOGGER.info("🚀 Starting Lunna Heat Pump integration setup...")
+    """Set up Lunna Heat Pump from a config entry."""
+    _LOGGER.info("🚀 Starting Lunna Heat Pump v%s integration setup...", VERSION)
     _LOGGER.info("Entry ID: %s", entry.entry_id)
     _LOGGER.info("Entry data: %s", {k: "***" if "key" in k.lower() else v for k, v in entry.data.items()})
     

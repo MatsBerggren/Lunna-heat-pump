@@ -6,6 +6,8 @@ from homeassistant.const import (
 )
 
 DOMAIN = "lunna_heat_pump"
+VERSION = "2.0.0"
+
 PLATFORMS = [
     Platform.SENSOR,
     Platform.BINARY_SENSOR,
