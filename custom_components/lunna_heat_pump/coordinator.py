@@ -35,7 +35,8 @@ from .const import (
     ERROR_CONN,
     DEFAULT_NAME,
     DEFAULT_MANUFACTURER,
-    DEFAULT_MODEL
+    DEFAULT_MODEL,
+    DEFAULT_ICON,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -97,6 +98,7 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
             name=self.device_name,
             manufacturer=DEFAULT_MANUFACTURER,
             model=DEFAULT_MODEL,
+            sw_version=VERSION,
         )
         
         _LOGGER.info("✅ Coordinator initialized successfully")
@@ -144,6 +146,7 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
                     name=self.device_name,
                     manufacturer=DEFAULT_MANUFACTURER,
                     model=product_name,
+                    sw_version=VERSION,
                 )
                 return device_data
             else:

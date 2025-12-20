@@ -45,6 +45,7 @@ DEVICE_COMMAND_PATH = "/v1.0/devices/{device_id}/commands"
 DEFAULT_NAME = "Lunna Heat Pump"
 DEFAULT_MANUFACTURER = "Tuya"
 DEFAULT_MODEL = "Heat Pump"
+DEFAULT_ICON = "mdi:hvac"
 
 # Error Messages
 ERROR_AUTH = "Authentication failed"
