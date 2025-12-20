@@ -53,37 +53,112 @@ ERROR_TIMEOUT = "Connection timeout"
 CURRENT_USER = "MatsBerggren"
 CURRENT_TIME = "2025-05-29 14:10:10"
 
-# Sensor Types
+# Sensor Types - Updated for Arçelik/Beko heat pump format
 SENSOR_TYPES = {
-    "in_water_temp": {
-        "key": "in_water_temp",
-        "name": "In Water Temperature",
+    # Direct mappable sensors from API
+    "target_temp": {
+        "key": "heat_settemp",
+        "name": "Target Temperature",
         "unit": "°C",
         "icon": "mdi:thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
     },
-    "out_water_temp": {
-        "key": "out_water_temp",
-        "name": "Out Water Temperature",
+    "max_temp_setting": {
+        "key": "heat_settempup", 
+        "name": "Max Temperature Setting",
         "unit": "°C",
-        "icon": "mdi:thermometer",
+        "icon": "mdi:thermometer-high",
         "device_class": "temperature",
         "state_class": "measurement",
     },
+    "min_temp_setting": {
+        "key": "heat_settemplow",
+        "name": "Min Temperature Setting", 
+        "unit": "°C",
+        "icon": "mdi:thermometer-low",
+        "device_class": "temperature",
+        "state_class": "measurement",
+    },
+    # Temperature sensors from decoded pg60_status data (mapped to Tuya app)
+    "dhw_temp": {
+        "key": "pg60_status_0",  # Index 0 = 24°C = DHW temp
+        "name": "DHW Temperature",
+        "unit": "°C",
+        "icon": "mdi:water-thermometer",
+        "device_class": "temperature",
+        "state_class": "measurement",
+    },
+    "btw_temp": {
+        "key": "pg60_status_1",  # Index 1 = 49°C = BTW temp
+        "name": "BTW Temperature", 
+        "unit": "°C",
+        "icon": "mdi:thermometer-water",
+        "device_class": "temperature",
+        "state_class": "measurement",
+    },
+    "btw_inlet_temp": {
+        "key": "pg60_status_2",  # Index 2 = 49°C = BTW inlet temp  
+        "name": "BTW Inlet Temperature",
+        "unit": "°C",
+        "icon": "mdi:thermometer-water",
+        "device_class": "temperature",
+        "state_class": "measurement",
+    },
+    "btw_outlet_temp": {
+        "key": "pg60_status_3",  # Index 3 = 50°C = BTW outlet temp
+        "name": "BTW Outlet Temperature",
+        "unit": "°C",
+        "icon": "mdi:thermometer-water",
+        "device_class": "temperature",
+        "state_class": "measurement",
+    },
+    "cooling_coil_temp": {
+        "key": "pg60_status_5",  # Index 5 = 22°C = Cooling coil temp
+        "name": "Cooling Coil Temperature",
+        "unit": "°C",
+        "icon": "mdi:snowflake",
+        "device_class": "temperature", 
+        "state_class": "measurement",
+    },
+    "exhaust_coil_temp": {
+        "key": "pg60_status_6",  # Index 6 = 17°C = Exhaust coil temp
+        "name": "Exhaust Coil Temperature",
+        "unit": "°C",
+        "icon": "mdi:fan",
+        "device_class": "temperature",
+        "state_class": "measurement",
+    },
+    "evap_temp": {
+        "key": "pg60_status_7",  # Index 7 = 15°C = Evap temp
+        "name": "Evaporator Temperature", 
+        "unit": "°C",
+        "icon": "mdi:snowflake-thermometer",
+        "device_class": "temperature",
+        "state_class": "measurement",
+    },
+    # Temperature sensors from decoded pg60_group1 data  
     "tank_temp": {
-        "key": "tank_temp",
+        "key": "pg60_group1_0",  # Index 0 = 56°C
         "name": "Tank Temperature",
+        "unit": "°C", 
+        "icon": "mdi:water-thermometer",
+        "device_class": "temperature",
+        "state_class": "measurement",
+    },
+    "group1_temp_3": {
+        "key": "pg60_group1_3",  # Index 3 = 20°C
+        "name": "Group1 Temperature 3", 
         "unit": "°C",
         "icon": "mdi:thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
     },
-    "amb_temp": {
-        "key": "amb_temp",
-        "name": "Ambient Temperature",
+    "high_temp": {
+        "key": "pg60_group1_5",  # Index 5 = 45°C
+        "name": "High Temperature",
         "unit": "°C",
-        "icon": "mdi:thermometer",
+        "icon": "mdi:thermometer-chevron-up",
         "device_class": "temperature",
         "state_class": "measurement",
     },
@@ -119,12 +194,14 @@ SENSOR_TYPES = {
         "device_class": "temperature",
         "state_class": "temperature",   
     },
-    "comp_freq": {
-        "key": "comp_freq",
-        "name": "Compressor Frequency",
-        "unit": "Hz",
-        "icon": "mdi:cosine-wave",
-        "device_class": "Frequency",
+    "expansion_valve": {
+        "key": "pg60_status_9",  # Index 9 = 270 STP = Expansion valve
+        "name": "Expansion Valve Position",
+        "unit": "STP",
+        "icon": "mdi:pipe-valve",
+        "state_class": "measurement",   
+    },
+        "icon": "mdi:sine-wave",
         "state_class": "measurement",   
     },
     "m_eev": {
@@ -189,13 +266,19 @@ SENSOR_TYPES = {
     },
 }
 
-# Binary Sensor Types
+# Binary Sensor Types - Updated for actual API response
 BINARY_SENSOR_TYPES = {
     "fault": {
         "key": "fault",
         "name": "Fault Status",
         "device_class": "problem",
     },
+    "extra_fault": {
+        "key": "extra_fault", 
+        "name": "Extra Fault Status",
+        "device_class": "problem",
+    },
+    # Legacy sensors (kept for compatibility)
     "protect_flag": {
         "key": "protect_flag",
         "name": "Protection Status",
@@ -218,7 +301,7 @@ BINARY_SENSOR_TYPES = {
     },
     "valve": {
         "key": "valve",
-        "name": "Valve Status",
+        "name": "Valve Status", 
         "device_class": "opening",
     },
     "fault_flag": {
@@ -228,13 +311,14 @@ BINARY_SENSOR_TYPES = {
     },
 }
 
-# Switch Types
+# Switch Types - Updated for actual API response
 SWITCH_TYPES = {
     "switch": {
         "key": "switch",
         "name": "Power",
         "icon": "mdi:power",
     },
+    # Legacy switches (kept for compatibility)
     "mute": {
         "key": "mute", 
         "name": "Mute",
@@ -247,58 +331,49 @@ SWITCH_TYPES = {
     },
 }
 
-# Number Types
+# Number Types - Updated for actual API response
 NUMBER_TYPES = {
-    "cool_temp_set": {
-        "key": "cool_temp_set",
-        "name": "Cool Temperature Set",
+    "heat_settemp": {
+        "key": "heat_settemp",
+        "name": "Target Temperature",
+        "unit": "°C",
+        "min": 10,
+        "max": 60,
+        "step": 1,
         "icon": "mdi:thermometer",
-        "unit": "°C",
-        "min_value": 7.0,   # 70 / 10
-        "max_value": 25.0,  # 250 / 10
-        "step": 1.0,
     },
-    "heat_temp_set": {
-        "key": "heat_temp_set", 
-        "name": "Heat Temperature Set",
-        "icon": "mdi:thermometer",
+    "heat_settempup": {
+        "key": "heat_settempup", 
+        "name": "Max Temperature Setting",
         "unit": "°C",
-        "min_value": 25.0,  # 250 / 10
-        "max_value": 65.0,  # 650 / 10
-        "step": 1.0,
+        "min": 10,
+        "max": 80,
+        "step": 1,
+        "icon": "mdi:thermometer-high",
     },
-    "hot_water_temp_set": {
-        "key": "hot_water_temp_set",
-        "name": "Hot Water Temperature Set", 
-        "icon": "mdi:water-thermometer",
-        "unit": "°C",
-        "min_value": 25.0,  # 250 / 10
-        "max_value": 60.0,  # 600 / 10
-        "step": 1.0,
-    },
-    "auto_temp_set": {
-        "key": "auto_temp_set",
-        "name": "Auto Temperature Set",
-        "icon": "mdi:thermometer-auto",
+    "heat_settemplow": {
+        "key": "heat_settemplow",
+        "name": "Min Temperature Setting",
         "unit": "°C", 
-        "min_value": 7.0,   # 70 / 10
-        "max_value": 60.0,  # 600 / 10
-        "step": 1.0,
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "icon": "mdi:thermometer-low",
     },
 }
-# Yeni: Select Types
+
+# Select Types - Updated for actual API response  
 SELECT_TYPES = {
-    "work_mode": {
-        "key": "work_mode",
-        "icon": "mdi:air-conditioner",
-        "options": {
-            "cool": "cool",
-            "heat": "heat", 
-            "auto": "auto",
-            "hot_water": "hot_water",
-            "cool_hot_water": "cool_hot_water",
-            "heat_hot_water": "heat_hot_water",
-            "auto_dhw": "auto_dhw"
-        }
+    "mode": {
+        "key": "mode",
+        "name": "Work Mode",
+        "icon": "mdi:air-conditioner", 
+        "options": ["heat", "cool", "auto", "hot_water", "cool_hot_water", "heat_hot_water", "auto_dhw"]
+    },
+    "sample_fre_set": {
+        "key": "sample_fre_set",
+        "name": "Sample Frequency",
+        "icon": "mdi:sine-wave",
+        "options": ["0", "1", "2", "3"]  # Exempel - behöver verifieras
     }
 }

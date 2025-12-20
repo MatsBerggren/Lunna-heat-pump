@@ -34,7 +34,7 @@ from .const import (
     ERROR_CONN,
     DEFAULT_NAME,
     DEFAULT_MANUFACTURER,
-    DEFAULT_MODEL,
+    DEFAULT_MODEL
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -272,6 +272,33 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
             _LOGGER.error("Error sending command %s: %s", code, str(err))
             return False
 
+    def _decode_pg60_data(self, b64_data, property_name):
+        """Decode base64 pg60 data into individual sensor values"""
+        try:
+            import base64
+            import struct
+            
+            raw_data = base64.b64decode(b64_data)
+            decoded_values = {}
+            
+            # Decode as big-endian 32-bit integers
+            for i in range(0, min(len(raw_data), 240), 4):  # Limit to reasonable size
+                if i + 4 <= len(raw_data):
+                    index = i // 4
+                    value = struct.unpack('>I', raw_data[i:i+4])[0]  # Big-endian
+                    
+                    # Only include reasonable temperature/sensor values (0-200 range)
+                    if 0 <= value <= 200:
+                        key = f"{property_name}_{index}"
+                        decoded_values[key] = value
+                        
+            _LOGGER.debug(f"🔓 Decoded {property_name}: {decoded_values}")
+            return decoded_values
+            
+        except Exception as e:
+            _LOGGER.warning(f"⚠️ Failed to decode {property_name}: {e}")
+            return {}
+
     async def _async_update_data(self):
         """Fetch data from Tuya API."""
         try:
@@ -351,6 +378,17 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
                     'type': value_type,
                     'last_update': datetime.fromtimestamp(timestamp / 1000).strftime('%Y-%m-%d %H:%M:%S')
                 }
+                
+                # Decode pg60 data if present
+                if code.startswith("pg60_") and isinstance(value, str):
+                    decoded_values = self._decode_pg60_data(value, code)
+                    for decoded_key, decoded_value in decoded_values.items():
+                        data[decoded_key] = {
+                            'value': decoded_value,
+                            'timestamp': timestamp,
+                            'type': 'decoded_temperature',
+                            'last_update': datetime.fromtimestamp(timestamp / 1000).strftime('%Y-%m-%d %H:%M:%S')
+                        }
             
             # Log all received properties for debugging
             _LOGGER.info("Received properties from Tuya API: %s", list(data.keys()))
