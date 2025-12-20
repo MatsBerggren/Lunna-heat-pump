@@ -5,6 +5,9 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
   release:
     name: Create Release
@@ -56,37 +59,39 @@ jobs:
         fi
       
     - name: Create Release
-      uses: actions/create-release@v1
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        tag_name: ${{ github.ref }}
-        release_name: Lunna Heat Pump v${{ steps.get_version.outputs.VERSION }}
-        body: |
-          # Lunna Heat Pump v${{ steps.get_version.outputs.VERSION }}
-          
-          ${{ steps.changelog.outputs.CHANGELOG }}
-          
-          ## Installation
-          
-          ### HACS (Recommended)
-          1. Add this repository as a custom repository in HACS
-          2. Search for "Lunna Heat Pump" in HACS
-          3. Install and restart Home Assistant
-          
-          ### Manual Installation
-          1. Download the `Source code (zip)` from this release
-          2. Extract to `custom_components/lunna_heat_pump/` in your Home Assistant config directory
-          3. Restart Home Assistant
-          
-          ## Configuration
-          1. Go to Settings → Devices & Services
-          2. Click "Add Integration"
-          3. Search for "Lunna Heat Pump"
-          4. Enter your Tuya IoT credentials
-          
-          ---
-          
-          **Full Changelog**: https://github.com/${{ github.repository }}/compare/v${{ steps.get_version.outputs.VERSION }}...HEAD
-        draft: false
-        prerelease: false
+      run: |
+        # Create release notes
+        RELEASE_NOTES=$(cat << 'EOF'
+        # Lunna Heat Pump v${{ steps.get_version.outputs.VERSION }}
+        
+        ${{ steps.changelog.outputs.CHANGELOG }}
+        
+        ## Installation
+        
+        ### HACS (Recommended)
+        1. Add this repository as a custom repository in HACS
+        2. Search for "Lunna Heat Pump" in HACS
+        3. Install and restart Home Assistant
+        
+        ### Manual Installation
+        1. Download the `Source code (zip)` from this release
+        2. Extract to `custom_components/lunna_heat_pump/` in your Home Assistant config directory
+        3. Restart Home Assistant
+        
+        ## Configuration
+        1. Go to Settings → Devices & Services
+        2. Click "Add Integration"
+        3. Search for "Lunna Heat Pump"
+        4. Enter your Tuya IoT credentials
+        
+        ---
+        
+        **Full Changelog**: https://github.com/${{ github.repository }}/commits/v${{ steps.get_version.outputs.VERSION }}
+        EOF
+        )
+        
+        # Create the release
+        gh release create ${{ github.ref_name }} \
+          --title "Lunna Heat Pump v${{ steps.get_version.outputs.VERSION }}" \
+          --notes "$RELEASE_NOTES" \
+          --generate-notes
