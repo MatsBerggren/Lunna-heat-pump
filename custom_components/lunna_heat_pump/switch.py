@@ -96,9 +96,9 @@ class TuyaHeatpumpSwitch(SwitchEntity):
             
             # Visa Home Assistant-notis till användaren
             raise HomeAssistantError(
-                f"{SWITCH_TYPES[self._switch_type]['name']} açılamıyor. "
-                f"Cihazınız bu özelliği değiştirmeye izin vermiyor. "
-                f"Lütfen ayarı cihaz üzerinden yapın."
+                f"{SWITCH_TYPES[self._switch_type]['name']} kan inte aktiveras. "
+                f"Din enhet tillåter inte ändring av denna funktion. "
+                f"Vänligen ändra inställningen direkt på enheten."
             )
 
     async def async_turn_off(self, **kwargs: Any) -> None:
@@ -115,9 +115,9 @@ class TuyaHeatpumpSwitch(SwitchEntity):
             
             # Visa Home Assistant-notis till användaren
             raise HomeAssistantError(
-                f"{SWITCH_TYPES[self._switch_type]['name']} kapatılamıyor. "
-                f"Cihazınız bu özelliği değiştirmeye izin vermiyor. "
-                f"Lütfen ayarı cihaz üzerinden yapın."
+                f"{SWITCH_TYPES[self._switch_type]['name']} kan inte inaktiveras. "
+                f"Din enhet tillåter inte ändring av denna funktion. "
+                f"Vänligen ändra inställningen direkt på enheten."
             )
 
     @property
