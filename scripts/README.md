@@ -10,8 +10,8 @@ Detta är verktyg för att hantera versioner och releases för Lunna Heat Pump i
 # Testa först (dry run)
 .\scripts\update-version.ps1 -Version "2.1.0" -DryRun
 
-# Uppdatera version lokalt
-.\scripts\update-version.ps1 -Version "2.1.0"
+# Uppdatera version lokalt (utan tag)
+.\scripts\update-version.ps1 -Version "2.1.0" -NoTag
 
 # Uppdatera version och pusha till GitHub
 .\scripts\update-version.ps1 -Version "2.1.0" -Push

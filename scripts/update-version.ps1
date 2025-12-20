@@ -10,14 +10,14 @@
 .PARAMETER Version
     The new version number (e.g., "2.1.0")
 
-.PARAMETER CreateTag
-    Create a git tag for the release (default: true)
+.PARAMETER NoTag
+    Skip creating git tag (default: create tag)
 
 .PARAMETER Push
-    Push changes and tags to origin (default: false)
+    Push changes and tags to origin
 
 .PARAMETER DryRun
-    Show what would be done without making changes (default: false)
+    Show what would be done without making changes
 
 .EXAMPLE
     .\scripts\update-version.ps1 -Version "2.1.0" -Push
@@ -30,9 +30,9 @@ param(
     [Parameter(Mandatory=$true)]
     [string]$Version,
     
-    [bool]$CreateTag = $true,
-    [bool]$Push = $false,
-    [bool]$DryRun = $false
+    [switch]$NoTag,
+    [switch]$Push,
+    [switch]$DryRun
 )
 
 # Validate version format
@@ -41,7 +41,7 @@ if (-not ($Version -match '^\d+\.\d+\.\d+$')) {
     exit 1
 }
 
-$RootPath = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$RootPath = Split-Path -Parent $PSScriptRoot
 $ConstPath = Join-Path $RootPath "custom_components\lunna_heat_pump\const.py"
 $ManifestPath = Join-Path $RootPath "custom_components\lunna_heat_pump\manifest.json"
 
@@ -78,7 +78,7 @@ if ($DryRun) {
     Write-Host "Would update version from $CurrentVersion to $Version"
     Write-Host "Would update: $ConstPath"
     Write-Host "Would update: $ManifestPath"
-    if ($CreateTag) {
+    if (-not $NoTag) {
         Write-Host "Would create git tag: v$Version"
     }
     if ($Push) {
@@ -120,7 +120,7 @@ try {
     Write-Host "💾 Committing version update..." -ForegroundColor Cyan
     git commit -m "chore: bump version to $Version"
     
-    if ($CreateTag) {
+    if (-not $NoTag) {
         # Create tag
         Write-Host "🏷️  Creating tag v$Version..." -ForegroundColor Cyan
         git tag -a "v$Version" -m "Release v$Version"
@@ -130,13 +130,13 @@ try {
         # Push changes and tags
         Write-Host "🚀 Pushing to origin..." -ForegroundColor Cyan
         git push origin main
-        if ($CreateTag) {
+        if (-not $NoTag) {
             git push origin "v$Version"
         }
         Write-Host "✅ Release v$Version pushed to GitHub!" -ForegroundColor Green
     } else {
         Write-Host "💡 To push changes run: git push origin main" -ForegroundColor Yellow
-        if ($CreateTag) {
+        if (-not $NoTag) {
             Write-Host "💡 To push tag run: git push origin v$Version" -ForegroundColor Yellow
         }
     }
@@ -151,7 +151,7 @@ Write-Host "🎉 Version update complete!" -ForegroundColor Green
 Write-Host "📋 Summary:" -ForegroundColor Cyan
 Write-Host "  - Version: $CurrentVersion → $Version" 
 Write-Host "  - Files updated: const.py, manifest.json"
-if ($CreateTag) {
+if (-not $NoTag) {
     Write-Host "  - Git tag created: v$Version"
 }
 Write-Host ""
