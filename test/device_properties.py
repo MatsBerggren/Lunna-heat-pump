@@ -5,10 +5,11 @@ import requests
 import json
 
 def resolve_api_endpoint(endpoint_input):
+    # Updated regions from const.py v2.3.2
     region_map = {
-        "cn": "https://openapi.tuyacn.com",
-        "us": "https://openapi.tuyaus.com",
         "eu": "https://openapi.tuyaeu.com",
+        "us": "https://openapi.tuyaus.com",
+        "cn": "https://openapi.tuyacn.com",
         "in": "https://openapi.tuyain.com"
     }
     endpoint_input = endpoint_input.strip().lower()
@@ -26,6 +27,7 @@ def sign_request(access_id, access_key, method, path, t, token=None, body=""):
     return signature
 
 def get_token(access_id, access_key, api_endpoint):
+    # TOKEN_PATH from const.py
     path = "/v1.0/token?grant_type=1"
     url = f"{api_endpoint}{path}"
     t = str(int(time.time() * 1000))
@@ -42,6 +44,7 @@ def get_token(access_id, access_key, api_endpoint):
     return result["result"]["access_token"]
 
 def get_device_properties(access_id, access_key, api_endpoint, token, device_id):
+    # DEVICE_DATA_PATH from const.py
     path = f"/v2.0/cloud/thing/{device_id}/shadow/properties"
     url = f"{api_endpoint}{path}"
     t = str(int(time.time() * 1000))
@@ -60,6 +63,7 @@ def get_device_properties(access_id, access_key, api_endpoint, token, device_id)
     return response.json()
 
 def main():
+    print("Lunna Heat Pump - Standalone Device Properties v2.3.2")
     print("Tuya Device Properties Fetcher")
     access_id = input("ACCESS_ID: ").strip()
     access_key = input("ACCESS_KEY: ").strip()
