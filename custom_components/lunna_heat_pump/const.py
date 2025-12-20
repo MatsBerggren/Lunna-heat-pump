@@ -109,7 +109,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_2",  # Index 2 = BTW inlet temp  
         "name": "BTW Inlet Temperature",
         "unit": "°C",
-        "icon": "mdi:thermometer-water",
+        "icon": "mdi:pipe-in",
         "device_class": "temperature",
         "state_class": "measurement",
         "enabled_default": False,
@@ -118,7 +118,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_3",  # Index 3 = BTW outlet temp
         "name": "BTW Outlet Temperature",
         "unit": "°C",
-        "icon": "mdi:thermometer-water",
+        "icon": "mdi:pipe-out",
         "device_class": "temperature",
         "state_class": "measurement",
         "enabled_default": False,
@@ -127,7 +127,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_4",  # Index 4 = Heating coil temp
         "name": "Heating Coil Temperature",
         "unit": "°C",
-        "icon": "mdi:sun",
+        "icon": "mdi:radiator",
         "device_class": "temperature",
         "state_class": "measurement",
         "enabled_default": False,
@@ -136,7 +136,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_5",  # Index 5 = Cooling coil temp
         "name": "Cooling Coil Temperature",
         "unit": "°C",
-        "icon": "mdi:snowflake",
+        "icon": "mdi:air-conditioner",
         "device_class": "temperature", 
         "state_class": "measurement",
         "enabled_default": False,
@@ -145,7 +145,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_6",  # Index 6 = Exhaust coil temp
         "name": "Exhaust Coil Temperature",
         "unit": "°C",
-        "icon": "mdi:fan",
+        "icon": "mdi:pipe-leak",
         "device_class": "temperature",
         "state_class": "measurement",
         "enabled_default": False,
@@ -180,7 +180,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_10",  # Index 10 = EVI inlet temp
         "name": "EVI Inlet Temperature", 
         "unit": "°C",
-        "icon": "mdi:thermometer-water",
+        "icon": "mdi:pipe-in",
         "device_class": "temperature",
         "state_class": "measurement",
         "enabled_default": False,
@@ -232,7 +232,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_16",  # Index 16 = EVI outlet temp
         "name": "EVI Outlet Temperature", 
         "unit": "°C",
-        "icon": "mdi:thermometer-water",
+        "icon": "mdi:pipe-out",
         "device_class": "temperature",
         "state_class": "measurement",
         "enabled_default": False,
@@ -249,7 +249,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_18",  # Index 18 = Low pressure
         "name": "Low Pressure", 
         "unit": "bar",
-        "icon": "mdi:gauge",
+        "icon": "mdi:gauge-low",
         "device_class": "pressure",
         "state_class": "measurement",
         "enabled_default": True,
@@ -258,7 +258,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_19",  # Index 19 = High pressure
         "name": "High Pressure", 
         "unit": "bar",
-        "icon": "mdi:gauge",
+        "icon": "mdi:gauge-high",
         "device_class": "pressure",
         "state_class": "measurement",
         "enabled_default": True,
@@ -285,7 +285,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_22",  # Index 22 = Ground inlet temp
         "name": "Ground Inlet Temperature", 
         "unit": "°C",
-        "icon": "mdi:thermometer",
+        "icon": "mdi:thermometer-earth",
         "device_class": "temperature",
         "state_class": "measurement",
         "enabled_default": False,
@@ -294,7 +294,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_23",  # Index 23 = Ground outlet temp
         "name": "Ground Outlet Temperature", 
         "unit": "°C",
-        "icon": "mdi:thermometer",
+        "icon": "mdi:thermometer-earth",
         "device_class": "temperature",
         "state_class": "measurement",
         "enabled_default": False,
@@ -303,7 +303,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_24",  # Index 24 = Pump operation hours
         "name": "Pump Operation Hours", 
         "unit": "h",
-        "icon": "mdi:clock-outline",
+        "icon": "mdi:pump",
         "device_class": "duration",
         "state_class": "measurement",
         "enabled_default": True,
@@ -312,7 +312,7 @@ SENSOR_TYPES = {
         "key": "pg60_status_25",  # Index 25 = Compressor operation hours
         "name": "Compressor Operation Hours", 
         "unit": "h",
-        "icon": "mdi:clock-outline",
+        "icon": "mdi:engine",
         "device_class": "duration",
         "state_class": "measurement",
         "enabled_default": True,
