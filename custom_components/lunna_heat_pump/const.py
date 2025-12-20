@@ -6,7 +6,7 @@ from homeassistant.const import (
 )
 
 DOMAIN = "lunna_heat_pump"
-VERSION = "2.3.2"
+VERSION = "2.3.3"
 
 PLATFORMS = [
     Platform.SENSOR,
@@ -106,7 +106,7 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:thermometer-water",
         "device_class": "temperature",
-        "state_class": "measurement",
+        "state_class": "measurement"
     },
     "btw_outlet_temp": {
         "key": "pg60_status_3",  # Index 3 = BTW outlet temp
@@ -114,7 +114,7 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:thermometer-water",
         "device_class": "temperature",
-        "state_class": "measurement",
+        "state_class": "measurement"
     },
     "heating_coil_temp": {
         "key": "pg60_status_4",  # Index 4 = Heating coil temp
@@ -122,7 +122,7 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:sun",
         "device_class": "temperature",
-        "state_class": "measurement",
+        "state_class": "measurement"
     },
     "cooling_coil_temp": {
         "key": "pg60_status_5",  # Index 5 = Cooling coil temp
@@ -130,7 +130,7 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:snowflake",
         "device_class": "temperature", 
-        "state_class": "measurement",
+        "state_class": "measurement"
     },
     "exhaust_coil_temp": {
         "key": "pg60_status_6",  # Index 6 = Exhaust coil temp
@@ -138,7 +138,7 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:fan",
         "device_class": "temperature",
-        "state_class": "measurement",
+        "state_class": "measurement"
     },
     "evap_temp": {
         "key": "pg60_status_7",  # Index 7 = Evap temp
@@ -146,7 +146,7 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:snowflake-thermometer",
         "device_class": "temperature",
-        "state_class": "measurement",
+        "state_class": "measurement"
     },
     "ambient_temp": {
         "key": "pg60_status_8",  # Index 8 = Ambient temp
@@ -154,8 +154,54 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:sun-thermometer",
         "device_class": "temperature",
-        "state_class": "measurement",
+        "state_class": "measurement"
+
+    },
+    "evi_inlet_temp": {
+        "key": "pg60_status_10",  # Index 10 = EVI inlet temp
+        "name": "EVI Inlet Temperature", 
+        "unit": "°C",
+        "icon": "mdi:thermometer-water",
+        "device_class": "temperature",
+        "state_class": "measurement"
     },    
+    "solar_water_temp": {
+        "key": "pg60_status_11",  # Index 11 = Solar water temp
+        "name": "Solar Water Temperature", 
+        "unit": "°C",
+        "icon": "mdi:solar-power",
+        "device_class": "temperature",
+        "state_class": "measurement"
+    },    
+    "ipm_temp": {
+        "key": "pg60_status_12",  # Index 12 = IPM temp
+        "name": "IPM Temperature", 
+        "unit": "°C",
+        "icon": "mdi:chip",
+        "device_class": "temperature",
+        "state_class": "measurement"
+    },    
+    "comp_freq": {
+        "key": "pg60_status_13",  # Index 13 = Compressor frequency
+        "name": "Compressor Frequency", 
+        "unit": "Hz",
+        "icon": "mdi:engine",
+        "state_class": "measurement"
+    },    
+    "comp_current": {
+        "key": "pg60_status_14",  # Index 14 = Compressor current
+        "name": "Compressor Current", 
+        "unit": "A",
+        "icon": "mdi:current-ac",
+        "device_class": "current",
+        "state_class": "measurement"
+    },
+    "comp_type": {
+        "key": "pg60_status_15",  # Index 15 = Compressor type
+        "name": "Compressor Type", 
+        "icon": "mdi:engine-outline",
+        "state_class": "measurement"
+    }, 
     # Temperature sensors from decoded pg60_group1 data  
     "tank_temp": {
         "key": "pg60_group1_0",  # Index 0 = 56°C
@@ -219,58 +265,6 @@ SENSOR_TYPES = {
         "unit": "STP",
         "icon": "mdi:pipe-valve",
         "state_class": "measurement",   
-    },
-    "m_eev": {
-        "key": "m_eev",
-        "name": "Main EEV Position",
-        "unit": "step",
-        "icon": "mdi:pipe-valve",
-        "state_class": "measurement", 
-    },
-    "a_eev": {
-        "key": "a_eev",
-        "name": "Auxiliary EEV Position",
-        "unit": "step",
-        "icon": "mdi:pipe-valve",
-        "state_class": "measurement",  
-    },
-    "dc_fan1": {
-        "key": "dc_fan1",
-        "name": "DC Fan 1 Speed",
-        "unit": "RPM",
-        "icon": "mdi:fan-speed-1",
-        "state_class": "measurement", 
-    },
-    "dc_fan2": {
-        "key": "dc_fan2",
-        "name": "DC Fan 2 Speed",
-        "unit": "RPM",
-        "icon": "mdi:fan-speed-2",
-        "state_class": "measurement",
-    },
-    "ac_vol": {
-        "key": "ac_vol",
-        "name": "AC Voltage",
-        "unit": "V",
-        "icon": "mdi:lightning-bolt",
-        "device_class": "Voltage",
-        "state_class": "measurement", 
-    },
-    "ac_curr": {
-        "key": "ac_curr",
-        "name": "AC Current",
-        "unit": "A",
-        "icon": "mdi:current-ac",
-        "device_class": "Current",
-        "state_class": "measurement", 
-    },
-    "calculated_power": {
-        "key": "calculated_power",
-        "name": "AC Power",
-        "unit": "W",
-        "icon": "mdi:flash",
-        "device_class": "power",
-        "state_class": "measurement",
     },
     "total_energy": {
         "key": "total_energy", 
