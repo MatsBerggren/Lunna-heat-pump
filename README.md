@@ -1,13 +1,13 @@
-# Tuya Heat Pump - Home Assistant Integration
+# Lunna Heat Pump - Home Assistant Integration
 
-<img src="https://www.arcelik.com.tr/media/resize/8510551100_MDM2_LOW_2.png/2000Wx2000H/image.webp" alt="Heat Pump" width="200"/>
+<img src="https://lunnateknik.se/assets/images/products/LT1X30/lt_1x30_1.webp?width=432&height=0&scale=1" alt="Heat Pump" width="200"/>
 
  ⚠️ **Note:**  
 > This integration has only been tested with the heat pump brands listed below.  
 > If your heat pump is a different brand and the integration does not work, please run the script at the following link and share the generated file with me:  
-> [tuya_api_test.py](https://github.com/Korkuttum/tuya_heat_pump/blob/7d4303902f08a66663448902a00e3fc71efc0f4b/test/tuya_api_test.py)
+> [tuya_api_test.py](https://github.com/MatsBerggren/tuya_heat_pump/blob/7d4303902f08a66663448902a00e3fc71efc0f4b/test/tuya_api_test.py)
 ### Supported Brands
-- Arçelik (Beko, Grundig) 
+- Lunna teknik (Lunna LT-920, LT-1230, LT-1530)
 ---
 
 This project allows you to control and monitor your Tuya cloud-based heat pump device through Home Assistant.
@@ -35,7 +35,7 @@ To use this integration, you need to create a project in the Tuya IoT Platform, 
 
 ## Installation
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Korkuttum&repository=tuya_heat_pump&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MatsBerggren&repository=tuya_heat_pump&category=integration)
 
 ### Method 1: Installation via HACS (Recommended)
 
@@ -44,10 +44,10 @@ To use this integration, you need to create a project in the Tuya IoT Platform, 
 3. Click the three dots in the top right corner and select “Custom Repositories”.
 4. Add the following repository URL and select “Integration” as the category:  
    ```
-   https://github.com/Korkuttum/tuya_heat_pump
+   https://github.com/MatsBerggren/tuya_heat_pump
    ```
 5. Click “ADD”.
-6. Find "Tuya Heat Pump" in the integrations list and install it.
+6. Find "Lunna Heat Pump" in the integrations list and install it.
 7. Restart Home Assistant.
 
 Or, you can add it directly using the HACS badge above.
@@ -66,7 +66,7 @@ After installation, restart Home Assistant and follow these steps:
 
 1. Go to “Settings > Devices & Services”.
 2. Click “Add Integration”.
-3. Search for and select “Tuya Heat Pump”.
+3. Search for and select "Lunna Heat Pump".
 4. Enter your Tuya IoT Platform credentials:
     - Access ID
     - Access Secret
@@ -85,7 +85,7 @@ After installation, restart Home Assistant and follow these steps:
 
 If you find this integration helpful, consider supporting the development:
 
-[![Become a Patreon](https://img.shields.io/badge/Become_a-Patron-red.svg?style=for-the-badge&logo=patreon)](https://www.patreon.com/korkuttum)
+[![Become a Patreon](https://img.shields.io/badge/Become_a-Patron-red.svg?style=for-the-badge&logo=patreon)](https://www.patreon.com/MatsBerggren)
 
 ## License
 

@@ -1,4 +1,4 @@
-"""Constants for the Tuya Heat Pump integration."""
+"""Constants for the Lunna Heat Pump integration."""
 from datetime import timedelta
 from homeassistant.const import (
     Platform,
@@ -40,7 +40,7 @@ DEVICE_DATA_PATH = "/v2.0/cloud/thing/{device_id}/shadow/properties"
 DEVICE_COMMAND_PATH = "/v1.0/devices/{device_id}/commands"
 
 # Device Info
-DEFAULT_NAME = "Tuya Heat Pump"
+DEFAULT_NAME = "Lunna Heat Pump"
 DEFAULT_MANUFACTURER = "Tuya"
 DEFAULT_MODEL = "Heat Pump"
 
@@ -50,7 +50,7 @@ ERROR_CONN = "Failed to connect"
 ERROR_TIMEOUT = "Connection timeout"
 
 # Current values
-CURRENT_USER = "Korkuttum"
+CURRENT_USER = "MatsBerggren"
 CURRENT_TIME = "2025-05-29 14:10:10"
 
 # Sensor Types

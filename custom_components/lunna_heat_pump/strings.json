@@ -1,9 +1,9 @@
 {
-    "title": "Tuya Heat Pump",
+    "title": "Lunna Heat Pump",
     "config": {
         "step": {
             "user": {
-                "title": "Tuya Heat Pump Setup",
+                "title": "Lunna Heat Pump Setup",
                 "description": "Enter your Tuya IoT Platform credentials",
                 "data": {
                     "access_id": "Access ID",
@@ -26,7 +26,7 @@
     "options": {
         "step": {
             "init": {
-                "title": "Tuya Heat Pump Configuration",
+                "title": "Lunna Heat Pump Configuration",
                 "description": "Configure sensor refresh interval",
                 "data": {
                     "scan_interval": "Sensor Refresh Interval (minutes)"

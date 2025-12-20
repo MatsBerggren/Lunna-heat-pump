@@ -10,7 +10,7 @@
                     "scan_interval": "Sensor Refresh Interval (minutes)"
                 },
                 "description": "Enter your Tuya IoT Platform credentials and select your region",
-                "title": "Tuya Heat Pump Setup"
+                "title": "Lunna Heat Pump Setup"
             }
         },
         "error": {
@@ -29,7 +29,7 @@
                     "scan_interval": "Sensor Refresh Interval (minutes)"
                 },
                 "description": "Configure sensor refresh interval",
-                "title": "Tuya Heat Pump Configuration"
+                "title": "Lunna Heat Pump Configuration"
             }
         }
     },

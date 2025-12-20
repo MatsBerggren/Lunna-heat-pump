@@ -253,7 +253,7 @@ class TuyaExtraPropertySensor(SensorEntity):
         self._code = code
         self._attr_unique_id = f"{coordinator.device_id}_{code}"
         # Prefer device name if available
-        dev_name = getattr(coordinator, "device_name", None) or "Tuya Heat Pump"
+        dev_name = getattr(coordinator, "device_name", None) or "Lunna Heat Pump"
         self._attr_name = f"{dev_name} {code}"
         self._attr_icon = "mdi:database"
 

@@ -10,7 +10,7 @@
                     "scan_interval": "Sensör Yenileme Süresi (dakika)"
                 },
                 "description": "Tuya IoT Platform bilgilerinizi girin ve bölgenizi seçin",
-                "title": "Tuya Isı Pompası Kurulumu"
+                "title": "Lunna Isı Pompası Kurulumu"
             }
         },
         "error": {
@@ -29,7 +29,7 @@
                     "scan_interval": "Sensör Yenileme Süresi (dakika)"
                 },
                 "description": "Sensör yenileme süresini ayarlayın",
-                "title": "Tuya Isı Pompası Yapılandırması"
+                "title": "Lunna Isı Pompası Yapılandırması"
             }
         }
     },

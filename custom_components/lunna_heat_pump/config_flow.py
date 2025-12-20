@@ -71,7 +71,7 @@ async def validate_input(hass: HomeAssistant, data: dict) -> dict:
         _LOGGER.error("Validation error: %s", err)
         raise CannotConnect from err
 
-    return {"title": f"Tuya Heat Pump ({data[CONF_DEVICE_ID]})"}
+    return {"title": f"Lunna Heat Pump ({data[CONF_DEVICE_ID]})"}
 
 class TuyaScaleOptionsFlow(config_entries.OptionsFlow):
     """Handle options."""
