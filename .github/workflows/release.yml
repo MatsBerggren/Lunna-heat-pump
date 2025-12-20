@@ -1,0 +1,92 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Extract version from tag
+      id: get_version
+      run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+      
+    - name: Validate version consistency
+      run: |
+        MANIFEST_VERSION=$(grep -o '"version": "[^"]*"' custom_components/lunna_heat_pump/manifest.json | cut -d'"' -f4)
+        CONST_VERSION=$(grep -o 'VERSION = "[^"]*"' custom_components/lunna_heat_pump/const.py | cut -d'"' -f2)
+        
+        echo "Tag version: ${{ steps.get_version.outputs.VERSION }}"
+        echo "Manifest version: $MANIFEST_VERSION"
+        echo "Const version: $CONST_VERSION"
+        
+        if [ "${{ steps.get_version.outputs.VERSION }}" != "$MANIFEST_VERSION" ]; then
+          echo "ERROR: Tag version does not match manifest.json version"
+          exit 1
+        fi
+        
+        if [ "${{ steps.get_version.outputs.VERSION }}" != "$CONST_VERSION" ]; then
+          echo "ERROR: Tag version does not match const.py version"
+          exit 1
+        fi
+        
+        echo "✅ All versions are consistent"
+      
+    - name: Generate changelog
+      id: changelog
+      run: |
+        # Extract changelog since last tag
+        LAST_TAG=$(git describe --tags --abbrev=0 HEAD~1 2>/dev/null || echo "")
+        
+        if [ -n "$LAST_TAG" ]; then
+          echo "CHANGELOG<<EOF" >> $GITHUB_OUTPUT
+          echo "## Changes since $LAST_TAG" >> $GITHUB_OUTPUT
+          echo "" >> $GITHUB_OUTPUT
+          git log --pretty=format:"- %s (%h)" $LAST_TAG..HEAD >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+        else
+          echo "CHANGELOG=Initial release of Lunna Heat Pump integration v${{ steps.get_version.outputs.VERSION }}" >> $GITHUB_OUTPUT
+        fi
+      
+    - name: Create Release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: Lunna Heat Pump v${{ steps.get_version.outputs.VERSION }}
+        body: |
+          # Lunna Heat Pump v${{ steps.get_version.outputs.VERSION }}
+          
+          ${{ steps.changelog.outputs.CHANGELOG }}
+          
+          ## Installation
+          
+          ### HACS (Recommended)
+          1. Add this repository as a custom repository in HACS
+          2. Search for "Lunna Heat Pump" in HACS
+          3. Install and restart Home Assistant
+          
+          ### Manual Installation
+          1. Download the `Source code (zip)` from this release
+          2. Extract to `custom_components/lunna_heat_pump/` in your Home Assistant config directory
+          3. Restart Home Assistant
+          
+          ## Configuration
+          1. Go to Settings → Devices & Services
+          2. Click "Add Integration"
+          3. Search for "Lunna Heat Pump"
+          4. Enter your Tuya IoT credentials
+          
+          ---
+          
+          **Full Changelog**: https://github.com/${{ github.repository }}/compare/v${{ steps.get_version.outputs.VERSION }}...HEAD
+        draft: false
+        prerelease: false
