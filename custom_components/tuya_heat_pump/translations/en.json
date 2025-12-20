@@ -1,0 +1,55 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "data": {
+                    "access_id": "Access ID",
+                    "access_key": "Access Key",
+                    "device_id": "Device ID",
+                    "region": "Region",
+                    "scan_interval": "Sensor Refresh Interval (minutes)"
+                },
+                "description": "Enter your Tuya IoT Platform credentials and select your region",
+                "title": "Tuya Heat Pump Setup"
+            }
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "invalid_auth": "Invalid authentication",
+            "unknown": "Unexpected error"
+        },
+        "abort": {
+            "already_configured": "Device is already configured"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "scan_interval": "Sensor Refresh Interval (minutes)"
+                },
+                "description": "Configure sensor refresh interval",
+                "title": "Tuya Heat Pump Configuration"
+            }
+        }
+    },
+    "entity": {
+        "select": {
+            "work_mode": {
+                "name": "Work Mode",
+                "state": {
+                    "cool": "Cooling Mode",
+                    "heat": "Heating Mode",
+                    "auto": "Auto Mode",
+                    "hot_water": "DHW Mode",
+                    "cool_hot_water": "Cooling + DHW",
+                    "heat_hot_water": "Heating + DHW",
+                    "auto_dhw": "Auto + DHW"
+                }
+            }
+        }
+    }
+}
+
+
+
