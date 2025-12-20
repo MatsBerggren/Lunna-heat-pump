@@ -199,6 +199,7 @@ SENSOR_TYPES = {
     "comp_type": {
         "key": "pg60_status_15",  # Index 15 = Compressor type
         "name": "Compressor Type", 
+        "unit": "",  # No unit for compressor type (numeric identifier)
         "icon": "mdi:engine-outline",
         "state_class": "measurement"
     }, 
