@@ -2,6 +2,16 @@
 """
 Fristående test av Lunna Heat Pump integration
 Kör coordinator-logiken utan Home Assistant dependencies
+
+ANVÄNDNING:
+1. Dina credentials är redan konfigurerade nedan
+2. Kör: python test/test_standalone.py  
+3. Välj "1. Quick test" för snabb testning med fasta värden
+
+ALTERNATIV:
+- Quick test: Använder fasta credentials automatiskt
+- Real API test: Låter dig mata in credentials manuellt  
+- Mock test: Kör med simulerad data
 """
 
 import asyncio
@@ -13,6 +23,21 @@ import requests
 import json
 from datetime import datetime, timedelta
 from typing import Dict, Any, Optional
+
+# ===== FASTA TEST-VÄRDEN =====
+# ÄNDRA DESSA TILL DINA RIKTIGA VÄRDEN
+TEST_CONFIG = {
+    "access_id": "g74mt34aehe9s4pvuxvj",
+    "access_key": "ca16af18910e4617b85083ee5e967ee3", 
+    "device_id": "bf687f126e3950f592qxia",
+    "region": "EU"  # EU, US, CN, eller IN
+}
+
+# Eller sätt dem direkt här för enkel testing:
+ACCESS_ID = "g74mt34aehe9s4pvuxvj"
+ACCESS_KEY = "ca16af18910e4617b85083ee5e967ee3"
+DEVICE_ID = "bf687f126e3950f592qxia" 
+REGION = "EU"
 
 # Sätt upp logging
 logging.basicConfig(
@@ -56,6 +81,7 @@ SENSOR_TYPES = {
     "temp_sensor_5": {"key": "pg60_status_5", "name": "Temperature Sensor 5", "unit": "°C"},
     "temp_sensor_6": {"key": "pg60_status_6", "name": "Temperature Sensor 6", "unit": "°C"},
     "temp_sensor_7": {"key": "pg60_status_7", "name": "Temperature Sensor 7", "unit": "°C"},
+    "temp_sensor_8": {"key": "pg60_status_8", "name": "Temperature Sensor 8", "unit": "°C"},
     # Temperature sensors from decoded pg60_group1 data
     "tank_temp": {"key": "pg60_group1_0", "name": "Tank Temperature", "unit": "°C"},
     "group1_temp_3": {"key": "pg60_group1_3", "name": "Group1 Temperature 3", "unit": "°C"},
@@ -398,17 +424,106 @@ def simulate_sensor_values(data: Dict[str, Any]):
     logger.info(f"  🔢 Numbers: {number_count}/{len(NUMBER_TYPES)}")
     logger.info(f"  🎯 TOTAL: {total_available}/{total_possible} entities would have data")
 
+def format_timestamp(timestamp_str):
+    """Formattera tidsstämpel till läsbar form"""
+    try:
+        if isinstance(timestamp_str, (int, float)):
+            dt = datetime.fromtimestamp(timestamp_str / 1000)
+        else:
+            dt = datetime.fromisoformat(timestamp_str.replace('Z', '+00:00'))
+        
+        now = datetime.now()
+        if dt.date() == now.date():
+            return f"idag {dt.strftime('%H:%M:%S')}"
+        else:
+            return dt.strftime('%Y-%m-%d %H:%M:%S')
+    except:
+        return str(timestamp_str)
+
+def display_all_values(data, title="📋 Alla värden från API"):
+    """Visa alla värden med detaljerad formatering"""
+    print(f"\n{title}")
+    print("=" * 80)
+    
+    # Gruppera värden för bättre presentation
+    groups = {
+        "🌡️ Temperaturer": [],
+        "⚡ Energi & Effekt": [],
+        "🔧 Inställningar": [], 
+        "📊 Status & Lägen": [],
+        "🛠️ System": [],
+        "📡 pg60 Avkodade värden": []
+    }
+    
+    # Kategorisera värden
+    for key, value in data.items():
+        val = value['value']
+        val_type = value.get('type', 'unknown')
+        timestamp = value.get('last_update', 'okänd tid')
+        formatted_time = format_timestamp(timestamp)
+        
+        # Format värde baserat på typ
+        if val_type == 'Integer' and isinstance(val, (int, float)):
+            if 'temp' in key.lower() or 'tidr' in key:
+                formatted_val = f"{val}°C"
+                groups["🌡️ Temperaturer"].append((key, formatted_val, formatted_time, val_type))
+            elif 'power' in key.lower() or 'energy' in key.lower():
+                formatted_val = f"{val}W" if 'power' in key.lower() else f"{val}kWh"
+                groups["⚡ Energi & Effekt"].append((key, formatted_val, formatted_time, val_type))
+            elif 'set' in key.lower() or 'target' in key.lower():
+                formatted_val = f"{val}" + ("°C" if 'temp' in key.lower() else "")
+                groups["🔧 Inställningar"].append((key, formatted_val, formatted_time, val_type))
+            elif key.startswith('pg60_'):
+                formatted_val = f"{val}" + ("°C" if 'temp' in key.lower() or 'status' in key else "")
+                groups["📡 pg60 Avkodade värden"].append((key, formatted_val, formatted_time, val_type))
+            else:
+                groups["🛠️ System"].append((key, str(val), formatted_time, val_type))
+        elif val_type == 'Boolean':
+            formatted_val = "PÅ" if val else "AV"
+            groups["📊 Status & Lägen"].append((key, formatted_val, formatted_time, val_type))
+        elif val_type == 'Enum' or isinstance(val, str):
+            groups["📊 Status & Lägen"].append((key, str(val), formatted_time, val_type))
+        else:
+            groups["🛠️ System"].append((key, str(val), formatted_time, val_type))
+    
+    # Visa grupperade värden
+    total_values = 0
+    for group_name, items in groups.items():
+        if items:
+            print(f"\n{group_name}")
+            print("-" * 60)
+            for key, formatted_val, formatted_time, val_type in sorted(items):
+                print(f"  {key:<25} = {formatted_val:<15} | {val_type:<8} | {formatted_time}")
+            total_values += len(items)
+    
+    print(f"\n{'='*80}")
+    print(f"📊 Totalt {total_values} värden visade")
+    print(f"⏰ Uppdaterad: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+
 async def test_real_api():
     """Testa med riktiga credentials"""
     print("\n🔥 LUNNA HEAT PUMP - Real API Test")
     print("=" * 60)
     
-    # Get credentials
-    print("\nMata in dina Tuya credentials:")
-    access_id = input("ACCESS_ID: ").strip()
-    access_key = input("ACCESS_KEY: ").strip()  
-    device_id = input("DEVICE_ID: ").strip()
-    region = input("REGION (EU/US/CN/IN): ").strip()
+    # Använd fasta värden eller låt användaren mata in
+    use_fixed_values = input("\nAnvänd fasta värden från TEST_CONFIG? (y/n): ").strip().lower() == 'y'
+    
+    if use_fixed_values:
+        access_id = ACCESS_ID
+        access_key = ACCESS_KEY
+        device_id = DEVICE_ID
+        region = REGION
+        print(f"\n🔧 Använder fasta värden:")
+        print(f"  ACCESS_ID: {access_id[:8]}...")
+        print(f"  DEVICE_ID: {device_id}")
+        print(f"  REGION: {region}")
+    else:
+        # Get credentials manually
+        print("\nMata in dina Tuya credentials:")
+        access_id = input("ACCESS_ID: ").strip()
+        access_key = input("ACCESS_KEY: ").strip()  
+        device_id = input("DEVICE_ID: ").strip()
+        region = input("REGION (EU/US/CN/IN): ").strip()
     
     if not all([access_id, access_key, device_id, region]):
         print("❌ All credentials are required!")
@@ -429,10 +544,8 @@ async def test_real_api():
             print(f"📊 Total properties: {len(coordinator.data)}")
             print(f"📡 Device online: {coordinator.is_online}")
             
-            # Show all properties
-            print(f"\n📋 All properties from API:")
-            for key, value in coordinator.data.items():
-                print(f"  • {key}: {value['value']} ({value['type']}) - {value['last_update']}")
+            # Visa alla värden med detaljerad formatering
+            display_all_values(coordinator.data, "📋 Alla värden från din värmepump")
             
             # Simulate sensor processing
             simulate_sensor_values(coordinator.data)
@@ -479,33 +592,114 @@ async def test_real_api():
 
 def test_mock_data():
     """Testa med mock data"""
-    print("\n🧪 Testing with mock data...")
+    print("\n🧪 LUNNA HEAT PUMP - Mock Data Test")
+    print("=" * 60)
     
+    # Skapa realistiska mock-värden
+    now_timestamp = int(time.time() * 1000)
     mock_data = {
-        'ac_vol': {'value': 230, 'timestamp': int(time.time() * 1000), 'type': 'Integer'},
-        'ac_curr': {'value': 45, 'timestamp': int(time.time() * 1000), 'type': 'Integer'},  # 4.5A after /10
-        'in_water_temp': {'value': 450, 'timestamp': int(time.time() * 1000), 'type': 'Integer'},  # 45.0°C
-        'out_water_temp': {'value': 420, 'timestamp': int(time.time() * 1000), 'type': 'Integer'}, # 42.0°C  
-        'tank_temp': {'value': 550, 'timestamp': int(time.time() * 1000), 'type': 'Integer'}, # 55.0°C
-        'switch': {'value': True, 'timestamp': int(time.time() * 1000), 'type': 'Boolean'},
-        'fault': {'value': False, 'timestamp': int(time.time() * 1000), 'type': 'Boolean'}
+        # Temperaturer
+        'tidr': {'value': 22, 'last_update': now_timestamp, 'type': 'Integer'},  # Inomhustemperatur
+        'tank_temp': {'value': 55, 'last_update': now_timestamp - 30000, 'type': 'Integer'}, 
+        'heat_settemp': {'value': 21, 'last_update': now_timestamp - 60000, 'type': 'Integer'},
+        'heat_settempup': {'value': 25, 'last_update': now_timestamp, 'type': 'Integer'},
+        'heat_settemplow': {'value': 18, 'last_update': now_timestamp, 'type': 'Integer'},
+        
+        # Elektriska värden  
+        'ac_vol': {'value': 230, 'last_update': now_timestamp - 5000, 'type': 'Integer'},
+        'ac_curr': {'value': 45, 'last_update': now_timestamp - 5000, 'type': 'Integer'},  # 4.5A efter /10
+        
+        # Status och lägen
+        'switch': {'value': True, 'last_update': now_timestamp - 120000, 'type': 'Boolean'},
+        'mode': {'value': 'heat', 'last_update': now_timestamp - 300000, 'type': 'Enum'},
+        'fault': {'value': False, 'last_update': now_timestamp, 'type': 'Boolean'},
+        
+        # pg60 mock data
+        'pg60_status_0': {'value': 23, 'last_update': now_timestamp, 'type': 'Integer'},  # Temp sensor 1
+        'pg60_status_1': {'value': 45, 'last_update': now_timestamp, 'type': 'Integer'},  # Temp sensor 2  
+        'pg60_status_9': {'value': 35, 'last_update': now_timestamp, 'type': 'Integer'},  # Kompressor freq
     }
     
-    print(f"Mock data created with {len(mock_data)} properties")
+    print(f"\n🎭 Skapade mock-data med {len(mock_data)} egenskaper")
+    
+    # Visa mock-data med samma format som riktiga data
+    display_all_values(mock_data, "🧪 Mock Data - Simulerade värden")
+    
+    # Kör sensor-simulering
+    print(f"\n🔄 Simulerar sensor-processing...")
     simulate_sensor_values(mock_data)
+
+async def quick_test():
+    """Snabb test med fasta credentials - perfekt för utveckling"""
+    print("\n⚡ LUNNA HEAT PUMP - Quick Test (Fixed Credentials)")
+    print("=" * 60)
+    
+    # Kontrollera att credentials är satta
+    if ACCESS_ID == "ditt_access_id_här":
+        print("❌ Du måste sätta dina riktiga credentials i TEST_CONFIG först!")
+        print("\n📝 Editera följande variabler längst upp i filen:")
+        print("ACCESS_ID = 'din_riktiga_access_id'")
+        print("ACCESS_KEY = 'din_riktiga_access_key'")
+        print("DEVICE_ID = 'din_riktiga_device_id'")
+        return
+    
+    print(f"🔧 Använder fasta credentials:")
+    print(f"  ACCESS_ID: {ACCESS_ID[:8]}...")
+    print(f"  DEVICE_ID: {DEVICE_ID}")
+    print(f"  REGION: {REGION}")
+    
+    try:
+        # Create coordinator
+        coordinator = SimpleTuyaCoordinator(ACCESS_ID, ACCESS_KEY, DEVICE_ID, REGION)
+        
+        # Get device info
+        await coordinator.get_device_info()
+        
+        # Fetch data
+        await coordinator.async_refresh()
+        
+        if coordinator.data:
+            print(f"\n🎉 SUCCESS! Heat pump data received:")
+            print(f"📊 Total properties: {len(coordinator.data)}")
+            print(f"📡 Device online: {coordinator.is_online}")
+            
+            # Decode pg60 first if available  
+            if "pg60" in coordinator.data:
+                print(f"\n🔧 Decoding pg60 data...")
+                coordinator._decode_pg60_data()
+                pg60_count = len([k for k in coordinator.data.keys() if k.startswith("pg60_")])
+                print(f"  • Decoded {pg60_count} pg60 values")
+            
+            # Visa alla värden med detaljerad formatering
+            display_all_values(coordinator.data, "⚡ Quick Test - Alla aktuella värden")
+            
+        else:
+            print("❌ No data received from heat pump")
+            
+    except Exception as e:
+        print(f"❌ Error during quick test: {e}")
+        logger.exception("Quick test failed")
 
 async def main():
     """Huvudfunktion"""
     print("🚀 LUNNA HEAT PUMP - Standalone Integration Test")
     print("=" * 60)
     
-    choice = input("\nVälj test:\n1. Test med riktiga API credentials\n2. Test med mock data\n3. Båda\nVal (1-3): ").strip()
+    choice = input("\nVälj test:\n1. Quick test (fasta credentials)\n2. Test med riktiga API credentials\n3. Test med mock data\n4. Alla tester\nVal (1-4): ").strip()
     
-    if choice in ['2', '3']:
-        test_mock_data()
-        
-    if choice in ['1', '3']:
+    if choice == '1':
+        await quick_test()
+    elif choice == '2':
         await test_real_api()
+    elif choice == '3':
+        test_mock_data()
+    elif choice == '4':
+        await quick_test()
+        await test_real_api()
+        test_mock_data()
+    else:
+        print("❌ Ogiltigt val")
+        return
     
     print(f"\n🎉 Test completed!")
     input("\nTryck ENTER för att avsluta...")

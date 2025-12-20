@@ -1,0 +1,52 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "data": {
+                    "access_id": "Access ID",
+                    "access_key": "Access Key",
+                    "device_id": "Enhets-ID",
+                    "region": "Region",
+                    "scan_interval": "Sensoruppdateringsintervall (minuter)"
+                },
+                "description": "Ange dina Tuya IoT Platform-uppgifter och välj din region",
+                "title": "Lunna Värmepump Inställning"
+            }
+        },
+        "error": {
+            "cannot_connect": "Kunde inte ansluta",
+            "invalid_auth": "Ogiltig autentisering",
+            "unknown": "Oväntat fel"
+        },
+        "abort": {
+            "already_configured": "Enheten är redan konfigurerad"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "scan_interval": "Sensoruppdateringsintervall (minuter)"
+                },
+                "description": "Konfigurera sensoruppdateringsintervall",
+                "title": "Lunna Värmepump Konfiguration"
+            }
+        }
+    },
+    "entity": {
+        "select": {
+            "work_mode": {
+                "name": "Arbetsläge",
+                "state": {
+                    "cool": "Kylläge",
+                    "heat": "Värmeläge", 
+                    "auto": "Automatiskt läge",
+                    "hot_water": "Varmvatten",
+                    "cool_hot_water": "Kylning + Varmvatten",
+                    "heat_hot_water": "Värme + Varmvatten",
+                    "auto_dhw": "Auto + Varmvatten"
+                }
+            }
+        }
+    }
+}

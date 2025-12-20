@@ -4,7 +4,7 @@
         "step": {
             "user": {
                 "title": "Lunna Heat Pump Setup",
-                "description": "Enter your Tuya IoT Platform credentials",
+                "description": "Enter your Tuya IoT Platform credentials and select your region",
                 "data": {
                     "access_id": "Access ID",
                     "access_key": "Access Key",
@@ -26,10 +26,26 @@
     "options": {
         "step": {
             "init": {
-                "title": "Lunna Heat Pump Configuration",
+                "title": "Lunna Heat Pump Configuration", 
                 "description": "Configure sensor refresh interval",
                 "data": {
                     "scan_interval": "Sensor Refresh Interval (minutes)"
+                }
+            }
+        }
+    },
+    "entity": {
+        "select": {
+            "work_mode": {
+                "name": "Work Mode",
+                "state": {
+                    "cool": "Cooling Mode",
+                    "heat": "Heating Mode",
+                    "auto": "Auto Mode",
+                    "hot_water": "DHW Mode",
+                    "cool_hot_water": "Cooling + DHW",
+                    "heat_hot_water": "Heating + DHW",
+                    "auto_dhw": "Auto + DHW"
                 }
             }
         }
