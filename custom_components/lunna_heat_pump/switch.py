@@ -64,10 +64,13 @@ class TuyaHeatpumpSwitch(SwitchEntity):
     @property
     def is_on(self) -> bool | None:
         """Return true if switch is on."""
-        if not self.coordinator.data or self._switch_type not in self.coordinator.data:
+        # Get the actual key to look for in coordinator data
+        data_key = SWITCH_TYPES[self._switch_type]['key']
+        
+        if not self.coordinator.data or data_key not in self.coordinator.data:
             return None
             
-        value = self.coordinator.data[self._switch_type]['value']
+        value = self.coordinator.data[data_key]['value']
         
         # Konvertera värde till boolean
         if isinstance(value, bool):

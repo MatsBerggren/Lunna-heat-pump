@@ -68,12 +68,19 @@ class TuyaHeatpumpNumber(NumberEntity):
     @property
     def native_value(self) -> float | None:
         """Return the current value."""
-        if not self.coordinator.data or self._number_type not in self.coordinator.data:
+        # Get the actual key to look for in coordinator data
+        data_key = NUMBER_TYPES[self._number_type]['key']
+        
+        if not self.coordinator.data or data_key not in self.coordinator.data:
             return None
             
-        value = self.coordinator.data[self._number_type]['value']
+        value = self.coordinator.data[data_key]['value']
         
-        # Konvertera värde från API till °C (dela med 10)
+        # For pg60 decoded data, use value directly. For original API data, convert
+        if data_key.startswith('pg60_'):
+            return float(value) if isinstance(value, (int, float)) else None
+        
+        # Konvertera värde från API till °C (dela med 10) for original API values
         if isinstance(value, (int, float)):
             return value / 10.0
         

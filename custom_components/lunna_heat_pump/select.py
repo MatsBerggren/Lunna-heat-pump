@@ -68,10 +68,13 @@ class TuyaHeatpumpSelect(SelectEntity):
     @property
     def current_option(self) -> str | None:
         """Return the current selected option."""
-        if not self.coordinator.data or self._select_type not in self.coordinator.data:
+        # Get the actual key to look for in coordinator data
+        data_key = SELECT_TYPES[self._select_type]['key']
+        
+        if not self.coordinator.data or data_key not in self.coordinator.data:
             return None
             
-        value = self.coordinator.data[self._select_type]['value']
+        value = self.coordinator.data[data_key]['value']
         if isinstance(value, str):
             return value
         

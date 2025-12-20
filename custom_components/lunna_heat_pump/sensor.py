@@ -92,14 +92,22 @@ class TuyaHeatpumpSensor(SensorEntity):
             _LOGGER.debug("Calculated power sensor: %s = %s", self._sensor_type, value)
             return value
             
-        if not self.coordinator.data or self._sensor_type not in self.coordinator.data:
-            _LOGGER.debug("No data for sensor: %s (available keys: %s)", 
-                         self._sensor_type, list(self.coordinator.data.keys()) if self.coordinator.data else "No data")
+        # Get the actual key to look for in coordinator data
+        data_key = SENSOR_TYPES[self._sensor_type]['key']
+        
+        if not self.coordinator.data or data_key not in self.coordinator.data:
+            _LOGGER.debug("No data for sensor: %s (key: %s, available keys: %s)", 
+                         self._sensor_type, data_key, list(self.coordinator.data.keys()) if self.coordinator.data else "No data")
             return None
             
-        value = self.coordinator.data[self._sensor_type]['value']
-        _LOGGER.debug("Sensor %s raw value: %s", self._sensor_type, value)
+        value = self.coordinator.data[data_key]['value']
+        _LOGGER.debug("Sensor %s (key: %s) raw value: %s", self._sensor_type, data_key, value)
         
+        # For pg60 decoded data, use value directly. For original API data, convert
+        if data_key.startswith('pg60_'):
+            return value
+        
+        # Convert original API temperature values (divide by 10)
         if self._sensor_type in ['in_water_temp', 'out_water_temp', 'tank_temp', 'amb_temp', 
                                 'disc_temp', 'back_temp', 'tidr', 'ac_curr', 'flow_rate']:
             if isinstance(value, (int, float)):
