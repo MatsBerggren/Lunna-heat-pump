@@ -84,6 +84,7 @@ class TuyaHeatpumpSensor(SensorEntity):
         self._attr_icon = SENSOR_TYPES[sensor_type].get('icon')
         self._attr_device_class = SENSOR_TYPES[sensor_type].get('device_class')
         self._attr_state_class = SENSOR_TYPES[sensor_type].get('state_class')
+        self._attr_entity_registry_enabled_default = SENSOR_TYPES[sensor_type].get('enabled_default', True)
         self._attr_has_entity_name = True
         self._attr_device_info = coordinator.device_info
 

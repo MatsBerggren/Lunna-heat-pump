@@ -66,6 +66,7 @@ SENSOR_TYPES = {
         "icon": "mdi:thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
+        "enabled_default": True,
     },
     "max_temp_setting": {
         "key": "heat_settempup", 
@@ -74,6 +75,7 @@ SENSOR_TYPES = {
         "icon": "mdi:thermometer-high",
         "device_class": "temperature",
         "state_class": "measurement",
+        "enabled_default": True,
     },
     "min_temp_setting": {
         "key": "heat_settemplow",
@@ -82,6 +84,7 @@ SENSOR_TYPES = {
         "icon": "mdi:thermometer-low",
         "device_class": "temperature",
         "state_class": "measurement",
+        "enabled_default": True,
     },
     # Temperature sensors from decoded pg60_status data (mapped to Tuya app)
     "dhw_temp": {
@@ -91,6 +94,7 @@ SENSOR_TYPES = {
         "icon": "mdi:water-thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
+        "enabled_default": True,
     },
     "btw_temp": {
         "key": "pg60_status_1",  # Index 1 = BTW temp
@@ -99,6 +103,7 @@ SENSOR_TYPES = {
         "icon": "mdi:thermometer-water",
         "device_class": "temperature",
         "state_class": "measurement",
+        "enabled_default": True,
     },
     "btw_inlet_temp": {
         "key": "pg60_status_2",  # Index 2 = BTW inlet temp  
@@ -106,7 +111,8 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:thermometer-water",
         "device_class": "temperature",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },
     "btw_outlet_temp": {
         "key": "pg60_status_3",  # Index 3 = BTW outlet temp
@@ -114,7 +120,8 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:thermometer-water",
         "device_class": "temperature",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },
     "heating_coil_temp": {
         "key": "pg60_status_4",  # Index 4 = Heating coil temp
@@ -122,7 +129,8 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:sun",
         "device_class": "temperature",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },
     "cooling_coil_temp": {
         "key": "pg60_status_5",  # Index 5 = Cooling coil temp
@@ -130,7 +138,8 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:snowflake",
         "device_class": "temperature", 
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },
     "exhaust_coil_temp": {
         "key": "pg60_status_6",  # Index 6 = Exhaust coil temp
@@ -138,7 +147,8 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:fan",
         "device_class": "temperature",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },
     "evap_temp": {
         "key": "pg60_status_7",  # Index 7 = Evap temp
@@ -146,7 +156,8 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:snowflake-thermometer",
         "device_class": "temperature",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },
     "ambient_temp": {
         "key": "pg60_status_8",  # Index 8 = Ambient temp
@@ -154,8 +165,16 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:sun-thermometer",
         "device_class": "temperature",
-        "state_class": "measurement"
-
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "expansion_valve": {
+        "key": "pg60_status_9",  # Index 9 = Expansion valve
+        "name": "Expansion Valve Position",
+        "unit": "STP",
+        "icon": "mdi:pipe-valve",
+        "state_class": "measurement",
+        "enabled_default": True,
     },
     "evi_inlet_temp": {
         "key": "pg60_status_10",  # Index 10 = EVI inlet temp
@@ -163,7 +182,8 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:thermometer-water",
         "device_class": "temperature",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },    
     "solar_water_temp": {
         "key": "pg60_status_11",  # Index 11 = Solar water temp
@@ -171,7 +191,8 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:solar-power",
         "device_class": "temperature",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },    
     "ipm_temp": {
         "key": "pg60_status_12",  # Index 12 = IPM temp
@@ -179,14 +200,16 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:chip",
         "device_class": "temperature",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },    
     "comp_freq": {
         "key": "pg60_status_13",  # Index 13 = Compressor frequency
         "name": "Compressor Frequency", 
         "unit": "Hz",
         "icon": "mdi:engine",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": True,
     },    
     "comp_current": {
         "key": "pg60_status_14",  # Index 14 = Compressor current
@@ -194,15 +217,106 @@ SENSOR_TYPES = {
         "unit": "A",
         "icon": "mdi:current-ac",
         "device_class": "current",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": True,
     },
     "comp_type": {
         "key": "pg60_status_15",  # Index 15 = Compressor type
         "name": "Compressor Type", 
         "unit": "",  # No unit for compressor type (numeric identifier)
         "icon": "mdi:engine-outline",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     }, 
+    "evi_outlet_temp": {
+        "key": "pg60_status_16",  # Index 16 = EVI outlet temp
+        "name": "EVI Outlet Temperature", 
+        "unit": "°C",
+        "icon": "mdi:thermometer-water",
+        "device_class": "temperature",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "evi_valve": {
+        "key": "pg60_status_17",  # Index 17 = EVI valve position
+        "name": "EVI Valve Position", 
+        "unit": "",
+        "icon": "mdi:pipe-valve",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "l_preassure": {
+        "key": "pg60_status_18",  # Index 18 = Low pressure
+        "name": "Low Pressure", 
+        "unit": "bar",
+        "icon": "mdi:gauge",
+        "device_class": "pressure",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "h_preassure": {
+        "key": "pg60_status_19",  # Index 19 = High pressure
+        "name": "High Pressure", 
+        "unit": "bar",
+        "icon": "mdi:gauge",
+        "device_class": "pressure",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "l_temp": {
+        "key": "pg60_status_20",  # Index 20 = Low temp
+        "name": "Low Temperature", 
+        "unit": "°C",
+        "icon": "mdi:thermometer",
+        "device_class": "temperature",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "h_temp": {
+        "key": "pg60_status_21",  # Index 21 = High temp
+        "name": "High Temperature", 
+        "unit": "°C",
+        "icon": "mdi:thermometer",
+        "device_class": "temperature",
+        "state_class": "measurement",
+        "enabled_default": False,
+    },
+    "ground_in_temp": {
+        "enabled_default": False,
+        "key": "pg60_status_22",  # Index 22 = Ground inlet temp
+        "name": "Ground Inlet Temperature", 
+        "unit": "°C",
+        "icon": "mdi:thermometer",
+        "device_class": "temperature",
+        "state_class": "measurement"
+    },
+    "ground_out_temp": {
+        "enabled_default": False,
+        "key": "pg60_status_23",  # Index 23 = Ground outlet temp
+        "name": "Ground Outlet Temperature", 
+        "unit": "°C",
+        "icon": "mdi:thermometer",
+        "device_class": "temperature",
+        "state_class": "measurement"
+    },
+    "pump_operation_hour": {
+        "key": "pg60_status_24",  # Index 24 = Pump operation hours
+        "name": "Pump Operation Hours", 
+        "unit": "h",
+        "icon": "mdi:clock-outline",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
+    "comp_operation_hour": {
+        "key": "pg60_status_25",  # Index 25 = Compressor operation hours
+        "name": "Compressor Operation Hours", 
+        "unit": "h",
+        "icon": "mdi:clock-outline",
+        "device_class": "duration",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
     # Temperature sensors from decoded pg60_group1 data  
     "tank_temp": {
         "key": "pg60_group1_0",  # Index 0 = 56°C
@@ -211,6 +325,7 @@ SENSOR_TYPES = {
         "icon": "mdi:water-thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
+        "enabled_default": True,
     },
     "group1_temp_3": {
         "key": "pg60_group1_3",  # Index 3 = 20°C
@@ -219,6 +334,7 @@ SENSOR_TYPES = {
         "icon": "mdi:thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
+        "enabled_default": False,
     },
     "high_temp": {
         "key": "pg60_group1_5",  # Index 5 = 45°C
@@ -227,54 +343,8 @@ SENSOR_TYPES = {
         "icon": "mdi:thermometer-chevron-up",
         "device_class": "temperature",
         "state_class": "measurement",
-    },
-    "disc_temp": {
-        "key": "disc_temp",
-        "name": "Disc Temperature",
-        "unit": "°C",
-        "icon": "mdi:thermometer",
-        "device_class": "temperature",
-        "state_class": "measurement",
-    },
-    "back_temp": {
-        "key": "back_temp",
-        "name": "Back Temperature",
-        "unit": "°C",
-        "icon": "mdi:thermometer",
-        "device_class": "temperature",
-        "state_class": "measurement",
-    },
-    "flow_rate": {
-        "key": "flow_rate",
-        "name": "Water Flow Rate",
-        "unit": "m³/H",
-        "icon": "mdi:gauge",
-        "device_class": "pressure",
-        "state_class": "measurement"
-    },
-    "tidr": {
-        "key": "tidr",
-        "name": "Indoor Temperature",
-        "unit": "°C",
-        "icon": "mdi:thermometer",
-        "device_class": "temperature",
-        "state_class": "measurement",   
-    },
-    "expansion_valve": {
-        "key": "pg60_status_9",  # Index 9 = 270 STP = Expansion valve
-        "name": "Expansion Valve Position",
-        "unit": "STP",
-        "icon": "mdi:pipe-valve",
-        "state_class": "measurement",   
-    },
-    "total_energy": {
-        "key": "total_energy", 
-        "name": "AC Total Energy",
-        "unit": "Wh",
-        "icon": "mdi:chart-line",
-        "device_class": "energy",
-        "state_class": "total_increasing",
-    },
+        "enabled_default": False,
+    }
 }
 
 # Binary Sensor Types - Updated for actual API response
