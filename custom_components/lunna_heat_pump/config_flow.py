@@ -10,7 +10,7 @@ from homeassistant.data_entry_flow import FlowResult
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import selector
 
-from .const import (, CONF_INCLUDE_ALL_PROPERTIES, DEFAULT_INCLUDE_ALL_PROPERTIES
+from .const import (
     DOMAIN,
     CONF_ACCESS_ID,
     CONF_ACCESS_KEY,
@@ -19,7 +19,9 @@ from .const import (, CONF_INCLUDE_ALL_PROPERTIES, DEFAULT_INCLUDE_ALL_PROPERTIE
     CONF_SCAN_INTERVAL,
     DEFAULT_SCAN_INTERVAL,
     REGIONS,
-    DEFAULT_REGION,
+    DEFAULT_REGION, 
+    CONF_INCLUDE_ALL_PROPERTIES, 
+    DEFAULT_INCLUDE_ALL_PROPERTIES
 )
 from .coordinator import TuyaScaleDataUpdateCoordinator
 
