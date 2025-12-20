@@ -26,6 +26,11 @@ async def async_setup_entry(
     
     _LOGGER.info("Setting up sensors. Available data keys: %s", list(coordinator.data.keys()) if coordinator.data else "No data yet")
     
+    # Log pg60 decoded keys specifically
+    if coordinator.data:
+        pg60_keys = [k for k in coordinator.data.keys() if k.startswith('pg60_')]
+        _LOGGER.info("Available pg60 decoded keys: %s", pg60_keys[:10])  # Show first 10 to avoid spam
+    
     # Lägg till normala sensorer - visa alla definierade sensorer även om de inte har data än
     for sensor_type in SENSOR_TYPES:
         if sensor_type == 'total_energy':
@@ -34,10 +39,15 @@ async def async_setup_entry(
             sensors.append(TuyaHeatpumpSensor(coordinator, sensor_type))
             _LOGGER.info("Adding calculated sensor: %s", sensor_type)
         else:
+            # Get the key this sensor will look for
+            sensor_key = SENSOR_TYPES[sensor_type]['key']
             # Lägg till alla sensorer, även om de inte har data än
             sensors.append(TuyaHeatpumpSensor(coordinator, sensor_type))
-            if coordinator.data and sensor_type in coordinator.data:
-                _LOGGER.info("Adding sensor with data: %s", sensor_type)
+            if coordinator.data and sensor_key in coordinator.data:
+                _LOGGER.info("Adding sensor with data: %s (key: %s)", sensor_type, sensor_key)
+            else:
+                _LOGGER.info("Adding sensor without data: %s (key: %s, key exists: %s)", 
+                           sensor_type, sensor_key, sensor_key in coordinator.data if coordinator.data else False)
             else:
                 _LOGGER.info("Adding sensor without current data (will show when available): %s", sensor_type)
     

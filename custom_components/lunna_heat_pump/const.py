@@ -195,7 +195,7 @@ SENSOR_TYPES = {
         "unit": "°C",
         "icon": "mdi:thermometer",
         "device_class": "temperature",
-        "state_class": "temperature",   
+        "state_class": "measurement",   
     },
     "expansion_valve": {
         "key": "pg60_status_9",  # Index 9 = 270 STP = Expansion valve

@@ -396,7 +396,10 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
                         }
             
             # Log all received properties for debugging
-            _LOGGER.info("Received properties from Tuya API: %s", list(data.keys()))
+            pg60_decoded_keys = [k for k in data.keys() if k.startswith('pg60_') and '_' in k]
+            _LOGGER.info("Received properties from Tuya API: %s total, %s pg60 decoded", 
+                        len(data.keys()), len(pg60_decoded_keys))
+            _LOGGER.info("Available pg60 decoded keys: %s", pg60_decoded_keys[:5])  # Show first 5
             _LOGGER.debug("Full property data: %s", data)
             
             return data

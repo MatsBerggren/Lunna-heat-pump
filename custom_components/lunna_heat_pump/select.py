@@ -54,8 +54,8 @@ class TuyaHeatpumpSelect(SelectEntity):
         # Translation key är redan satt, name behövs inte
         self._attr_icon = SELECT_TYPES[select_type].get('icon')
         
-        # Options'ları API'den gelen değerler olarak bırak
-        self._attr_options = list(SELECT_TYPES[select_type]['options'].keys())
+        # Set options from SELECT_TYPES definition
+        self._attr_options = SELECT_TYPES[select_type]['options']
         
         # Enhetsinfo
         self._attr_device_info = coordinator.device_info
@@ -94,11 +94,11 @@ class TuyaHeatpumpSelect(SelectEntity):
         else:
             _LOGGER.warning("❌ Failed to change %s to %s", self._select_type, option)
             
-            # Visa Home Assistant-notis till användaren
+            # Show Home Assistant notification to user
             raise HomeAssistantError(
-                f"Work mode değiştirilemiyor. "
-                f"Cihazınız bu modu değiştirmeye izin vermiyor. "
-                f"Lütfen modu cihaz üzerinden yapın."
+                f"Work mode could not be changed. "
+                f"Your device does not allow changing this mode. "
+                f"Please change mode directly on the device."
             )
 
     @property

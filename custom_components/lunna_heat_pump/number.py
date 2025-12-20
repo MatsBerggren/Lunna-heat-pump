@@ -51,8 +51,8 @@ class TuyaHeatpumpNumber(NumberEntity):
         self._attr_name = NUMBER_TYPES[number_type]['name']
         self._attr_icon = NUMBER_TYPES[number_type].get('icon')
         self._attr_native_unit_of_measurement = NUMBER_TYPES[number_type]['unit']
-        self._attr_native_min_value = NUMBER_TYPES[number_type]['min_value']
-        self._attr_native_max_value = NUMBER_TYPES[number_type]['max_value']
+        self._attr_native_min_value = NUMBER_TYPES[number_type]['min']
+        self._attr_native_max_value = NUMBER_TYPES[number_type]['max']
         self._attr_native_step = NUMBER_TYPES[number_type]['step']
         self._attr_has_entity_name = True
         self._attr_mode = NumberMode.BOX  # Box-läge istället för slider
