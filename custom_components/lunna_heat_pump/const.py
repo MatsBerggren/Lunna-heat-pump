@@ -245,7 +245,7 @@ SENSOR_TYPES = {
         "state_class": "measurement",
         "enabled_default": False,
     },
-    "l_preassure": {
+    "l_pressure": {
         "key": "pg60_status_18",  # Index 18 = Low pressure
         "name": "Low Pressure", 
         "unit": "bar",
@@ -254,7 +254,7 @@ SENSOR_TYPES = {
         "state_class": "measurement",
         "enabled_default": True,
     },
-    "h_preassure": {
+    "h_pressure": {
         "key": "pg60_status_19",  # Index 19 = High pressure
         "name": "High Pressure", 
         "unit": "bar",
@@ -344,49 +344,44 @@ SENSOR_TYPES = {
         "state_class": "measurement",
         "enabled_default": False,
     },
-    "pump_operation_time": {
-        "key": "pg60_status_29",  # Index 29 = Pump operation time
-        "name": "Pump Operation Time", 
-        "unit": "min",
-        "icon": "mdi:pump",
-        "device_class": "duration",
-        "state_class": "measurement",
+    "pump_operation_times": {
+        "key": "pg60_status_29",  # Index 29 = Pump operation times
+        "name": "Pump Operation Times", 
+        "unit": "",
+        "icon": "mdi:counter",
+        "state_class": "total_increasing",
         "enabled_default": True,
     },
-    "comp_operation_time": {
-        "key": "pg60_status_30",  # Index 30 = Comp operation time
-        "name": "Comp Operation Time", 
-        "unit": "min",
-        "icon": "mdi:engine",
-        "device_class": "duration",
-        "state_class": "measurement",
+    "comp_operation_times": {
+        "key": "pg60_status_30",  # Index 30 = Comp operation times
+        "name": "Comp Operation Times", 
+        "unit": "",
+        "icon": "mdi:counter",
+        "state_class": "total_increasing",
         "enabled_default": True,
     },
-    "btw_add1operation_time": {
-        "key": "pg60_status_31",  # Index 31 = BTW add1operation time
-        "name": "BTW Add1 Operation Time", 
-        "unit": "min",
-        "icon": "mdi:water-pump",
-        "device_class": "duration",
-        "state_class": "measurement",
+    "btw_add1operation_times": {
+        "key": "pg60_status_31",  # Index 31 = BTW add1operation times
+        "name": "BTW Add1 Operation Times", 
+        "unit": "",
+        "icon": "mdi:counter",
+        "state_class": "total_increasing",
         "enabled_default": False,
     },
-    "btw_add2operation_time": {
-        "key": "pg60_status_32",  # Index 32 = BTW add2operation time
-        "name": "BTW Add2 Operation Time", 
-        "unit": "min",
-        "icon": "mdi:water-pump",
-        "device_class": "duration",
-        "state_class": "measurement",
+    "btw_add2operation_times": {
+        "key": "pg60_status_32",  # Index 32 = BTW add2operation times
+        "name": "BTW Add2 Operation Times", 
+        "unit": "",
+        "icon": "mdi:counter",
+        "state_class": "total_increasing",
         "enabled_default": False,
     },
-    "dhw_add_operation_time": {
-        "key": "pg60_status_33",  # Index 33 = DHW add operation time
-        "name": "DHW Add Operation Time", 
-        "unit": "min",
-        "icon": "mdi:water-boiler",
-        "device_class": "duration",
-        "state_class": "measurement",
+    "dhw_add_operation_times": {
+        "key": "pg60_status_33",  # Index 33 = DHW add operation times
+        "name": "DHW Add Operation Times", 
+        "unit": "",
+        "icon": "mdi:counter",
+        "state_class": "total_increasing",
         "enabled_default": False,
     },
     "dxpump_operation_hour": {
@@ -398,13 +393,12 @@ SENSOR_TYPES = {
         "state_class": "measurement",
         "enabled_default": False,
     },
-    "dxpump_operation_time": {
-        "key": "pg60_status_35",  # Index 35 = DXpump operation time
-        "name": "DXpump Operation Time", 
-        "unit": "min",
-        "icon": "mdi:pump-off",
-        "device_class": "duration",
-        "state_class": "measurement",
+    "dxpump_operation_times": {
+        "key": "pg60_status_35",  # Index 35 = DXpump operation times
+        "name": "DXpump Operation Times", 
+        "unit": "",
+        "icon": "mdi:counter",
+        "state_class": "total_increasing",
         "enabled_default": False,
     },
     "ac_current": {
