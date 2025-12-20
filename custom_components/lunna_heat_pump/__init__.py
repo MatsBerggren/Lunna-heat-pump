@@ -1,25 +1,50 @@
 """The Tuya Heatpump integration."""
+import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
 from .const import DOMAIN, PLATFORMS
 from .coordinator import TuyaScaleDataUpdateCoordinator
 
+_LOGGER = logging.getLogger(__name__)
+
+# Test logging to verify module loads
+_LOGGER.warning("🔥 LUNNA HEAT PUMP MODULE LOADED - This should appear in logs!")
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Tuya Heatpump from a config entry."""
+    _LOGGER.info("🚀 Starting Lunna Heat Pump integration setup...")
+    _LOGGER.info("Entry ID: %s", entry.entry_id)
+    _LOGGER.info("Entry data: %s", {k: "***" if "key" in k.lower() else v for k, v in entry.data.items()})
+    
     coordinator = TuyaScaleDataUpdateCoordinator(hass, entry)
+    _LOGGER.info("📡 Created coordinator")
     
     # Hämta enhetsinfo först
-    await coordinator.get_device_info()
+    try:
+        await coordinator.get_device_info()
+        _LOGGER.info("✅ Device info retrieved successfully")
+    except Exception as e:
+        _LOGGER.error("❌ Failed to get device info: %s", e)
+        return False
     
-    await coordinator.async_config_entry_first_refresh()
+    try:
+        await coordinator.async_config_entry_first_refresh()
+        _LOGGER.info("✅ First refresh completed successfully")
+        _LOGGER.info("Data keys available: %s", list(coordinator.data.keys()) if coordinator.data else "No data")
+    except Exception as e:
+        _LOGGER.error("❌ First refresh failed: %s", e)
+        return False
     
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
+    _LOGGER.info("📝 Coordinator stored in hass.data")
     
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    _LOGGER.info("🔧 All platforms setup initiated")
     
     entry.async_on_unload(entry.add_update_listener(async_update_options))
     
+    _LOGGER.info("🎉 Lunna Heat Pump integration setup completed successfully!")
     return True
 
 async def async_update_options(hass: HomeAssistant, entry: ConfigEntry) -> None:

@@ -88,12 +88,17 @@ class TuyaHeatpumpSensor(SensorEntity):
     def native_value(self) -> str | None:
         """Return the state of the sensor."""
         if self._sensor_type == "calculated_power":
-            return self._calculate_power()
+            value = self._calculate_power()
+            _LOGGER.debug("Calculated power sensor: %s = %s", self._sensor_type, value)
+            return value
             
         if not self.coordinator.data or self._sensor_type not in self.coordinator.data:
+            _LOGGER.debug("No data for sensor: %s (available keys: %s)", 
+                         self._sensor_type, list(self.coordinator.data.keys()) if self.coordinator.data else "No data")
             return None
             
         value = self.coordinator.data[self._sensor_type]['value']
+        _LOGGER.debug("Sensor %s raw value: %s", self._sensor_type, value)
         
         if self._sensor_type in ['in_water_temp', 'out_water_temp', 'tank_temp', 'amb_temp', 
                                 'disc_temp', 'back_temp', 'tidr', 'ac_curr', 'flow_rate']:
@@ -132,11 +137,9 @@ class TuyaHeatpumpSensor(SensorEntity):
         if self._sensor_type in ['calculated_power']:
             return self.coordinator.last_update_success
             
-        return (
-            self.coordinator.last_update_success and 
-            self.coordinator.data is not None and
-            self._sensor_type in self.coordinator.data
-        )
+        # Allow sensors to be available even if they don't have current data
+        # They will show as "Unknown" instead of "Unavailable" 
+        return self.coordinator.last_update_success
 
     async def async_added_to_hass(self) -> None:
         """When entity is added to hass."""

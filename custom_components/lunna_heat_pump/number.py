@@ -107,11 +107,8 @@ class TuyaHeatpumpNumber(NumberEntity):
     @property
     def available(self) -> bool:
         """Return if entity is available."""
-        return (
-            self.coordinator.last_update_success and 
-            self.coordinator.data is not None and
-            self._number_type in self.coordinator.data
-        )
+        # Allow numbers to be available even without current data
+        return self.coordinator.last_update_success
 
     async def async_added_to_hass(self) -> None:
         """When entity is added to hass."""

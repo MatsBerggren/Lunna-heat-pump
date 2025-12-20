@@ -59,12 +59,16 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
 
     def __init__(self, hass: HomeAssistant, config_entry: ConfigEntry) -> None:
         """Initialize the coordinator."""
+        _LOGGER.info("🔧 Initializing TuyaScaleDataUpdateCoordinator")
+        
         scan_interval = timedelta(
             minutes=config_entry.options.get(
                 CONF_SCAN_INTERVAL,
                 config_entry.data.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
             )
         )
+        
+        _LOGGER.info("⏰ Scan interval: %s minutes", scan_interval.total_seconds() / 60)
 
         super().__init__(
             hass,
@@ -81,6 +85,9 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
         self.access_token = None
         self.device_name = DEFAULT_NAME  # Standardvärde
         self.is_online = True  # Online-status - anta online från början
+        
+        _LOGGER.info("🌍 Region: %s, API endpoint: %s", self.region, self.api_endpoint)
+        _LOGGER.info("🔑 Device ID: %s", self.device_id)
 
         # Enhetsinfo - tillfälligt
         self.device_info = DeviceInfo(
@@ -89,6 +96,8 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
             manufacturer=DEFAULT_MANUFACTURER,
             model=DEFAULT_MODEL,
         )
+        
+        _LOGGER.info("✅ Coordinator initialized successfully")
 
     async def get_device_info(self) -> dict:
         """Get device information from Tuya API."""
