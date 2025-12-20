@@ -5,7 +5,7 @@ from homeassistant.const import (
     UnitOfMass,
 )
 
-DOMAIN = "tuya_heat_pump"
+DOMAIN = "lunna_heat_pump"
 PLATFORMS = [
     Platform.SENSOR,
     Platform.BINARY_SENSOR,
