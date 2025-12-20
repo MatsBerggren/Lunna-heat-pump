@@ -48,8 +48,6 @@ async def async_setup_entry(
             else:
                 _LOGGER.info("Adding sensor without data: %s (key: %s, key exists: %s)", 
                            sensor_type, sensor_key, sensor_key in coordinator.data if coordinator.data else False)
-            else:
-                _LOGGER.info("Adding sensor without current data (will show when available): %s", sensor_type)
     
     # Lägg till total energy-sensorn separat
     sensors.append(TuyaEnergySensor(coordinator))
