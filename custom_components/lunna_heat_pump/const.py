@@ -282,22 +282,22 @@ SENSOR_TYPES = {
         "enabled_default": False,
     },
     "ground_in_temp": {
-        "enabled_default": False,
         "key": "pg60_status_22",  # Index 22 = Ground inlet temp
         "name": "Ground Inlet Temperature", 
         "unit": "°C",
         "icon": "mdi:thermometer",
         "device_class": "temperature",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },
     "ground_out_temp": {
-        "enabled_default": False,
         "key": "pg60_status_23",  # Index 23 = Ground outlet temp
         "name": "Ground Outlet Temperature", 
         "unit": "°C",
         "icon": "mdi:thermometer",
         "device_class": "temperature",
-        "state_class": "measurement"
+        "state_class": "measurement",
+        "enabled_default": False,
     },
     "pump_operation_hour": {
         "key": "pg60_status_24",  # Index 24 = Pump operation hours

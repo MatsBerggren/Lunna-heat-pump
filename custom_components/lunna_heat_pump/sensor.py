@@ -129,7 +129,7 @@ class TuyaHeatpumpSensor(SensorEntity):
         return value
 
     def _calculate_power(self) -> float | None:
-        """Güç hesaplama: P = V × I"""
+        """Effektberäkning: P = V × I"""
         if not self.coordinator.data:
             return None
             
