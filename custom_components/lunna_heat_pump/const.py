@@ -3,6 +3,7 @@ from datetime import timedelta
 from homeassistant.const import (
     Platform,
     UnitOfMass,
+    UnitOfPressure,
 )
 
 DOMAIN = "lunna_heat_pump"
@@ -248,7 +249,7 @@ SENSOR_TYPES = {
     "l_pressure": {
         "key": "pg60_status_18",  # Index 18 = Low pressure
         "name": "Low Pressure", 
-        "unit": "bar",
+        "unit": UnitOfPressure.BAR,
         "icon": "mdi:gauge-low",
         "device_class": "pressure",
         "state_class": "measurement",
@@ -257,7 +258,7 @@ SENSOR_TYPES = {
     "h_pressure": {
         "key": "pg60_status_19",  # Index 19 = High pressure
         "name": "High Pressure", 
-        "unit": "bar",
+        "unit": UnitOfPressure.BAR,
         "icon": "mdi:gauge-high",
         "device_class": "pressure",
         "state_class": "measurement",
