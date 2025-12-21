@@ -81,8 +81,6 @@ class TuyaHeatpumpSensor(SensorEntity):
         
         # Use translation_key for Home Assistant to handle translations
         self._attr_translation_key = sensor_type
-        # Fallback name from const.py for English
-        self._attr_name = SENSOR_TYPES[sensor_type]['name']
         
         self._attr_native_unit_of_measurement = SENSOR_TYPES[sensor_type]['unit']
         self._attr_icon = SENSOR_TYPES[sensor_type].get('icon')
@@ -178,7 +176,7 @@ class TuyaEnergySensor(SensorEntity, RestoreEntity):
         
         device_name_slug = coordinator.device_name.lower().replace(" ", "_").replace("-", "_")
         self._attr_unique_id = f"{device_name_slug}_total_energy"
-        self._attr_name = "AC Total Energy"
+        self._attr_translation_key = "ac_total_energy"
         self._attr_device_info = coordinator.device_info
 
     async def async_added_to_hass(self) -> None:
@@ -271,9 +269,8 @@ class TuyaExtraPropertySensor(SensorEntity):
         self.coordinator = coordinator
         self._code = code
         self._attr_unique_id = f"{coordinator.device_id}_{code}"
-        # Prefer device name if available
-        dev_name = getattr(coordinator, "device_name", None) or "Lunna Heat Pump"
-        self._attr_name = f"{dev_name} {code}"
+        # Use code as translation key for dynamic sensors
+        self._attr_translation_key = code
         self._attr_icon = "mdi:database"
 
     @property

@@ -162,8 +162,9 @@
             },
             "ac_voltage": {
                 "name": "Växelspänning"
-            },
-            "power": {
+            },            "ac_total_energy": {
+                "name": "AC total energi"
+            },            "power": {
                 "name": "Effekt"
             },
             "heating_capacity": {

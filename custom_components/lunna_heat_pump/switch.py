@@ -51,8 +51,6 @@ class TuyaHeatpumpSwitch(SwitchEntity):
         
         # Use translation_key for Home Assistant to handle translations
         self._attr_translation_key = switch_type
-        # Fallback name from const.py for English
-        self._attr_name = SWITCH_TYPES[switch_type]['name']
         
         self._attr_icon = SWITCH_TYPES[switch_type].get('icon')
         self._attr_has_entity_name = True

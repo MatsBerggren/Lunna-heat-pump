@@ -163,6 +163,9 @@
             "ac_voltage": {
                 "name": "AC Gerilimi"
             },
+            "ac_total_energy": {
+                "name": "AC Toplam Enerji"
+            },
             "power": {
                 "name": "Güç"
             },

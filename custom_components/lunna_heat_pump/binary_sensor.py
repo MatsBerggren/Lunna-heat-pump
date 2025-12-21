@@ -106,8 +106,6 @@ class TuyaHeatpumpBinarySensor(BinarySensorEntity):
         
         # Use translation_key for Home Assistant to handle translations
         self._attr_translation_key = binary_sensor_type
-        # Fallback name from const.py for English
-        self._attr_name = BINARY_SENSOR_TYPES[binary_sensor_type]['name']
         
         self._attr_device_class = BINARY_SENSOR_TYPES[binary_sensor_type]['device_class']
         self._attr_has_entity_name = True

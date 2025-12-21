@@ -163,6 +163,9 @@
             "ac_voltage": {
                 "name": "AC Voltage"
             },
+            "ac_total_energy": {
+                "name": "AC Total Energy"
+            },
             "power": {
                 "name": "Power"
             },
