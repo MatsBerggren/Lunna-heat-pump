@@ -48,7 +48,11 @@ class TuyaHeatpumpNumber(NumberEntity):
         device_name_slug = coordinator.device_name.lower().replace(" ", "_").replace("-", "_")
         self._attr_unique_id = f"{device_name_slug}_{number_type}"
         
+        # Use translation_key for Home Assistant to handle translations
+        self._attr_translation_key = number_type
+        # Fallback name from const.py for English
         self._attr_name = NUMBER_TYPES[number_type]['name']
+        
         self._attr_icon = NUMBER_TYPES[number_type].get('icon')
         self._attr_native_unit_of_measurement = NUMBER_TYPES[number_type]['unit']
         self._attr_native_min_value = NUMBER_TYPES[number_type]['min']

@@ -47,6 +47,221 @@
                     "auto_dhw": "Otomatik + DHW"
                 }
             }
+        },
+        "sensor": {
+            "dhw_temp": {
+                "name": "DHW Sıcaklığı"
+            },
+            "btw_temp": {
+                "name": "BTW Sıcaklığı"
+            },
+            "btw_inlet_temp": {
+                "name": "BTW Giriş Sıcaklığı"
+            },
+            "btw_outlet_temp": {
+                "name": "BTW Çıkış Sıcaklığı"
+            },
+            "heating_coil_temp": {
+                "name": "Isıtma Bobini Sıcaklığı"
+            },
+            "cooling_coil_temp": {
+                "name": "Soğutma Bobini Sıcaklığı"
+            },
+            "exhaust_coil_temp": {
+                "name": "Egzoz Bobini Sıcaklığı"
+            },
+            "evap_temp": {
+                "name": "Evaporatör Sıcaklığı"
+            },
+            "ambient_temp": {
+                "name": "Ortam Sıcaklığı"
+            },
+            "expansion_valve": {
+                "name": "Genleşme Valfi Pozisyonu"
+            },
+            "evi_inlet_temp": {
+                "name": "EVI Giriş Sıcaklığı"
+            },
+            "solar_water_temp": {
+                "name": "Güneş Su Sıcaklığı"
+            },
+            "ipm_temp": {
+                "name": "IPM Sıcaklığı"
+            },
+            "comp_freq": {
+                "name": "Kompresör Frekansı"
+            },
+            "comp_current": {
+                "name": "Kompresör Akımı"
+            },
+            "comp_type": {
+                "name": "Kompresör Tipi"
+            },
+            "evi_outlet_temp": {
+                "name": "EVI Çıkış Sıcaklığı"
+            },
+            "evi_valve": {
+                "name": "EVI Valf Pozisyonu"
+            },
+            "l_pressure": {
+                "name": "Düşük Basınç"
+            },
+            "h_pressure": {
+                "name": "Yüksek Basınç"
+            },
+            "l_temp": {
+                "name": "Düşük Sıcaklık"
+            },
+            "h_temp": {
+                "name": "Yüksek Sıcaklık"
+            },
+            "ground_in_temp": {
+                "name": "Toprak Giriş Sıcaklığı"
+            },
+            "ground_out_temp": {
+                "name": "Toprak Çıkış Sıcaklığı"
+            },
+            "pump_operation_hour": {
+                "name": "Pompa Çalışma Saatleri"
+            },
+            "comp_operation_hour": {
+                "name": "Kompresör Çalışma Saatleri"
+            },
+            "btw_add1operation_hour": {
+                "name": "BTW Ek1 Çalışma Saatleri"
+            },
+            "btw_add2operation_hour": {
+                "name": "BTW Ek2 Çalışma Saatleri"
+            },
+            "dhw_add_operation_hour": {
+                "name": "DHW Ek Çalışma Saatleri"
+            },
+            "pump_operation_times": {
+                "name": "Pompa Çalışma Döngüleri"
+            },
+            "comp_operation_times": {
+                "name": "Kompresör Çalışma Döngüleri"
+            },
+            "btw_add1operation_times": {
+                "name": "BTW Ek1 Çalışma Döngüleri"
+            },
+            "btw_add2operation_times": {
+                "name": "BTW Ek2 Çalışma Döngüleri"
+            },
+            "dhw_add_operation_times": {
+                "name": "DHW Ek Çalışma Döngüleri"
+            },
+            "dxpump_operation_hour": {
+                "name": "DX Pompa Çalışma Saatleri"
+            },
+            "dxpump_operation_times": {
+                "name": "DX Pompa Çalışma Döngüleri"
+            },
+            "ac_current": {
+                "name": "AC Akımı"
+            },
+            "ac_voltage": {
+                "name": "AC Gerilimi"
+            },
+            "power": {
+                "name": "Güç"
+            },
+            "heating_capacity": {
+                "name": "Isıtma Kapasitesi"
+            },
+            "cop": {
+                "name": "COP"
+            },
+            "water_flow": {
+                "name": "Su Akışı"
+            },
+            "heating_zone_2_temp": {
+                "name": "Isıtma Bölgesi 2 Sıcaklık"
+            },
+            "heating_zone_3_temp": {
+                "name": "Isıtma Bölgesi 3 Sıcaklık"
+            },
+            "heating_zone_2_valve": {
+                "name": "Isıtma Bölgesi 2 Valfi"
+            },
+            "heating_zone_3_valve": {
+                "name": "Isıtma Bölgesi 3 Valfi"
+            },
+            "antifreeze_temperature": {
+                "name": "Antifriz Sıcaklığı"
+            },
+            "total_outlet_water_temperature": {
+                "name": "Toplam Çıkış Su Sıcaklığı"
+            },
+            "main_ver": {
+                "name": "Ana Sürüm"
+            },
+            "target_temp": {
+                "name": "Hedef Sıcaklık"
+            },
+            "max_temp_setting": {
+                "name": "Maksimum Sıcaklık Ayarı"
+            },
+            "min_temp_setting": {
+                "name": "Minimum Sıcaklık Ayarı"
+            },
+            "tank_temp": {
+                "name": "Tank Sıcaklığı"
+            },
+            "group1_temp_3": {
+                "name": "Grup1 Sıcaklık 3"
+            },
+            "high_temp": {
+                "name": "Yüksek Sıcaklık"
+            }
+        },
+        "binary_sensor": {
+            "fault": {
+                "name": "Hata Durumu"
+            },
+            "extra_fault": {
+                "name": "Ekstra Hata Durumu"
+            },
+            "protect_flag": {
+                "name": "Koruma Durumu"
+            },
+            "freeze": {
+                "name": "Donma Durumu"
+            },
+            "defrost": {
+                "name": "Buz Çözme Durumu"
+            },
+            "pump_sta": {
+                "name": "Pompa Durumu"
+            },
+            "valve": {
+                "name": "Valf Durumu"
+            },
+            "fault_flag": {
+                "name": "Hata Bayrağı"
+            }
+        },
+        "switch": {
+            "switch": {
+                "name": "Güç"
+            },
+            "mute": {
+                "name": "Sessiz"
+            },
+            "holiday_sw": {
+                "name": "Tatil Modu"
+            }
+        },
+        "number": {
+            "heat_settemp": {
+                "name": "Hedef Sıcaklık"
+            },
+            "heat_settempup": {
+                "name": "Maksimum Sıcaklık Ayarı"
+            },
+            "heat_settemplow": {
+                "name": "Minimum Sıcaklık Ayarı"
+            }
         }
     }
 }

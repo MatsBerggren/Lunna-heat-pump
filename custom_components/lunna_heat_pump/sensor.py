@@ -79,7 +79,11 @@ class TuyaHeatpumpSensor(SensorEntity):
         device_name_slug = coordinator.device_name.lower().replace(" ", "_").replace("-", "_")
         self._attr_unique_id = f"{device_name_slug}_{sensor_type}"
         
+        # Use translation_key for Home Assistant to handle translations
+        self._attr_translation_key = sensor_type
+        # Fallback name from const.py for English
         self._attr_name = SENSOR_TYPES[sensor_type]['name']
+        
         self._attr_native_unit_of_measurement = SENSOR_TYPES[sensor_type]['unit']
         self._attr_icon = SENSOR_TYPES[sensor_type].get('icon')
         self._attr_device_class = SENSOR_TYPES[sensor_type].get('device_class')

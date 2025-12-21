@@ -47,6 +47,221 @@
                     "auto_dhw": "Auto + DHW"
                 }
             }
+        },
+        "sensor": {
+            "dhw_temp": {
+                "name": "DHW Temperature"
+            },
+            "btw_temp": {
+                "name": "BTW Temperature"
+            },
+            "btw_inlet_temp": {
+                "name": "BTW Inlet Temperature"
+            },
+            "btw_outlet_temp": {
+                "name": "BTW Outlet Temperature"
+            },
+            "heating_coil_temp": {
+                "name": "Heating Coil Temperature"
+            },
+            "cooling_coil_temp": {
+                "name": "Cooling Coil Temperature"
+            },
+            "exhaust_coil_temp": {
+                "name": "Exhaust Coil Temperature"
+            },
+            "evap_temp": {
+                "name": "Evaporator Temperature"
+            },
+            "ambient_temp": {
+                "name": "Ambient Temperature"
+            },
+            "expansion_valve": {
+                "name": "Expansion Valve Position"
+            },
+            "evi_inlet_temp": {
+                "name": "EVI Inlet Temperature"
+            },
+            "solar_water_temp": {
+                "name": "Solar Water Temperature"
+            },
+            "ipm_temp": {
+                "name": "IPM Temperature"
+            },
+            "comp_freq": {
+                "name": "Compressor Frequency"
+            },
+            "comp_current": {
+                "name": "Compressor Current"
+            },
+            "comp_type": {
+                "name": "Compressor Type"
+            },
+            "evi_outlet_temp": {
+                "name": "EVI Outlet Temperature"
+            },
+            "evi_valve": {
+                "name": "EVI Valve Position"
+            },
+            "l_pressure": {
+                "name": "Low Pressure"
+            },
+            "h_pressure": {
+                "name": "High Pressure"
+            },
+            "l_temp": {
+                "name": "Low Temperature"
+            },
+            "h_temp": {
+                "name": "High Temperature"
+            },
+            "ground_in_temp": {
+                "name": "Ground Inlet Temperature"
+            },
+            "ground_out_temp": {
+                "name": "Ground Outlet Temperature"
+            },
+            "pump_operation_hour": {
+                "name": "Pump Operation Hours"
+            },
+            "comp_operation_hour": {
+                "name": "Compressor Operation Hours"
+            },
+            "btw_add1operation_hour": {
+                "name": "BTW Add1 Operation Hours"
+            },
+            "btw_add2operation_hour": {
+                "name": "BTW Add2 Operation Hours"
+            },
+            "dhw_add_operation_hour": {
+                "name": "DHW Add Operation Hours"
+            },
+            "pump_operation_times": {
+                "name": "Pump Operation Cycles"
+            },
+            "comp_operation_times": {
+                "name": "Compressor Operation Cycles"
+            },
+            "btw_add1operation_times": {
+                "name": "BTW Add1 Operation Cycles"
+            },
+            "btw_add2operation_times": {
+                "name": "BTW Add2 Operation Cycles"
+            },
+            "dhw_add_operation_times": {
+                "name": "DHW Add Operation Cycles"
+            },
+            "dxpump_operation_hour": {
+                "name": "DX Pump Operation Hours"
+            },
+            "dxpump_operation_times": {
+                "name": "DX Pump Operation Cycles"
+            },
+            "ac_current": {
+                "name": "AC Current"
+            },
+            "ac_voltage": {
+                "name": "AC Voltage"
+            },
+            "power": {
+                "name": "Power"
+            },
+            "heating_capacity": {
+                "name": "Heating Capacity"
+            },
+            "cop": {
+                "name": "COP"
+            },
+            "water_flow": {
+                "name": "Water Flow"
+            },
+            "heating_zone_2_temp": {
+                "name": "Heating Zone 2 Temperature"
+            },
+            "heating_zone_3_temp": {
+                "name": "Heating Zone 3 Temperature"
+            },
+            "heating_zone_2_valve": {
+                "name": "Heating Zone 2 Valve"
+            },
+            "heating_zone_3_valve": {
+                "name": "Heating Zone 3 Valve"
+            },
+            "antifreeze_temperature": {
+                "name": "Antifreeze Temperature"
+            },
+            "total_outlet_water_temperature": {
+                "name": "Total Outlet Water Temperature"
+            },
+            "main_ver": {
+                "name": "Main Version"
+            },
+            "target_temp": {
+                "name": "Target Temperature"
+            },
+            "max_temp_setting": {
+                "name": "Max Temperature Setting"
+            },
+            "min_temp_setting": {
+                "name": "Min Temperature Setting"
+            },
+            "tank_temp": {
+                "name": "Tank Temperature"
+            },
+            "group1_temp_3": {
+                "name": "Group1 Temperature 3"
+            },
+            "high_temp": {
+                "name": "High Temperature"
+            }
+        },
+        "binary_sensor": {
+            "fault": {
+                "name": "Fault Status"
+            },
+            "extra_fault": {
+                "name": "Extra Fault Status"
+            },
+            "protect_flag": {
+                "name": "Protection Status"
+            },
+            "freeze": {
+                "name": "Freeze Status"
+            },
+            "defrost": {
+                "name": "Defrost Status"
+            },
+            "pump_sta": {
+                "name": "Pump Status"
+            },
+            "valve": {
+                "name": "Valve Status"
+            },
+            "fault_flag": {
+                "name": "Fault Flag"
+            }
+        },
+        "switch": {
+            "switch": {
+                "name": "Power"
+            },
+            "mute": {
+                "name": "Mute"
+            },
+            "holiday_sw": {
+                "name": "Holiday Mode"
+            }
+        },
+        "number": {
+            "heat_settemp": {
+                "name": "Target Temperature"
+            },
+            "heat_settempup": {
+                "name": "Max Temperature Setting"
+            },
+            "heat_settemplow": {
+                "name": "Min Temperature Setting"
+            }
         }
     }
 }

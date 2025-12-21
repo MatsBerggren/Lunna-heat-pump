@@ -49,7 +49,11 @@ class TuyaHeatpumpSwitch(SwitchEntity):
         device_name_slug = coordinator.device_name.lower().replace(" ", "_").replace("-", "_")
         self._attr_unique_id = f"{device_name_slug}_{switch_type}"
         
+        # Use translation_key for Home Assistant to handle translations
+        self._attr_translation_key = switch_type
+        # Fallback name from const.py for English
         self._attr_name = SWITCH_TYPES[switch_type]['name']
+        
         self._attr_icon = SWITCH_TYPES[switch_type].get('icon')
         self._attr_has_entity_name = True
         
