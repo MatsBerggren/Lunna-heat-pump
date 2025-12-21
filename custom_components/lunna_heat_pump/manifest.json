@@ -1,16 +1,16 @@
 {
-    "domain":  "lunna_heat_pump",
-    "name":  "Lunna Heat Pump",
-    "codeowners":  [
-                       "@MatsBerggren"
-                   ],
-    "config_flow":  true,
-    "documentation":  "https://github.com/MatsBerggren/Lunna-heat-pump",
-    "integration_type":  "device",
-    "iot_class":  "cloud_polling",
-    "issue_tracker":  "https://github.com/MatsBerggren/Lunna-heat-pump/issues",
-    "requirements":  [
-                         "requests\u003e=2.25.0"
-                     ],
-    "version":  "2.5.1"
+  "domain": "lunna_heat_pump",
+  "name": "Lunna Heat Pump",
+  "codeowners": [
+    "@MatsBerggren"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/MatsBerggren/Lunna-heat-pump",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/MatsBerggren/Lunna-heat-pump/issues",
+  "requirements": [
+    "requests>=2.25.0"
+  ],
+  "version": "2.6.0"
 }
