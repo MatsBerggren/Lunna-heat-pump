@@ -23,8 +23,8 @@ jobs:
       
     - name: Validate version consistency
       run: |
-        MANIFEST_VERSION=$(grep -o '"version": "[^"]*"' custom_components/lunna_heat_pump/manifest.json | cut -d'"' -f4)
-        CONST_VERSION=$(grep -o 'VERSION = "[^"]*"' custom_components/lunna_heat_pump/const.py | cut -d'"' -f2)
+        MANIFEST_VERSION=$(grep -o '"version":  "[^"]*"' custom_components/lunna_heat_pump/manifest.json | sed 's/.*"\([^"]*\)".*/\1/')
+        CONST_VERSION=$(grep -o 'VERSION = "[^"]*"' custom_components/lunna_heat_pump/const.py | sed 's/.*"\([^"]*\)".*/\1/')
         
         echo "Tag version: ${{ steps.get_version.outputs.VERSION }}"
         echo "Manifest version: $MANIFEST_VERSION"
@@ -36,7 +36,7 @@ jobs:
         fi
         
         if [ "${{ steps.get_version.outputs.VERSION }}" != "$CONST_VERSION" ]; then
-          echo "ERROR: Tag version does not match const.py version"
+          echo "ERROR: Tag version does not match const.py version"  
           exit 1
         fi
         
