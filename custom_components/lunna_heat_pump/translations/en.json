@@ -103,6 +103,9 @@
             "evi_valve": {
                 "name": "EVI Valve Position"
             },
+            "dc_voltage": {
+                "name": "DC Voltage"
+            },
             "l_pressure": {
                 "name": "Low Pressure"
             },

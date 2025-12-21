@@ -292,8 +292,8 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
                     index = i // 4
                     value = struct.unpack('>I', raw_data[i:i+4])[0]  # Big-endian
                     
-                    # Only include reasonable temperature/sensor values (0-200 range)
-                    if 0 <= value <= 200:
+                    # Include reasonable sensor values for heat pump data
+                    if 0 <= value <= 65000:  # Include all reasonable values including high voltage/pressure
                         key = f"{property_name}_{index}"
                         decoded_values[key] = value
                         

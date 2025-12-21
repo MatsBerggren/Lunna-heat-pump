@@ -33,7 +33,7 @@ except ImportError:
         BAR: str = "bar"
 
 DOMAIN = "lunna_heat_pump"
-VERSION = "2.4.9"
+VERSION = "2.5.1"
 
 PLATFORMS: List[str] = [
     Platform.SENSOR,
@@ -228,7 +228,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:chip",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": False,
+        "enabled_default": True,
     },    
     "comp_freq": {
         "key": "pg60_status_13",  # Index 13 = Compressor frequency
@@ -267,47 +267,56 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     "evi_valve": {
         "key": "pg60_status_17",  # Index 17 = EVI valve position
         "name": "EVI Valve Position", 
-        "unit": "",
+        "unit": "STP",
         "icon": "mdi:pipe-valve",
         "state_class": "measurement",
         "enabled_default": False,
     },
+    "dc_voltage": {
+        "key": "pg60_status_18",  # Index 18 = DC voltage
+        "name": "DC Voltage", 
+        "unit": "V",  
+        "icon": "mdi:lightning-bolt",
+        "device_class": "voltage",
+        "state_class": "measurement",
+        "enabled_default": True,
+    },
     "l_pressure": {
-        "key": "pg60_status_18",  # Index 18 = Low pressure
+        "key": "pg60_status_19",  # Index 19 = Low pressure
         "name": "Low Pressure", 
-        "unit": "",  # Generisk enhet för verifiering
+        "unit": "bar",  
         "icon": "mdi:gauge-low",
         "state_class": "measurement",
         "enabled_default": True,
     },
     "h_pressure": {
-        "key": "pg60_status_19",  # Index 19 = High pressure
+        "key": "pg60_status_20",  # Index 20 = High pressure
         "name": "High Pressure", 
-        "unit": "",  # Generisk enhet för verifiering
+        "unit": "bar",  
         "icon": "mdi:gauge-high",
         "state_class": "measurement",
         "enabled_default": True,
     },
     "l_temp": {
-        "key": "pg60_status_20",  # Index 20 = Low temp
+        "key": "pg60_status_21",  # Index 21 = Low temperature
         "name": "Low Temperature", 
         "unit": "°C",
         "icon": "mdi:thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": False,
+        "enabled_default": True,
     },
     "h_temp": {
-        "key": "pg60_status_21",  # Index 21 = High temp
+        "key": "pg60_status_22",  # Index 22 = High temperature
         "name": "High Temperature", 
         "unit": "°C",
         "icon": "mdi:thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": False,
+        "enabled_default": True,
     },
     "ground_in_temp": {
-        "key": "pg60_status_22",  # Index 22 = Ground inlet temp
+        "key": "pg60_status_23",  # Index 23 = Ground inlet temp
         "name": "Ground Inlet Temperature", 
         "unit": "°C",
         "icon": "mdi:thermometer-earth",
@@ -316,7 +325,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": False,
     },
     "ground_out_temp": {
-        "key": "pg60_status_23",  # Index 23 = Ground outlet temp
+        "key": "pg60_status_24",  # Index 24 = Ground outlet temp
         "name": "Ground Outlet Temperature", 
         "unit": "°C",
         "icon": "mdi:thermometer-earth",
@@ -325,109 +334,109 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": False,
     },
     "pump_operation_hour": {
-        "key": "pg60_status_24",  # Index 24 = Pump operation hours
+        "key": "pg60_status_25",  # Index 25 = Pump operation hours
         "name": "Pump Operation Hours", 
         "unit": "h",
         "icon": "mdi:pump",
         "device_class": "duration",
-        "state_class": "measurement",
+        "state_class": "total_increasing",
         "enabled_default": True,
     },
     "comp_operation_hour": {
-        "key": "pg60_status_25",  # Index 25 = Compressor operation hours
+        "key": "pg60_status_26",  # Index 26 = Compressor operation hours
         "name": "Compressor Operation Hours", 
         "unit": "h",
         "icon": "mdi:engine",
         "device_class": "duration",
-        "state_class": "measurement",
+        "state_class": "total_increasing",
         "enabled_default": True,
     },
     "btw_add1operation_hour": {
-        "key": "pg60_status_26",  # Index 26 = BTW add1operation hour
-        "name": "BTW Add1 Operation Hour", 
+        "key": "pg60_status_27",  # Index 27 = BTW add1 operation hour
+        "name": "BTW Add1 Operation Hours", 
         "unit": "h",
         "icon": "mdi:water-pump",
         "device_class": "duration",
-        "state_class": "measurement",
+        "state_class": "total_increasing",
         "enabled_default": False,
     },
     "btw_add2operation_hour": {
-        "key": "pg60_status_27",  # Index 27 = BTW add2operation hour
-        "name": "BTW Add2 Operation Hour", 
+        "key": "pg60_status_28",  # Index 28 = BTW add2 operation hour
+        "name": "BTW Add2 Operation Hours", 
         "unit": "h",
         "icon": "mdi:water-pump",
         "device_class": "duration",
-        "state_class": "measurement",
+        "state_class": "total_increasing",
         "enabled_default": False,
     },
     "dhw_add_operation_hour": {
-        "key": "pg60_status_28",  # Index 28 = DHW add operation hour
-        "name": "DHW Add Operation Hour", 
+        "key": "pg60_status_29",  # Index 29 = DHW add operation hour
+        "name": "DHW Add Operation Hours", 
         "unit": "h",
         "icon": "mdi:water-boiler",
         "device_class": "duration",
-        "state_class": "measurement",
+        "state_class": "total_increasing",
         "enabled_default": False,
     },
     "pump_operation_times": {
-        "key": "pg60_status_29",  # Index 29 = Pump operation times
-        "name": "Pump Operation Times", 
+        "key": "pg60_status_30",  # Index 30 = Pump operation times
+        "name": "Pump Operation Cycles", 
         "unit": "",
         "icon": "mdi:counter",
         "state_class": "total_increasing",
         "enabled_default": True,
     },
     "comp_operation_times": {
-        "key": "pg60_status_30",  # Index 30 = Comp operation times
-        "name": "Comp Operation Times", 
+        "key": "pg60_status_31",  # Index 31 = Comp operation times
+        "name": "Compressor Operation Cycles", 
         "unit": "",
         "icon": "mdi:counter",
         "state_class": "total_increasing",
         "enabled_default": True,
     },
     "btw_add1operation_times": {
-        "key": "pg60_status_31",  # Index 31 = BTW add1operation times
-        "name": "BTW Add1 Operation Times", 
+        "key": "pg60_status_32",  # Index 32 = BTW add1 operation times
+        "name": "BTW Add1 Operation Cycles", 
         "unit": "",
         "icon": "mdi:counter",
         "state_class": "total_increasing",
         "enabled_default": False,
     },
     "btw_add2operation_times": {
-        "key": "pg60_status_32",  # Index 32 = BTW add2operation times
-        "name": "BTW Add2 Operation Times", 
+        "key": "pg60_status_33",  # Index 33 = BTW add2 operation times
+        "name": "BTW Add2 Operation Cycles", 
         "unit": "",
         "icon": "mdi:counter",
         "state_class": "total_increasing",
         "enabled_default": False,
     },
     "dhw_add_operation_times": {
-        "key": "pg60_status_33",  # Index 33 = DHW add operation times
-        "name": "DHW Add Operation Times", 
+        "key": "pg60_status_34",  # Index 34 = DHW add operation times
+        "name": "DHW Add Operation Cycles", 
         "unit": "",
         "icon": "mdi:counter",
         "state_class": "total_increasing",
         "enabled_default": False,
     },
     "dxpump_operation_hour": {
-        "key": "pg60_status_34",  # Index 34 = DXpump operation hour
-        "name": "DXpump Operation Hour", 
+        "key": "pg60_status_35",  # Index 35 = DX pump operation hour
+        "name": "DX Pump Operation Hours", 
         "unit": "h",
         "icon": "mdi:pump-off",
         "device_class": "duration",
-        "state_class": "measurement",
+        "state_class": "total_increasing",
         "enabled_default": False,
     },
     "dxpump_operation_times": {
-        "key": "pg60_status_35",  # Index 35 = DXpump operation times
-        "name": "DXpump Operation Times", 
+        "key": "pg60_status_36",  # Index 36 = DX pump operation times
+        "name": "DX Pump Operation Cycles", 
         "unit": "",
         "icon": "mdi:counter",
         "state_class": "total_increasing",
         "enabled_default": False,
     },
     "ac_current": {
-        "key": "pg60_status_36",  # Index 36 = AC current
+        "key": "pg60_status_37",  # Index 37 = AC current
         "name": "AC Current", 
         "unit": "A",
         "icon": "mdi:current-ac",
@@ -436,7 +445,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": True,
     },
     "ac_voltage": {
-        "key": "pg60_status_37",  # Index 37 = AC voltage
+        "key": "pg60_status_38",  # Index 38 = AC voltage
         "name": "AC Voltage", 
         "unit": "V",
         "icon": "mdi:lightning-bolt",
@@ -445,7 +454,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": True,
     },
     "power": {
-        "key": "pg60_status_38",  # Index 38 = Power
+        "key": "pg60_status_39",  # Index 39 = Power
         "name": "Power", 
         "unit": "W",
         "icon": "mdi:flash",
@@ -454,7 +463,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": True,
     },
     "heating_capacity": {
-        "key": "pg60_status_39",  # Index 39 = Heating capacity
+        "key": "pg60_status_40",  # Index 40 = Heating capacity
         "name": "Heating Capacity", 
         "unit": "W",
         "icon": "mdi:heating-coil",
@@ -463,7 +472,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": True,
     },
     "cop": {
-        "key": "pg60_status_40",  # Index 40 = COP
+        "key": "pg60_status_41",  # Index 41 = COP
         "name": "COP", 
         "unit": "",
         "icon": "mdi:percent",
@@ -471,7 +480,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": True,
     },
     "water_flow": {
-        "key": "pg60_status_41",  # Index 41 = Water flow
+        "key": "pg60_status_42",  # Index 42 = Water flow
         "name": "Water Flow", 
         "unit": "m³/h",
         "icon": "mdi:waves",
@@ -479,7 +488,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": True,
     },
     "heating_zone_2_temp": {
-        "key": "pg60_status_42",  # Index 42 = Heating zone 2 temp
+        "key": "pg60_status_43",  # Index 43 = Heating zone 2 temp
         "name": "Heating Zone 2 Temperature", 
         "unit": "°C",
         "icon": "mdi:thermometer-lines",
@@ -488,7 +497,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": False,
     },
     "heating_zone_3_temp": {
-        "key": "pg60_status_43",  # Index 43 = Heating zone 3 temp
+        "key": "pg60_status_44",  # Index 44 = Heating zone 3 temp
         "name": "Heating Zone 3 Temperature", 
         "unit": "°C",
         "icon": "mdi:thermometer-lines",
@@ -497,7 +506,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": False,
     },
     "heating_zone_2_valve": {
-        "key": "pg60_status_44",  # Index 44 = Heating zone 2 valve
+        "key": "pg60_status_45",  # Index 45 = Heating zone 2 valve
         "name": "Heating Zone 2 Valve", 
         "unit": "%",
         "icon": "mdi:valve",
@@ -505,7 +514,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": False,
     },
     "heating_zone_3_valve": {
-        "key": "pg60_status_45",  # Index 45 = Heating zone 3 valve
+        "key": "pg60_status_46",  # Index 46 = Heating zone 3 valve
         "name": "Heating Zone 3 Valve", 
         "unit": "%",
         "icon": "mdi:valve",
@@ -513,7 +522,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": False,
     },
     "antifreeze_temperature": {
-        "key": "pg60_status_46",  # Index 46 = Antifreeze temperature
+        "key": "pg60_status_47",  # Index 47 = Antifreeze temperature
         "name": "Antifreeze Temperature", 
         "unit": "°C",
         "icon": "mdi:snowflake-alert",
@@ -522,7 +531,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": True,
     },
     "total_outlet_water_temperature": {
-        "key": "pg60_status_47",  # Index 47 = Total outlet water temperature
+        "key": "pg60_status_48",  # Index 48 = Total outlet water temperature
         "name": "Total Outlet Water Temperature", 
         "unit": "°C",
         "icon": "mdi:thermometer-water",
@@ -531,7 +540,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": True,
     },
     "main_ver": {
-        "key": "pg60_status_48",  # Index 48 = Main Ver.
+        "key": "pg60_status_49",  # Index 49 = Main Ver.
         "name": "Main Version", 
         "unit": "",
         "icon": "mdi:information-outline",
