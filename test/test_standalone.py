@@ -509,7 +509,7 @@ PG60_STATUS_PARAMETERS = {
     3: "BTW utlopp temperatur",
     4: "Värme spole temperatur",
     5: "Kyl spole temperatur",
-    6: "Avgås spole temperatur",
+    6: "Konvektor spole temperatur",
     7: "Förångare temperatur",
     8: "Omgivnings temperatur",
     9: "Expansionsventil position",

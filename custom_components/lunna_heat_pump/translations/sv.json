@@ -47,6 +47,221 @@
                     "auto_dhw": "Auto + Varmvatten"
                 }
             }
+        },
+        "sensor": {
+            "dhw_temp": {
+                "name": "Varmvatten temperatur"
+            },
+            "btw_temp": {
+                "name": "BTW temperatur"
+            },
+            "btw_inlet_temp": {
+                "name": "BTW inlopp temperatur"
+            },
+            "btw_outlet_temp": {
+                "name": "BTW utlopp temperatur"
+            },
+            "heating_coil_temp": {
+                "name": "Värme spole temperatur"
+            },
+            "cooling_coil_temp": {
+                "name": "Kyl spole temperatur"
+            },
+            "exhaust_coil_temp": {
+                "name": "Avgås spole temperatur"
+            },
+            "evap_temp": {
+                "name": "Förångare temperatur"
+            },
+            "ambient_temp": {
+                "name": "Omgivnings temperatur"
+            },
+            "expansion_valve": {
+                "name": "Expansionsventil position"
+            },
+            "evi_inlet_temp": {
+                "name": "EVI inlopp temperatur"
+            },
+            "solar_water_temp": {
+                "name": "Solvatten temperatur"
+            },
+            "ipm_temp": {
+                "name": "IPM temperatur"
+            },
+            "comp_freq": {
+                "name": "Kompressor frekvens"
+            },
+            "comp_current": {
+                "name": "Kompressor ström"
+            },
+            "comp_type": {
+                "name": "Kompressor typ"
+            },
+            "evi_outlet_temp": {
+                "name": "EVI utlopp temperatur"
+            },
+            "evi_valve": {
+                "name": "EVI ventil position"
+            },
+            "l_pressure": {
+                "name": "Lågt tryck"
+            },
+            "h_pressure": {
+                "name": "Högt tryck"
+            },
+            "l_temp": {
+                "name": "Låg temperatur"
+            },
+            "h_temp": {
+                "name": "Hög temperatur"
+            },
+            "ground_in_temp": {
+                "name": "Mark inlopp temperatur"
+            },
+            "ground_out_temp": {
+                "name": "Mark utlopp temperatur"
+            },
+            "pump_operation_hour": {
+                "name": "Pump drifttimmar"
+            },
+            "comp_operation_hour": {
+                "name": "Kompressor drifttimmar"
+            },
+            "btw_add1operation_hour": {
+                "name": "BTW tillägg1 drifttimmar"
+            },
+            "btw_add2operation_hour": {
+                "name": "BTW tillägg2 drifttimmar"
+            },
+            "dhw_add_operation_hour": {
+                "name": "Varmvatten tillägg drifttimmar"
+            },
+            "pump_operation_times": {
+                "name": "Pump driftcykler"
+            },
+            "comp_operation_times": {
+                "name": "Kompressor driftcykler"
+            },
+            "btw_add1operation_times": {
+                "name": "BTW tillägg1 driftcykler"
+            },
+            "btw_add2operation_times": {
+                "name": "BTW tillägg2 driftcykler"
+            },
+            "dhw_add_operation_times": {
+                "name": "Varmvatten tillägg driftcykler"
+            },
+            "dxpump_operation_hour": {
+                "name": "DX-pump drifttimmar"
+            },
+            "dxpump_operation_times": {
+                "name": "DX-pump driftcykler"
+            },
+            "ac_current": {
+                "name": "Växelström"
+            },
+            "ac_voltage": {
+                "name": "Växelspänning"
+            },
+            "power": {
+                "name": "Effekt"
+            },
+            "heating_capacity": {
+                "name": "Värmekapacitet"
+            },
+            "cop": {
+                "name": "COP"
+            },
+            "water_flow": {
+                "name": "Vattenflöde"
+            },
+            "heating_zone_2_temp": {
+                "name": "Värmezon 2 temperatur"
+            },
+            "heating_zone_3_temp": {
+                "name": "Värmezon 3 temperatur"
+            },
+            "heating_zone_2_valve": {
+                "name": "Värmezon 2 ventil"
+            },
+            "heating_zone_3_valve": {
+                "name": "Värmezon 3 ventil"
+            },
+            "antifreeze_temperature": {
+                "name": "Frostskydds temperatur"
+            },
+            "total_outlet_water_temperature": {
+                "name": "Total utlopp vattentemperatur"
+            },
+            "main_ver": {
+                "name": "Huvudversion"
+            },
+            "target_temp": {
+                "name": "Måltemperatur"
+            },
+            "max_temp_setting": {
+                "name": "Max temperaturinställning"
+            },
+            "min_temp_setting": {
+                "name": "Min temperaturinställning"
+            },
+            "tank_temp": {
+                "name": "Tanktemperatur"
+            },
+            "group1_temp_3": {
+                "name": "Grupp1 temperatur 3"
+            },
+            "high_temp": {
+                "name": "Hög temperatur"
+            }
+        },
+        "binary_sensor": {
+            "fault": {
+                "name": "Felstatus"
+            },
+            "extra_fault": {
+                "name": "Extra felstatus"
+            },
+            "protect_flag": {
+                "name": "Skyddsstatus"
+            },
+            "freeze": {
+                "name": "Froststatus"
+            },
+            "defrost": {
+                "name": "Avfrostningsstatus"
+            },
+            "pump_sta": {
+                "name": "Pumpstatus"
+            },
+            "valve": {
+                "name": "Ventilstatus"
+            },
+            "fault_flag": {
+                "name": "Felflagga"
+            }
+        },
+        "switch": {
+            "switch": {
+                "name": "Ström"
+            },
+            "mute": {
+                "name": "Tyst"
+            },
+            "holiday_sw": {
+                "name": "Semesterläge"
+            }
+        },
+        "number": {
+            "heat_settemp": {
+                "name": "Måltemperatur"
+            },
+            "heat_settempup": {
+                "name": "Max temperaturinställning"
+            },
+            "heat_settemplow": {
+                "name": "Min temperaturinställning"
+            }
         }
     }
 }
