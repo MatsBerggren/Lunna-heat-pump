@@ -33,7 +33,7 @@ except ImportError:
         BAR: str = "bar"
 
 DOMAIN = "lunna_heat_pump"
-VERSION = "2.4.3"
+VERSION = "2.4.4"
 
 PLATFORMS: List[str] = [
     Platform.SENSOR,
@@ -275,18 +275,16 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     "l_pressure": {
         "key": "pg60_status_18",  # Index 18 = Low pressure
         "name": "Low Pressure", 
-        "unit": UnitOfPressure.BAR,
+        "unit": "",  # Generisk enhet för verifiering
         "icon": "mdi:gauge-low",
-        "device_class": "pressure",
         "state_class": "measurement",
         "enabled_default": True,
     },
     "h_pressure": {
         "key": "pg60_status_19",  # Index 19 = High pressure
         "name": "High Pressure", 
-        "unit": UnitOfPressure.BAR,
+        "unit": "",  # Generisk enhet för verifiering
         "icon": "mdi:gauge-high",
-        "device_class": "pressure",
         "state_class": "measurement",
         "enabled_default": True,
     },
