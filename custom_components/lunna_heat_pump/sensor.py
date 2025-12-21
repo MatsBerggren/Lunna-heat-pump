@@ -112,20 +112,6 @@ class TuyaHeatpumpSensor(SensorEntity):
         value = self.coordinator.data[data_key]['value']
         _LOGGER.debug("Sensor %s (key: %s) raw value: %s", self._sensor_type, data_key, value)
         
-        # For pg60 decoded data, use value directly. For original API data, convert
-        if data_key.startswith('pg60_'):
-            return value
-        
-        # heat_settemp, heat_settempup, heat_settemplow come as correct values from API (no scaling needed)
-        if data_key in ['heat_settemp', 'heat_settempup', 'heat_settemplow']:
-            return value
-        
-        # Convert other original API temperature values (divide by 10)
-        if self._sensor_type in ['in_water_temp', 'out_water_temp', 'tank_temp', 'amb_temp', 
-                                'disc_temp', 'back_temp', 'tidr', 'ac_curr', 'flow_rate']:
-            if isinstance(value, (int, float)):
-                return value / 10.0
-        
         return value
 
     def _calculate_power(self) -> float | None:
@@ -144,7 +130,7 @@ class TuyaHeatpumpSensor(SensorEntity):
         if 'ac_curr' in self.coordinator.data:
             current = self.coordinator.data['ac_curr']['value']
             if isinstance(current, (int, float)):
-                current = current / 10.0
+                current = current
         
         if voltage is not None and current is not None:
             power = voltage * current
@@ -248,7 +234,7 @@ class TuyaEnergySensor(SensorEntity, RestoreEntity):
         if 'ac_curr' in self.coordinator.data:
             current = self.coordinator.data['ac_curr']['value']
             if isinstance(current, (int, float)) and current > 0:
-                current = float(current) / 10.0
+                current = float(current)
         
         if voltage is not None and current is not None:
             return voltage * current

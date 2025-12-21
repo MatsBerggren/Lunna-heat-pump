@@ -1,15 +1,41 @@
 """Constants for the Lunna Heat Pump integration."""
-from datetime import timedelta
-from homeassistant.const import (
-    Platform,
-    UnitOfMass,
-    UnitOfPressure,
-)
+from __future__ import annotations
+from typing import Any, Dict, List, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    # Bara för type checking - importeras inte vid runtime
+    try:
+        from homeassistant.const import Platform as HAPlatform
+        from homeassistant.const import UnitOfPressure as HAUnitOfPressure
+        Platform = HAPlatform
+        UnitOfPressure = HAUnitOfPressure
+    except ImportError:
+        pass
+
+# Runtime imports med fallback
+try:
+    from homeassistant.const import Platform, UnitOfPressure
+    _ha_available = True
+except ImportError:
+    _ha_available = False
+    
+    # Mock classes för utvecklingsmiljön
+    class Platform:
+        """Platform constants matching Home Assistant values."""
+        SENSOR: str = "sensor"
+        BINARY_SENSOR: str = "binary_sensor"
+        SWITCH: str = "switch"
+        NUMBER: str = "number"
+        SELECT: str = "select"
+    
+    class UnitOfPressure:
+        """Pressure unit constants matching Home Assistant values."""
+        BAR: str = "bar"
 
 DOMAIN = "lunna_heat_pump"
-VERSION = "2.4.2"
+VERSION = "2.4.3"
 
-PLATFORMS = [
+PLATFORMS: List[str] = [
     Platform.SENSOR,
     Platform.BINARY_SENSOR,
     Platform.SWITCH,
@@ -58,7 +84,7 @@ CURRENT_USER = "MatsBerggren"
 CURRENT_TIME = "2025-05-29 14:10:10"
 
 # Sensor Types - Updated for Lunna LT-XXXX heat pump format
-SENSOR_TYPES = {
+SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     # Direct mappable sensors from API
     "target_temp": {
         "key": "heat_settemp",
@@ -611,7 +637,7 @@ SWITCH_TYPES = {
 }
 
 # Number Types - Updated for actual API response
-NUMBER_TYPES = {
+NUMBER_TYPES: Dict[str, Dict[str, Any]] = {
     "heat_settemp": {
         "key": "heat_settemp",
         "name": "Target Temperature",
@@ -644,7 +670,7 @@ NUMBER_TYPES = {
 }
 
 # Select Types - Updated for actual API response  
-SELECT_TYPES = {
+SELECT_TYPES: Dict[str, Dict[str, Any]] = {
     "mode": {
         "key": "mode",
         "name": "Work Mode",
