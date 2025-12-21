@@ -23,7 +23,7 @@ jobs:
       
     - name: Validate version consistency
       run: |
-        MANIFEST_VERSION=$(grep -o '"version":  "[^"]*"' custom_components/lunna_heat_pump/manifest.json | sed 's/.*"\([^"]*\)".*/\1/')
+        MANIFEST_VERSION=$(grep -o '"version": "[^"]*"' custom_components/lunna_heat_pump/manifest.json | sed 's/.*"\([^"]*\)".*/\1/')
         CONST_VERSION=$(grep -o 'VERSION = "[^"]*"' custom_components/lunna_heat_pump/const.py | sed 's/.*"\([^"]*\)".*/\1/')
         
         echo "Tag version: ${{ steps.get_version.outputs.VERSION }}"
