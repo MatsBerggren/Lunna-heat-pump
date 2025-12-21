@@ -33,7 +33,7 @@ except ImportError:
         BAR: str = "bar"
 
 DOMAIN = "lunna_heat_pump"
-VERSION = "2.6.0"
+VERSION = "2.6.1"
 
 PLATFORMS: List[str] = [
     Platform.SENSOR,
@@ -102,7 +102,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:thermometer-high",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "min_temp_setting": {
         "key": "heat_settemplow",
@@ -111,7 +111,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:thermometer-low",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     # Temperature sensors from decoded pg60_status data (mapped to Tuya app)
     "dhw_temp": {
@@ -121,7 +121,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:water-thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "btw_temp": {
         "key": "pg60_status_1",  # Index 1 = BTW temp
@@ -139,7 +139,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:pipe-in",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": False,
+        "enabled_default": True,
     },
     "btw_outlet_temp": {
         "key": "pg60_status_3",  # Index 3 = BTW outlet temp
@@ -148,7 +148,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:pipe-out",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": False,
+        "enabled_default": True,
     },
     "heating_coil_temp": {
         "key": "pg60_status_4",  # Index 4 = Heating coil temp
@@ -228,7 +228,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:chip",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },    
     "comp_freq": {
         "key": "pg60_status_13",  # Index 13 = Compressor frequency
@@ -460,7 +460,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:current-ac",
         "device_class": "current",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "ac_voltage": {
         "key": "pg60_status_40",  # Index 40 = AC voltage
@@ -469,7 +469,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:lightning-bolt",
         "device_class": "voltage",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "power": {
         "key": "pg60_status_41",  # Index 41 = Power
@@ -478,7 +478,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:flash",
         "device_class": "power",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "heating_capacity": {
         "key": "pg60_status_42",  # Index 42 = Heating capacity
@@ -495,7 +495,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "unit": "",
         "icon": "mdi:percent",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "water_flow": {
         "key": "pg60_status_44",  # Index 44 = Water flow
@@ -503,7 +503,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "unit": "m³/h",
         "icon": "mdi:waves",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "heating_zone_2_temp": {
         "key": "pg60_status_45",  # Index 45 = Heating zone 2 temp
@@ -606,37 +606,6 @@ BINARY_SENSOR_TYPES = {
     "extra_fault": {
         "key": "extra_fault", 
         "name": "Extra Fault Status",
-        "device_class": "problem",
-    },
-    # Legacy sensors (kept for compatibility)
-    "protect_flag": {
-        "key": "protect_flag",
-        "name": "Protection Status",
-        "device_class": "safety",
-    },
-    "freeze": {
-        "key": "freeze",
-        "name": "Freeze Status",
-        "device_class": "cold",
-    },
-    "defrost": {
-        "key": "defrost",
-        "name": "Defrost Status",
-        "device_class": "heat",
-    },
-    "pump_sta": {
-        "key": "pump_sta",
-        "name": "Pump Status",
-        "device_class": "running",
-    },
-    "valve": {
-        "key": "valve",
-        "name": "Valve Status", 
-        "device_class": "opening",
-    },
-    "fault_flag": {
-        "key": "fault_flag",
-        "name": "Fault Flag",
         "device_class": "problem",
     },
 }
