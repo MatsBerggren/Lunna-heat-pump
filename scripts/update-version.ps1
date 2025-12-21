@@ -45,7 +45,7 @@ $RootPath = Split-Path -Parent $PSScriptRoot
 $ConstPath = Join-Path $RootPath "custom_components\lunna_heat_pump\const.py"
 $ManifestPath = Join-Path $RootPath "custom_components\lunna_heat_pump\manifest.json"
 
-Write-Host "🔍 Updating Lunna Heat Pump to version $Version" -ForegroundColor Cyan
+Write-Host "Updating Lunna Heat Pump to version $Version" -ForegroundColor Cyan
 
 # Verify files exist
 if (-not (Test-Path $ConstPath)) {
@@ -62,7 +62,7 @@ if (-not (Test-Path $ManifestPath)) {
 $CurrentConstContent = Get-Content $ConstPath -Raw
 if ($CurrentConstContent -match 'VERSION = "([^"]+)"') {
     $CurrentVersion = $Matches[1]
-    Write-Host "📋 Current version: $CurrentVersion" -ForegroundColor Yellow
+    Write-Host "Current version: $CurrentVersion" -ForegroundColor Yellow
 } else {
     Write-Error "Could not find current version in const.py"
     exit 1
@@ -74,7 +74,7 @@ if ($Version -eq $CurrentVersion) {
 }
 
 if ($DryRun) {
-    Write-Host "🔍 DRY RUN - No changes will be made" -ForegroundColor Magenta
+    Write-Host "DRY RUN - No changes will be made" -ForegroundColor Magenta
     Write-Host "Would update version from $CurrentVersion to $Version"
     Write-Host "Would update: $ConstPath"
     Write-Host "Would update: $ManifestPath"
@@ -88,18 +88,18 @@ if ($DryRun) {
 }
 
 # Update const.py
-Write-Host "📝 Updating const.py..." -ForegroundColor Green
+Write-Host "Updating const.py..." -ForegroundColor Green
 $NewConstContent = $CurrentConstContent -replace 'VERSION = "[^"]+"', "VERSION = `"$Version`""
 Set-Content -Path $ConstPath -Value $NewConstContent -NoNewline
 
 # Update manifest.json
-Write-Host "📝 Updating manifest.json..." -ForegroundColor Green
+Write-Host "Updating manifest.json..." -ForegroundColor Green
 $ManifestContent = Get-Content $ManifestPath -Raw | ConvertFrom-Json
 $ManifestContent.version = $Version
 $ManifestContent | ConvertTo-Json -Depth 10 | Set-Content -Path $ManifestPath
 
 # Verify changes
-Write-Host "✅ Version updated in:" -ForegroundColor Green
+Write-Host "Version updated in:" -ForegroundColor Green
 Write-Host "  - const.py: VERSION = `"$Version`""
 Write-Host "  - manifest.json: `"version`": `"$Version`""
 
@@ -113,31 +113,31 @@ try {
     }
 
     # Stage changes
-    Write-Host "📦 Staging changes..." -ForegroundColor Cyan
+    Write-Host "Staging changes..." -ForegroundColor Cyan
     git add $ConstPath $ManifestPath
     
     # Commit
-    Write-Host "💾 Committing version update..." -ForegroundColor Cyan
+    Write-Host "Committing version update..." -ForegroundColor Cyan
     git commit -m "chore: bump version to $Version"
     
     if (-not $NoTag) {
         # Create tag
-        Write-Host "🏷️  Creating tag v$Version..." -ForegroundColor Cyan
+        Write-Host "Creating tag v$Version..." -ForegroundColor Cyan
         git tag -a "v$Version" -m "Release v$Version"
     }
     
     if ($Push) {
         # Push changes and tags
-        Write-Host "🚀 Pushing to origin..." -ForegroundColor Cyan
+        Write-Host "Pushing to origin..." -ForegroundColor Cyan
         git push origin main
         if (-not $NoTag) {
             git push origin "v$Version"
         }
-        Write-Host "✅ Release v$Version pushed to GitHub!" -ForegroundColor Green
+        Write-Host "Release v$Version pushed to GitHub!" -ForegroundColor Green
     } else {
-        Write-Host "💡 To push changes run: git push origin main" -ForegroundColor Yellow
+        Write-Host "To push changes run: git push origin main" -ForegroundColor Yellow
         if (-not $NoTag) {
-            Write-Host "💡 To push tag run: git push origin v$Version" -ForegroundColor Yellow
+            Write-Host "To push tag run: git push origin v$Version" -ForegroundColor Yellow
         }
     }
     
@@ -147,15 +147,15 @@ try {
 }
 
 Write-Host ""
-Write-Host "🎉 Version update complete!" -ForegroundColor Green
-Write-Host "📋 Summary:" -ForegroundColor Cyan
-Write-Host "  - Version: $CurrentVersion → $Version" 
+Write-Host "Version update complete!" -ForegroundColor Green
+Write-Host "Summary:" -ForegroundColor Cyan
+Write-Host "  - Version: $CurrentVersion -> $Version" 
 Write-Host "  - Files updated: const.py, manifest.json"
 if (-not $NoTag) {
     Write-Host "  - Git tag created: v$Version"
 }
 Write-Host ""
-Write-Host "💡 Next steps for HACS release:"
+Write-Host "Next steps for HACS release:" -ForegroundColor Yellow
 Write-Host "  1. Create GitHub release from tag v$Version"
 Write-Host "  2. Add release notes describing changes"
 Write-Host "  3. HACS will automatically detect the new release"
