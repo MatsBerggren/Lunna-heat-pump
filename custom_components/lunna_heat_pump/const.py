@@ -33,7 +33,7 @@ except ImportError:
         BAR: str = "bar"
 
 DOMAIN = "lunna_heat_pump"
-VERSION = "2.4.4"
+VERSION = "2.4.5"
 
 PLATFORMS: List[str] = [
     Platform.SENSOR,

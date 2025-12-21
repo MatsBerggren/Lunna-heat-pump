@@ -24,6 +24,27 @@ import json
 from datetime import datetime, timedelta
 from typing import Dict, Any, Optional
 
+# Import SENSOR_TYPES from const.py to match Home Assistant behavior
+import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'custom_components', 'lunna_heat_pump'))
+
+try:
+    from const import SENSOR_TYPES, BINARY_SENSOR_TYPES, SWITCH_TYPES, SELECT_TYPES, NUMBER_TYPES
+    print("✅ Imported sensor definitions from const.py")
+except ImportError as e:
+    print(f"❌ Could not import from const.py: {e}")
+    # Fallback - basic sensor types
+    SENSOR_TYPES = {
+        "target_temp": {"key": "heat_settemp", "name": "Target Temperature", "unit": "°C"},
+        "l_pressure": {"key": "pg60_status_18", "name": "Low Pressure", "unit": ""},
+        "h_pressure": {"key": "pg60_status_19", "name": "High Pressure", "unit": ""},
+    }
+    BINARY_SENSOR_TYPES = {"fault": {"key": "fault", "name": "Fault Status"}}
+    SWITCH_TYPES = {"switch": {"key": "switch", "name": "Power"}}
+    SELECT_TYPES = {"mode": {"key": "mode", "name": "Work Mode"}}
+    NUMBER_TYPES = {"heat_settemp": {"key": "heat_settemp", "name": "Target Temperature", "unit": "°C"}}
+
 # ===== FASTA TEST-VÄRDEN =====
 # ÄNDRA DESSA TILL DINA RIKTIGA VÄRDEN
 TEST_CONFIG = {
@@ -322,27 +343,31 @@ class SimpleTuyaCoordinator:
             raise
 
 def simulate_sensor_values(data: Dict[str, Any]):
-    """Simulera hur alla entiteter skulle processas"""
-    logger.info("\n🧮 Simulating entity processing...")
+    """Simulera hur alla entiteter skulle processas i Home Assistant (matchar sensor.py logik)"""
+    logger.info("\n🧮 Simulating Home Assistant entity processing...")
     
-    # Regular sensors
+    # Regular sensors - använd samma logik som TuyaHeatpumpSensor.native_value
     logger.info("\n📊 SENSORS:")
     sensor_count = 0
     for sensor_type, config in SENSOR_TYPES.items():
         if sensor_type == 'calculated_power':
-            # Special case - calculated from voltage and current
+            # Special case - calculated from voltage and current (matchar _calculate_power)
             voltage = None
             current = None
             
             if 'ac_vol' in data:
                 voltage = data['ac_vol']['value']
+                if isinstance(voltage, (int, float)):
+                    voltage = voltage
+            
             if 'ac_curr' in data:
-                raw_current = data['ac_curr']['value']
-                current = raw_current / 10.0 if isinstance(raw_current, (int, float)) else raw_current
+                current = data['ac_curr']['value']
+                if isinstance(current, (int, float)):
+                    current = current  # Ingen division längre!
             
             if voltage is not None and current is not None:
                 power = voltage * current
-                logger.info(f"  ⚡ {sensor_type}: {voltage}V × {current}A = {power:.2f}W")
+                logger.info(f"  ⚡ {sensor_type}: {voltage}V × {current}A = {round(power, 2)}W")
                 sensor_count += 1
             else:
                 logger.info(f"  ❌ {sensor_type}: Cannot calculate (V={voltage}, I={current})")
@@ -350,20 +375,14 @@ def simulate_sensor_values(data: Dict[str, Any]):
         elif config["key"] in data:
             raw_value = data[config["key"]]['value']
             
-            # Apply same processing as real sensor
-            if config["key"] in ['in_water_temp', 'out_water_temp', 'tank_temp', 'amb_temp', 
-                              'disc_temp', 'back_temp', 'tidr', 'ac_curr', 'flow_rate']:
-                if isinstance(raw_value, (int, float)):
-                    processed_value = raw_value / 10.0
-                else:
-                    processed_value = raw_value
-            else:
-                processed_value = raw_value
+            # Använd samma logik som sensor.py - returnera värdet direkt (ingen konvertering)
+            processed_value = raw_value
                 
-            logger.info(f"  ✅ {sensor_type}: {raw_value} → {processed_value} {config['unit']}")
+            unit_str = config.get('unit', '')
+            logger.info(f"  ✅ {config['name']:<30} | {sensor_type:<20} | {processed_value} {unit_str}")
             sensor_count += 1
         else:
-            logger.info(f"  ❌ {sensor_type}: No data available")
+            logger.info(f"  ❌ {config['name']:<30} | {sensor_type:<20} | No data available")
     
     # Binary sensors
     logger.info(f"\n🚨 BINARY SENSORS:")
@@ -373,10 +392,10 @@ def simulate_sensor_values(data: Dict[str, Any]):
             raw_value = data[config["key"]]['value']
             # Convert to boolean (0 = False, >0 = True for bitmap)
             bool_value = bool(raw_value) if isinstance(raw_value, (int, float)) else raw_value
-            logger.info(f"  ✅ {sensor_type}: {raw_value} → {bool_value}")
+            logger.info(f"  ✅ {config['name']:<30} | {sensor_type:<20} | {raw_value} → {bool_value}")
             binary_count += 1
         else:
-            logger.info(f"  ❌ {sensor_type}: No data available")
+            logger.info(f"  ❌ {config['name']:<30} | {sensor_type:<20} | No data available")
     
     # Switches  
     logger.info(f"\n🔘 SWITCHES:")
@@ -385,10 +404,10 @@ def simulate_sensor_values(data: Dict[str, Any]):
         if config["key"] in data:
             raw_value = data[config["key"]]['value']
             state = "ON" if raw_value else "OFF"
-            logger.info(f"  ✅ {switch_type}: {raw_value} → {state}")
+            logger.info(f"  ✅ {config['name']:<30} | {switch_type:<20} | {raw_value} → {state}")
             switch_count += 1
         else:
-            logger.info(f"  ❌ {switch_type}: No data available")
+            logger.info(f"  ❌ {config['name']:<30} | {switch_type:<20} | No data available")
     
     # Selects
     logger.info(f"\n📋 SELECTS:")
@@ -396,7 +415,7 @@ def simulate_sensor_values(data: Dict[str, Any]):
     for select_type, config in SELECT_TYPES.items():
         if config["key"] in data:
             raw_value = data[config["key"]]['value']
-            logger.info(f"  ✅ {select_type}: '{raw_value}'")
+            logger.info(f"  ✅ {config['name']:<30} | {select_type:<20} | '{raw_value}'")
             select_count += 1
         else:
             logger.info(f"  ❌ {select_type}: No data available")
@@ -423,6 +442,174 @@ def simulate_sensor_values(data: Dict[str, Any]):
     logger.info(f"  📋 Selects: {select_count}/{len(SELECT_TYPES)}")
     logger.info(f"  🔢 Numbers: {number_count}/{len(NUMBER_TYPES)}")
     logger.info(f"  🎯 TOTAL: {total_available}/{total_possible} entities would have data")
+
+# Parameter mappning för pg60_group1
+PG60_GROUP1_PARAMETERS = {
+    0: "Värme börvärde",
+    1: "Kyla börvärde", 
+    2: "VV börvärde",
+    3: "Kurva lutning",
+    4: "Kurva offset",
+    5: "Max framledning",
+    6: "Min framledning",
+    7: "Max retur",
+    8: "Komfortläge",
+    9: "Semesterläge",
+    10: "Tidsstyrning",
+    11: "VV-relaterat",
+    12: "VV-relaterat",
+    13: "VV-relaterat",
+    14: "VV-relaterat",
+    15: "VV-relaterat",
+    16: "VV-relaterat",
+    17: "VV-relaterat",
+    18: "VV-relaterat",
+    19: "VV-relaterat"
+}
+
+# Parameter mappning för pg60_group2
+PG60_GROUP2_PARAMETERS = {
+    0: "Max kompressor Hz",
+    1: "Min kompressor Hz",
+    2: "Startfördröjning",
+    3: "Stopfördröjning",
+    4: "Max ström",
+    5: "Max effekt",
+    6: "Avfrostning start",
+    7: "Avfrostning stopp",
+    8: "Avfrostning max tid",
+    9: "Pump eftergång"
+}
+
+# Parameter mappning för pg60_group3
+PG60_GROUP3_PARAMETERS = {
+    0: "Modell-ID",
+    1: "Firmware major",
+    2: "Firmware minor",
+    3: "Maskintyp",
+    4: "Spänningsklass",
+    5: "Köldmedium",
+    6: "Sensor-kalibrering",
+    7: "Fabrik reset"
+}
+
+# Parameter mappning för pg60_group4
+PG60_GROUP4_PARAMETERS = {
+    0: "Logg-nivå",
+    1: "Testläge",
+    2: "IO-status",
+    3: "Intern state"
+}
+
+# Parameter mappning för pg60_status  
+PG60_STATUS_PARAMETERS = {
+    0: "Varmvatten temperatur",
+    1: "BTW temperatur", 
+    2: "BTW inlopp temperatur",
+    3: "BTW utlopp temperatur",
+    4: "Värme spole temperatur",
+    5: "Kyl spole temperatur",
+    6: "Avgås spole temperatur",
+    7: "Förångare temperatur",
+    8: "Omgivnings temperatur",
+    9: "Expansionsventil position",
+    10: "EVI inlopp temperatur",
+    11: "Solvatten temperatur",
+    12: "IPM temperatur",
+    13: "Kompressor frekvens",
+    14: "Kompressor ström",
+    15: "Kompressor typ",
+    16: "EVI utlopp temperatur",
+    17: "EVI ventil position",
+    18: "Lågt tryck",
+    19: "Högt tryck",
+    20: "Låg temperatur",
+    21: "Hög temperatur",
+    22: "Mark inlopp temperatur",
+    23: "Mark utlopp temperatur",
+    24: "Pump drifttimmar",
+    25: "Kompressor drifttimmar",
+    26: "BTW tillägg1 drifttimmar",
+    27: "BTW tillägg2 drifttimmar",
+    28: "Varmvatten tillägg drifttimmar",
+    29: "Pump driftcykler",
+    30: "Kompressor driftcykler",
+    31: "BTW tillägg1 driftcykler",
+    32: "BTW tillägg2 driftcykler",
+    33: "Varmvatten tillägg driftcykler",
+    34: "DX-pump drifttimmar",
+    35: "DX-pump driftcykler",
+    36: "Växelström",
+    37: "Växelspänning",
+    38: "Effekt",
+    39: "Värmekapacitet",
+    40: "COP",
+    41: "Vattenflöde",
+    42: "Värmezon 2 temperatur",
+    43: "Värmezon 3 temperatur",
+    44: "Värmezon 2 ventil",
+    45: "Värmezon 3 ventil",
+    46: "Frostskydds temperatur",
+    47: "Total utlopp vattentemperatur",
+    48: "Huvudversion"
+}
+
+def get_pg60_parameter_name(key):
+    """Hämta parameternamn för pg60 nycklar"""
+    import re
+    
+    # Hantera pg60_group1
+    match = re.match(r'pg60_group1_(\d+)', key)
+    if match:
+        index = int(match.group(1))
+        if index in PG60_GROUP1_PARAMETERS:
+            return f"({PG60_GROUP1_PARAMETERS[index]})"
+        elif 11 <= index <= 19:
+            return "(VV-relaterat)"
+        elif 20 <= index <= 59:
+            return "(Modellberoende)"
+    
+    # Hantera pg60_group2
+    match = re.match(r'pg60_group2_(\d+)', key)
+    if match:
+        index = int(match.group(1))
+        if index in PG60_GROUP2_PARAMETERS:
+            return f"({PG60_GROUP2_PARAMETERS[index]})"
+        elif 10 <= index <= 19:
+            return "(Säkerhetsgränser)"
+        elif 20 <= index <= 59:
+            return "(Service/OEM)"
+    
+    # Hantera pg60_group3
+    match = re.match(r'pg60_group3_(\d+)', key)
+    if match:
+        index = int(match.group(1))
+        if index in PG60_GROUP3_PARAMETERS:
+            return f"({PG60_GROUP3_PARAMETERS[index]})"
+        elif 8 <= index <= 59:
+            return "(Låsta värden)"
+    
+    # Hantera pg60_group4
+    match = re.match(r'pg60_group4_(\d+)', key)
+    if match:
+        index = int(match.group(1))
+        if index in PG60_GROUP4_PARAMETERS:
+            return f"({PG60_GROUP4_PARAMETERS[index]})"
+        elif 4 <= index <= 59:
+            return "(Debug / ej använda)"
+    
+    # Hantera pg60_status
+    match = re.match(r'pg60_status_(\d+)', key)
+    if match:
+        index = int(match.group(1))
+        if index in PG60_STATUS_PARAMETERS:
+            return f"({PG60_STATUS_PARAMETERS[index]})"
+        elif 21 <= index <= 29:
+            return "(Reserverad)"
+        elif 30 <= index <= 59:
+            return "(Modellberoende)"
+    
+    return ""
 
 def format_timestamp(timestamp_str):
     """Formattera tidsstämpel till läsbar form"""
@@ -492,8 +679,37 @@ def display_all_values(data, title="📋 Alla värden från API"):
         if items:
             print(f"\n{group_name}")
             print("-" * 60)
-            for key, formatted_val, formatted_time, val_type in sorted(items):
-                print(f"  {key:<25} = {formatted_val:<15} | {val_type:<8} | {formatted_time}")
+            
+            # Custom sorting för pg60 värden med numeriska suffix
+            def smart_sort_key(item):
+                key = item[0]  # Första elementet är nyckeln
+                
+                # Hantera pg60 keys med numeriska suffix
+                import re
+                if '_' in key and key.startswith('pg60_'):
+                    # Dela upp i prefix och numerisk del
+                    parts = key.split('_')
+                    if len(parts) >= 3 and parts[-1].isdigit():
+                        # Bygg ny nyckel med zero-padded nummer
+                        base_parts = '_'.join(parts[:-1])
+                        number = int(parts[-1])
+                        return f"{base_parts}_{number:02d}"  # Zero-pad till 2 siffror
+                
+                # Standard sortering för andra nycklar
+                return key
+            
+            # Sortera med custom key
+            for key, formatted_val, formatted_time, val_type in sorted(items, key=smart_sort_key):
+                # Lägg till parameternamn för pg60_group1 och pg60_group2
+                param_name = get_pg60_parameter_name(key)
+                if param_name:
+                    display_key = f"{key:<25} {param_name}"
+                else:
+                    display_key = f"{key:<25}"
+                # Debug: Visa vilka nycklar som får parameternamn
+                if key.startswith('pg60_group2') and '2_0' in key or '2_2' in key or '2_10' in key:
+                    print(f"DEBUG: {key} -> param_name='{param_name}'")
+                print(f"  {display_key} = {formatted_val:<15} | {val_type:<8} | {formatted_time}")
             total_values += len(items)
     
     print(f"\n{'='*80}")

@@ -1,0 +1,10 @@
+# Development requirements för Lunna Heat Pump integration
+requests>=2.25.0
+
+# För att undvika Home Assistant-installationsfel i utvecklingsmiljö
+# använder vi type stubs istället
+types-requests>=2.25.0
+
+# För testning (valfritt)
+pytest>=6.0.0
+pytest-asyncio>=0.14.0

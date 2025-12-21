@@ -1,0 +1,6 @@
+{
+    "python.analysis.ignore": ["**"],
+    "python.linting.enabled": false,
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.typeCheckingMode": "off"
+}
