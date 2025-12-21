@@ -34,15 +34,21 @@ try:
     print("✅ Imported sensor definitions from const.py")
 except ImportError as e:
     print(f"❌ Could not import from const.py: {e}")
-    # Fallback - basic sensor types
+    # Fallback - basic sensor types matching const.py structure
     SENSOR_TYPES = {
         "target_temp": {"key": "heat_settemp", "name": "Target Temperature", "unit": "°C"},
-        "l_pressure": {"key": "pg60_status_18", "name": "Low Pressure", "unit": ""},
-        "h_pressure": {"key": "pg60_status_19", "name": "High Pressure", "unit": ""},
+        "dhw_temp": {"key": "pg60_status_0", "name": "DHW Temperature", "unit": "°C"},
+        "btw_temp": {"key": "pg60_status_1", "name": "BTW Temperature", "unit": "°C"},
+        "l_pressure": {"key": "pg60_status_21", "name": "Low Pressure", "unit": "bar"},
+        "h_pressure": {"key": "pg60_status_22", "name": "High Pressure", "unit": "bar"},
+        "dc_voltage": {"key": "pg60_status_18", "name": "DC Voltage", "unit": "V"},
+        "ambient_temp": {"key": "pg60_status_8", "name": "Ambient Temperature", "unit": "°C"},
+        "comp_freq": {"key": "pg60_status_13", "name": "Compressor Frequency", "unit": "Hz"},
+        "power": {"key": "pg60_status_39", "name": "Power", "unit": "W"},
     }
     BINARY_SENSOR_TYPES = {"fault": {"key": "fault", "name": "Fault Status"}}
     SWITCH_TYPES = {"switch": {"key": "switch", "name": "Power"}}
-    SELECT_TYPES = {"mode": {"key": "mode", "name": "Work Mode"}}
+    SELECT_TYPES = {"work_mode": {"key": "mode", "name": "Work Mode"}}
     NUMBER_TYPES = {"heat_settemp": {"key": "heat_settemp", "name": "Target Temperature", "unit": "°C"}}
 
 # ===== FASTA TEST-VÄRDEN =====
@@ -87,48 +93,6 @@ REGIONS = {
 TOKEN_PATH = "/v1.0/token?grant_type=1"
 DEVICE_DATA_PATH = "/v2.0/cloud/thing/{device_id}/shadow/properties"
 DEFAULT_NAME = "Lunna Heat Pump"
-
-# Updated sensor types that match actual API response
-SENSOR_TYPES = {
-    # Direct mappable sensors from API
-    "target_temp": {"key": "heat_settemp", "name": "Target Temperature", "unit": "°C"},
-    "max_temp_setting": {"key": "heat_settempup", "name": "Max Temperature Setting", "unit": "°C"},
-    "min_temp_setting": {"key": "heat_settemplow", "name": "Min Temperature Setting", "unit": "°C"},
-    # Temperature sensors from decoded pg60_status data
-    "ambient_temp": {"key": "pg60_status_0", "name": "Ambient Temperature", "unit": "°C"},
-    "inlet_water_temp": {"key": "pg60_status_1", "name": "Inlet Water Temperature", "unit": "°C"},
-    "outlet_water_temp": {"key": "pg60_status_2", "name": "Outlet Water Temperature", "unit": "°C"},
-    "water_setpoint": {"key": "pg60_status_3", "name": "Water Setpoint", "unit": "°C"},
-    "temp_sensor_5": {"key": "pg60_status_5", "name": "Temperature Sensor 5", "unit": "°C"},
-    "temp_sensor_6": {"key": "pg60_status_6", "name": "Temperature Sensor 6", "unit": "°C"},
-    "temp_sensor_7": {"key": "pg60_status_7", "name": "Temperature Sensor 7", "unit": "°C"},
-    "temp_sensor_8": {"key": "pg60_status_8", "name": "Temperature Sensor 8", "unit": "°C"},
-    # Temperature sensors from decoded pg60_group1 data
-    "tank_temp": {"key": "pg60_group1_0", "name": "Tank Temperature", "unit": "°C"},
-    "group1_temp_3": {"key": "pg60_group1_3", "name": "Group1 Temperature 3", "unit": "°C"},
-    "high_temp": {"key": "pg60_group1_5", "name": "High Temperature", "unit": "°C"},
-    # Compressor frequency from pg60_status
-    "comp_freq": {"key": "pg60_status_9", "name": "Compressor Frequency", "unit": "Hz"},
-}
-
-BINARY_SENSOR_TYPES = {
-    "fault": {"key": "fault", "name": "Fault Status"},
-    "extra_fault": {"key": "extra_fault", "name": "Extra Fault Status"}
-}
-
-SWITCH_TYPES = {
-    "switch": {"key": "switch", "name": "Power"}
-}
-
-SELECT_TYPES = {
-    "mode": {"key": "mode", "name": "Work Mode", "options": ["heat", "cool", "auto"]}
-}
-
-NUMBER_TYPES = {
-    "heat_settemp": {"key": "heat_settemp", "name": "Target Temperature", "unit": "°C"},
-    "heat_settempup": {"key": "heat_settempup", "name": "Max Temperature Setting", "unit": "°C"},
-    "heat_settemplow": {"key": "heat_settemplow", "name": "Min Temperature Setting", "unit": "°C"}
-}
 
 class SimpleTuyaCoordinator:
     """Förenklad version av TuyaScaleDataUpdateCoordinator"""
@@ -233,10 +197,13 @@ class SimpleTuyaCoordinator:
                     index = i // 4
                     value = struct.unpack('>I', raw_data[i:i+4])[0]  # Big-endian
                     
-                    # Only include reasonable temperature/sensor values (0-500 range)
-                    if 0 <= value <= 500:
-                        key = f"{property_name}_{index}"
-                        decoded_values[key] = value
+                    # Convert to signed integer for negative temperature values
+                    if value > 2147483647:  # 2^31 - 1, indicates negative value in 32-bit signed
+                        value = value - 4294967296  # Convert from unsigned to signed (subtract 2^32)
+                    
+                    # Include all values without range restrictions
+                    key = f"{property_name}_{index}"
+                    decoded_values[key] = value
                         
             logger.debug(f"🔓 Decoded {property_name}: {decoded_values}")
             return decoded_values
@@ -478,7 +445,17 @@ PG60_GROUP2_PARAMETERS = {
     6: "Avfrostning start",
     7: "Avfrostning stopp",
     8: "Avfrostning max tid",
-    9: "Pump eftergång"
+    9: "Pump eftergång",
+    10: "Säkerhetsgränser",
+    11: "Säkerhetsgränser",
+    12: "Säkerhetsgränser",
+    13: "Säkerhetsgränser",
+    14: "Säkerhetsgränser",
+    15: "Säkerhetsgränser",
+    16: "Säkerhetsgränser",
+    17: "Säkerhetsgränser",
+    18: "Säkerhetsgränser",
+    19: "Säkerhetsgränser"
 }
 
 # Parameter mappning för pg60_group3
@@ -490,7 +467,20 @@ PG60_GROUP3_PARAMETERS = {
     4: "Spänningsklass",
     5: "Köldmedium",
     6: "Sensor-kalibrering",
-    7: "Fabrik reset"
+    7: "Fabrik reset",
+    8: "Låsta värden",
+    9: "Låsta värden",
+    10: "Låsta värden",
+    11: "Låsta värden",
+    12: "Låsta värden",
+    13: "Låsta värden",
+    14: "Låsta värden",
+    15: "Låsta värden",
+    16: "Låsta värden",
+    17: "Låsta värden",
+    18: "Låsta värden",
+    19: "Låsta värden",
+    20: "Låsta värden"
 }
 
 # Parameter mappning för pg60_group4
@@ -498,117 +488,92 @@ PG60_GROUP4_PARAMETERS = {
     0: "Logg-nivå",
     1: "Testläge",
     2: "IO-status",
-    3: "Intern state"
+    3: "Intern state",
+    4: "Debug / ej använda",
+    5: "Debug / ej använda",
+    6: "Debug / ej använda",
+    7: "Debug / ej använda",
+    8: "Debug / ej använda",
+    9: "Debug / ej använda",
+    10: "Debug / ej använda"
 }
 
-# Parameter mappning för pg60_status  
+# Parameter mappning för pg60_status - baserat på const.py och sv.json
 PG60_STATUS_PARAMETERS = {
-    0: "Varmvatten temperatur",
-    1: "BTW temperatur", 
-    2: "BTW inlopp temperatur",
-    3: "BTW utlopp temperatur",
-    4: "Värme spole temperatur",
-    5: "Kyl spole temperatur",
-    6: "Konvektor spole temperatur",
-    7: "Förångare temperatur",
-    8: "Omgivnings temperatur",
-    9: "Expansionsventil position",
-    10: "EVI inlopp temperatur",
-    11: "Solvatten temperatur",
-    12: "IPM temperatur",
-    13: "Kompressor frekvens",
-    14: "Kompressor ström",
-    15: "Kompressor typ",
-    16: "EVI utlopp temperatur",
-    17: "EVI ventil position",
-    18: "Lågt tryck",
-    19: "Högt tryck",
-    20: "Låg temperatur",
-    21: "Hög temperatur",
-    22: "Mark inlopp temperatur",
-    23: "Mark utlopp temperatur",
-    24: "Pump drifttimmar",
-    25: "Kompressor drifttimmar",
-    26: "BTW tillägg1 drifttimmar",
-    27: "BTW tillägg2 drifttimmar",
-    28: "Varmvatten tillägg drifttimmar",
-    29: "Pump driftcykler",
-    30: "Kompressor driftcykler",
-    31: "BTW tillägg1 driftcykler",
-    32: "BTW tillägg2 driftcykler",
-    33: "Varmvatten tillägg driftcykler",
-    34: "DX-pump drifttimmar",
-    35: "DX-pump driftcykler",
-    36: "Växelström",
-    37: "Växelspänning",
-    38: "Effekt",
-    39: "Värmekapacitet",
-    40: "COP",
-    41: "Vattenflöde",
-    42: "Värmezon 2 temperatur",
-    43: "Värmezon 3 temperatur",
-    44: "Värmezon 2 ventil",
-    45: "Värmezon 3 ventil",
-    46: "Frostskydds temperatur",
-    47: "Total utlopp vattentemperatur",
-    48: "Huvudversion"
+    0: "Varmvattentemperatur",
+    1: "Ackumulatortankens temperatur", 
+    2: "Ackumulatortankens inloppstemperatur",
+    3: "Ackumulatortankens utloppstemperatur",
+    4: "Kondensorns temperatur",
+    5: "Kylvärmeväxlarens temperatur",
+    6: "Förångarens utgående temperatur",
+    7: "Förångartemperatur",
+    8: "Utomhustemperatur",
+    9: "Expansionsventilens position",
+    10: "EVI inloppstemperatur",
+    11: "Solvärme vattentemperatur",
+    12: "IPM-temperatur",
+    13: "Kompressorfrekvens",
+    14: "Kompressorström",
+    15: "Kompressortyp",
+    16: "EVI utloppstemperatur",
+    17: "EVI-ventilens position",
+    18: "Likspänning (DC)",
+    19: "Likspänning (DC)", 
+    20: "Likspänning (DC)",
+    21: "Lågtryck",
+    22: "Högtryck",
+    23: "Låg temperatur (köldmedium)",
+    24: "Hög temperatur (köldmedium)",
+    25: "Köldbärare in (BT1)",
+    26: "Köldbärare ut (BT2)",
+    27: "Cirkulationspump drifttimmar",
+    28: "Kompressor drifttimmar",
+    29: "Tillskott steg 1 drifttimmar",
+    30: "Tillskott steg 2 drifttimmar",
+    31: "Varmvatten tillskott drifttimmar",
+    32: "Cirkulationspump startcykler",
+    33: "Kompressor startcykler",
+    34: "Tillskott steg 1 startcykler",
+    35: "Tillskott steg 2 startcykler",
+    36: "Varmvatten tillskott startcykler",
+    37: "Köldmediepump drifttimmar",
+    38: "Köldmediepump startcykler",
+    39: "Ström (AC)",
+    40: "Spänning (AC)",
+    41: "Aktuell effekt",
+    42: "Värmeeffekt",
+    43: "COP",
+    44: "Värmebärarflöde",
+    45: "Värmekrets 2 temperatur",
+    46: "Värmekrets 3 temperatur",
+    47: "Värmekrets 2 ventil",
+    48: "Värmekrets 3 ventil",
+    49: "Frostskyddstemperatur",
+    50: "Total utloppsvattentemperatur",
+    51: "Huvudversion (programvara)",
+    52: "Modellberoende", 
+    53: "Modellberoende",
+    54: "Modellberoende",
+    55: "Modellberoende",
+    56: "Modellberoende",
+    57: "Modellberoende",
+    58: "Modellberoende",
+    59: "Modellberoende"
 }
 
 def get_pg60_parameter_name(key):
-    """Hämta parameternamn för pg60 nycklar"""
+    """Hämta parameternamn för pg60 nycklar - endast pg60_status"""
     import re
     
-    # Hantera pg60_group1
-    match = re.match(r'pg60_group1_(\d+)', key)
-    if match:
-        index = int(match.group(1))
-        if index in PG60_GROUP1_PARAMETERS:
-            return f"({PG60_GROUP1_PARAMETERS[index]})"
-        elif 11 <= index <= 19:
-            return "(VV-relaterat)"
-        elif 20 <= index <= 59:
-            return "(Modellberoende)"
-    
-    # Hantera pg60_group2
-    match = re.match(r'pg60_group2_(\d+)', key)
-    if match:
-        index = int(match.group(1))
-        if index in PG60_GROUP2_PARAMETERS:
-            return f"({PG60_GROUP2_PARAMETERS[index]})"
-        elif 10 <= index <= 19:
-            return "(Säkerhetsgränser)"
-        elif 20 <= index <= 59:
-            return "(Service/OEM)"
-    
-    # Hantera pg60_group3
-    match = re.match(r'pg60_group3_(\d+)', key)
-    if match:
-        index = int(match.group(1))
-        if index in PG60_GROUP3_PARAMETERS:
-            return f"({PG60_GROUP3_PARAMETERS[index]})"
-        elif 8 <= index <= 59:
-            return "(Låsta värden)"
-    
-    # Hantera pg60_group4
-    match = re.match(r'pg60_group4_(\d+)', key)
-    if match:
-        index = int(match.group(1))
-        if index in PG60_GROUP4_PARAMETERS:
-            return f"({PG60_GROUP4_PARAMETERS[index]})"
-        elif 4 <= index <= 59:
-            return "(Debug / ej använda)"
-    
-    # Hantera pg60_status
+    # Hantera endast pg60_status - inga parameternamn för group1-4
     match = re.match(r'pg60_status_(\d+)', key)
     if match:
         index = int(match.group(1))
         if index in PG60_STATUS_PARAMETERS:
             return f"({PG60_STATUS_PARAMETERS[index]})"
-        elif 21 <= index <= 29:
-            return "(Reserverad)"
-        elif 30 <= index <= 59:
-            return "(Modellberoende)"
     
+    # Returnera tom sträng för alla andra (group1, group2, group3, group4)
     return ""
 
 def format_timestamp(timestamp_str):
@@ -700,16 +665,13 @@ def display_all_values(data, title="📋 Alla värden från API"):
             
             # Sortera med custom key
             for key, formatted_val, formatted_time, val_type in sorted(items, key=smart_sort_key):
-                # Lägg till parameternamn för pg60_group1 och pg60_group2
+                # Lägg till parameternamn endast för pg60_status
                 param_name = get_pg60_parameter_name(key)
                 if param_name:
-                    display_key = f"{key:<25} {param_name}"
+                    display_key = f"{key} {param_name}"
                 else:
-                    display_key = f"{key:<25}"
-                # Debug: Visa vilka nycklar som får parameternamn
-                if key.startswith('pg60_group2') and '2_0' in key or '2_2' in key or '2_10' in key:
-                    print(f"DEBUG: {key} -> param_name='{param_name}'")
-                print(f"  {display_key} = {formatted_val:<15} | {val_type:<8} | {formatted_time}")
+                    display_key = key
+                print(f"  {display_key:<50} {formatted_val}")
             total_values += len(items)
     
     print(f"\n{'='*80}")

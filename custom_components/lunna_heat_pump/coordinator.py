@@ -292,10 +292,13 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
                     index = i // 4
                     value = struct.unpack('>I', raw_data[i:i+4])[0]  # Big-endian
                     
-                    # Include reasonable sensor values for heat pump data
-                    if 0 <= value <= 65000:  # Include all reasonable values including high voltage/pressure
-                        key = f"{property_name}_{index}"
-                        decoded_values[key] = value
+                    # Convert to signed integer for negative temperature values
+                    if value > 2147483647:  # 2^31 - 1, indicates negative value in 32-bit signed
+                        value = value - 4294967296  # Convert from unsigned to signed (subtract 2^32)
+                    
+                    # Include all values without range restrictions
+                    key = f"{property_name}_{index}"
+                    decoded_values[key] = value
                         
             _LOGGER.debug(f"🔓 Decoded {property_name}: {decoded_values}")
             return decoded_values

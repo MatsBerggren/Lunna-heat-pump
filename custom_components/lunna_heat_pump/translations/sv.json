@@ -106,6 +106,12 @@
             "dc_voltage": {
                 "name": "Likspänning (DC)"
             },
+            "dc_voltage_a": {
+                "name": "Likspänning A (DC)"
+            },
+            "dc_voltage_b": {
+                "name": "Likspänning B (DC)"
+            },
             "l_pressure": {
                 "name": "Lågtryck"
             },

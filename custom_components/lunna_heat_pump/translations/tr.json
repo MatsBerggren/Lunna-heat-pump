@@ -105,8 +105,12 @@
             },
             "dc_voltage": {
                 "name": "DC Voltaj"
+            },            "dc_voltage_a": {
+                "name": "DC Voltajı A"
             },
-            "l_pressure": {
+            "dc_voltage_b": {
+                "name": "DC Voltajı B"
+            },            "l_pressure": {
                 "name": "Düşük Basınç"
             },
             "h_pressure": {

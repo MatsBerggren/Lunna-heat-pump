@@ -106,6 +106,12 @@
             "dc_voltage": {
                 "name": "DC Voltage"
             },
+            "dc_voltage_a": {
+                "name": "DC Voltage A"
+            },
+            "dc_voltage_b": {
+                "name": "DC Voltage B"
+            },
             "l_pressure": {
                 "name": "Low Pressure"
             },
