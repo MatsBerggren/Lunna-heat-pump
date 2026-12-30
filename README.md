@@ -81,7 +81,7 @@ The estimated energy consumption entity calculates energy from available AC volt
 
 ## Installation
 
-Version 2.7.3 requires Home Assistant 2023.3 or later for its background receiver API. Local monitoring and target-temperature control were verified on Home Assistant 2026.12.3; earlier versions have not been tested end to end.
+Version 2.7.4 requires Home Assistant 2023.3 or later for its background receiver API. Local monitoring and target-temperature control were verified on Home Assistant 2026.12.3; earlier versions have not been tested end to end.
 
 An original, generic heat-pump icon is bundled with the integration. Home Assistant 2026.3 and later can display this local brand image in the integration interface; older Home Assistant versions and the legacy HACS interface may still display a placeholder. This affects the icon only, not the integration's functionality or minimum Home Assistant version.
 
@@ -99,6 +99,21 @@ An original, generic heat-pump icon is bundled with the integration. Home Assist
 
 - Copy the `custom_components/lunna_heat_pump` directory from this repository into the `custom_components` directory of your Home Assistant configuration.
 - Restart Home Assistant.
+
+## Entity organization and defaults
+
+Version 2.7.4 organizes the entities on the heat pump's Home Assistant device page around everyday monitoring. The default selection prioritizes useful values from the supported air-to-water heat pumps, without removing optional entities for other installations.
+
+| Group | Typical entities |
+| --- | --- |
+| Everyday monitoring and controls | Heating setpoint, operating mode, power switch, buffer-water and inlet/outlet temperatures, outdoor temperature, compressor frequency and fault indicators. Actual controls still require the appropriate connection and control settings. |
+| Configuration | Adjustable settings such as the upper/lower heating setpoint limits and sampling frequency. Mute and holiday modes are optional because local support has not been verified. |
+| Diagnostics | Technical values such as compressor current, refrigerant temperatures and pressures, expansion valve, DC voltage, raw fan-speed indications, run hours and start counters. The three read-only Group1 setpoints also appear here because Home Assistant reserves the Configuration category for adjustable entities. Relevant working channels are enabled by default, but are grouped separately from the everyday sensors. |
+| Optional or unverified channels | Signals for equipment or sensors that may not be installed, including ground-source and solar circuits, additional zones, and unsupported or unverified electrical/thermal energy data. These are disabled by default. |
+
+The legacy estimated-energy entity is also disabled by default because its source data may not be available locally and the estimate is not a measured energy meter. Read-only copies of adjustable heating setpoints are disabled by default to avoid duplicate entities in the standard view. For energy monitoring, use a verified external electricity meter or independently validate the pump's electrical measurements before using them.
+
+No existing entity IDs or unique IDs have been changed or removed. The defaults apply to newly registered entities; existing Home Assistant installations retain their entity-registry preferences. To enable or disable an optional entity, open the heat pump's device page under **Settings > Devices & services**, select the entity, and change its enabled setting in the entity's settings. Enabling an optional entity does not guarantee that the corresponding datapoint or physical sensor is available on your model.
 
 ## Configuration
 

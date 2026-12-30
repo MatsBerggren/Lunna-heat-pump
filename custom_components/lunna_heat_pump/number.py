@@ -5,6 +5,7 @@ from typing import Any
 
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.exceptions import HomeAssistantError
@@ -58,6 +59,10 @@ class TuyaHeatpumpNumber(NumberEntity):
         self._attr_native_step = NUMBER_TYPES[number_type]['step']
         self._attr_has_entity_name = True
         self._attr_mode = NumberMode.BOX  # Box-läge istället för slider
+
+        # Setpoint bounds are configuration, unlike the everyday setpoint.
+        if number_type != "heat_settemp":
+            self._attr_entity_category = EntityCategory.CONFIG
         
         # Enhetsinfo
         self._attr_device_info = coordinator.device_info

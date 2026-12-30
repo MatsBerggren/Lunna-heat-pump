@@ -5,6 +5,7 @@ from typing import Any
 
 from homeassistant.components.select import SelectEntity
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.exceptions import HomeAssistantError
@@ -59,6 +60,10 @@ class TuyaHeatpumpSelect(SelectEntity):
         
         # Set options from SELECT_TYPES definition
         self._attr_options = SELECT_TYPES[select_type]['options']
+
+        # Sampling frequency is a configuration setting, not a daily control.
+        if select_type == "sample_fre_set":
+            self._attr_entity_category = EntityCategory.CONFIG
         
         # Enhetsinfo
         self._attr_device_info = coordinator.device_info

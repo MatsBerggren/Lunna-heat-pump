@@ -9,7 +9,7 @@ from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.util import dt as dt_util
 
-from .const import DOMAIN, SENSOR_TYPES, CONF_INCLUDE_ALL_PROPERTIES
+from .const import DOMAIN, SENSOR_TYPES, CONF_INCLUDE_ALL_PROPERTIES, PRIMARY_SENSOR_TYPES
 from .coordinator import TuyaScaleDataUpdateCoordinator
 
 _LOGGER = logging.getLogger(__name__)
@@ -87,6 +87,9 @@ class TuyaHeatpumpSensor(SensorEntity):
         self._attr_device_class = SENSOR_TYPES[sensor_type].get('device_class')
         self._attr_state_class = SENSOR_TYPES[sensor_type].get('state_class')
         self._attr_entity_registry_enabled_default = SENSOR_TYPES[sensor_type].get('enabled_default', True)
+        self._attr_entity_category = (
+            None if sensor_type in PRIMARY_SENSOR_TYPES else EntityCategory.DIAGNOSTIC
+        )
         self._attr_has_entity_name = True
         self._attr_device_info = coordinator.device_info
 
@@ -181,6 +184,9 @@ class TuyaEnergySensor(SensorEntity, RestoreEntity):
     _attr_state_class = "total_increasing"
     _attr_icon = "mdi:lightning-bolt"
     _attr_has_entity_name = True
+    # The legacy estimate depends on electrical telemetry which is not
+    # verified on LAN. Keep its unique ID and allow explicit opt-in.
+    _attr_entity_registry_enabled_default = False
 
     def __init__(self, coordinator: TuyaScaleDataUpdateCoordinator) -> None:
         """Initialize energy sensor."""

@@ -33,7 +33,7 @@ except ImportError:
         BAR: str = "bar"
 
 DOMAIN = "lunna_heat_pump"
-VERSION = "2.7.3"
+VERSION = "2.7.4"
 
 PLATFORMS: List[str] = [
     Platform.SENSOR,
@@ -102,7 +102,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:thermometer",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "max_temp_setting": {
         "key": "heat_settempup", 
@@ -496,7 +496,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:heating-coil",
         "device_class": "power",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "cop": {
         "key": "pg60_status_43",  # Index 43 = COP
@@ -556,7 +556,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:snowflake-alert",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "total_outlet_water_temperature": {
         "key": "pg60_status_50",  # Index 50 = Total outlet water temperature
@@ -565,7 +565,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "icon": "mdi:thermometer-water",
         "device_class": "temperature",
         "state_class": "measurement",
-        "enabled_default": True,
+        "enabled_default": False,
     },
     "main_ver": {
         "key": "pg60_status_51",  # Index 51 = Main Ver.
@@ -594,7 +594,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "unit": "°C",
         "icon": "mdi:thermometer",
         "device_class": "temperature",
-        "enabled_default": False,
+        "enabled_default": True,
     },
     "high_temp": {
         "key": "pg60_group1_5",  # Modbus 0x1048: Max. BTW T
@@ -602,9 +602,19 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "unit": "°C",
         "icon": "mdi:thermometer-chevron-up",
         "device_class": "temperature",
-        "enabled_default": False,
+        "enabled_default": True,
     }
 }
+
+# Keep the primary device view focused on day-to-day monitoring. Other
+# read-only values belong in diagnostics, not the CONFIG category (which
+# Home Assistant reserves for entities that can change device settings).
+# Optional primary measurements remain primary if a user enables them.
+PRIMARY_SENSOR_TYPES = frozenset({
+    "btw_temp", "btw_inlet_temp", "btw_outlet_temp", "ambient_temp", "comp_freq",
+    "dhw_temp", "heating_zone_2_temp", "heating_zone_3_temp",
+    "power", "heating_capacity", "cop", "water_flow",
+})
 
 # Binary Sensor Types - Updated for actual API response
 BINARY_SENSOR_TYPES = {

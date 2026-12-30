@@ -5,6 +5,7 @@ from typing import Any
 
 from homeassistant.components.binary_sensor import BinarySensorEntity
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.config_entries import ConfigEntry
 
@@ -109,6 +110,12 @@ class TuyaHeatpumpBinarySensor(BinarySensorEntity):
         
         self._attr_device_class = BINARY_SENSOR_TYPES[binary_sensor_type]['device_class']
         self._attr_has_entity_name = True
+
+        # Keep the primary fault visible alongside the always-on online status.
+        # DP199 supplies the extended fault bitmap, which is diagnostic data.
+        if binary_sensor_type != "fault":
+            self._attr_entity_category = EntityCategory.DIAGNOSTIC
+            self._attr_entity_registry_enabled_default = binary_sensor_type == "extra_fault"
         
         # Enhetsinfo
         self._attr_device_info = coordinator.device_info

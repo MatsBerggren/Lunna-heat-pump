@@ -5,6 +5,7 @@ from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.exceptions import HomeAssistantError
@@ -54,6 +55,12 @@ class TuyaHeatpumpSwitch(SwitchEntity):
         
         self._attr_icon = SWITCH_TYPES[switch_type].get('icon')
         self._attr_has_entity_name = True
+
+        # Power is an everyday control. The legacy mute and holiday switches
+        # have no verified local datapoints, so register them as opt-in settings.
+        if switch_type != "switch":
+            self._attr_entity_category = EntityCategory.CONFIG
+            self._attr_entity_registry_enabled_default = False
         
         # Enhetsinfo
         self._attr_device_info = coordinator.device_info
