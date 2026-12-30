@@ -7,12 +7,65 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.entity import EntityCategory
+from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 
-from .const import DOMAIN, SENSOR_TYPES, CONF_INCLUDE_ALL_PROPERTIES, PRIMARY_SENSOR_TYPES
+from .const import (
+    DOMAIN, SENSOR_TYPES, CONF_INCLUDE_ALL_PROPERTIES, PRIMARY_SENSOR_TYPES,
+    DEFAULT_INCLUDE_ALL_PROPERTIES,
+)
 from .coordinator import TuyaScaleDataUpdateCoordinator
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def _raw_property_code(unique_id: str, coordinator: TuyaScaleDataUpdateCoordinator) -> str | None:
+    """Recognize legacy raw sensor IDs, never a fixed sensor's ID."""
+    prefix = f"{coordinator.device_id}_"
+    if not unique_id.startswith(prefix):
+        return None
+    code = unique_id[len(prefix):]
+    # Fixed sensors use a device-name slug rather than the Tuya device ID.
+    # Their IDs could overlap if the user names the device after its ID.
+    if not code or code in SENSOR_TYPES or code in {"total_energy", "calculated_power"}:
+        return None
+    return code
+
+
+def _sync_raw_property_registry(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    coordinator: TuyaScaleDataUpdateCoordinator,
+    include_all: bool,
+) -> set[str]:
+    """Hide or restore only raw diagnostics belonging to this config entry.
+
+    Registry entries are deliberately kept so entity IDs and recorder history
+    remain intact. Never replace a user's own disabled setting. The operation
+    is idempotent on reload, including HA's delayed reload after enabling an
+    existing entity.
+    """
+    registry = er.async_get(hass)
+    known_codes = set()
+    for entry in er.async_entries_for_config_entry(registry, config_entry.entry_id):
+        if (
+            entry.platform != DOMAIN
+            or not entry.entity_id.startswith("sensor.")
+            or entry.entity_category != EntityCategory.DIAGNOSTIC
+        ):
+            continue
+        code = _raw_property_code(entry.unique_id, coordinator)
+        if code is None:
+            continue
+        known_codes.add(code)
+        if not include_all and entry.disabled_by is None:
+            registry.async_update_entity(
+                entry.entity_id, disabled_by=er.RegistryEntryDisabler.INTEGRATION
+            )
+        elif include_all and entry.disabled_by == er.RegistryEntryDisabler.INTEGRATION:
+            registry.async_update_entity(entry.entity_id, disabled_by=None)
+    return known_codes
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -21,6 +74,14 @@ async def async_setup_entry(
 ) -> None:
     """Set up Tuya Heatpump sensors from a config entry."""
     coordinator: TuyaScaleDataUpdateCoordinator = hass.data[DOMAIN][config_entry.entry_id]
+
+    include_all = config_entry.options.get(
+        CONF_INCLUDE_ALL_PROPERTIES,
+        config_entry.data.get(CONF_INCLUDE_ALL_PROPERTIES, DEFAULT_INCLUDE_ALL_PROPERTIES),
+    )
+    known_raw_codes = _sync_raw_property_registry(
+        hass, config_entry, coordinator, include_all
+    )
     
     sensors = []
     
@@ -52,11 +113,12 @@ async def async_setup_entry(
     # Lägg till total energy-sensorn separat
     sensors.append(TuyaEnergySensor(coordinator))
 
-    # Optional: expose ALL Tuya cloud properties as diagnostic sensors (can be noisy)
-    if config_entry.options.get(CONF_INCLUDE_ALL_PROPERTIES, False):
-        existing = set(SENSOR_TYPES.keys()) | {"calculated_power", "total_energy"}
-        for code, payload in (coordinator.data or {}).items():
-            if code in existing:
+    # Restore raw sensors already registered, even if a particular PG60
+    # report has not arrived yet, and include properties received this time.
+    if include_all:
+        raw_codes = known_raw_codes | set(coordinator.data or {})
+        for code in sorted(raw_codes):
+            if _raw_property_code(f"{coordinator.device_id}_{code}", coordinator) is None:
                 continue
             sensors.append(TuyaExtraPropertySensor(coordinator, code))
             _LOGGER.info("Adding extra property sensor: %s", code)

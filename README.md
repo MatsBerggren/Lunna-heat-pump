@@ -81,7 +81,7 @@ The estimated energy consumption entity calculates energy from available AC volt
 
 ## Installation
 
-Version 2.7.4 requires Home Assistant 2023.3 or later for its background receiver API. Local monitoring and target-temperature control were verified on Home Assistant 2026.12.3; earlier versions have not been tested end to end.
+Version 2.7.5 requires Home Assistant 2023.3 or later for its background receiver API. Local monitoring and target-temperature control were verified on Home Assistant 2026.12.3; earlier versions have not been tested end to end.
 
 An original, generic heat-pump icon is bundled with the integration. Home Assistant 2026.3 and later can display this local brand image in the integration interface; older Home Assistant versions and the legacy HACS interface may still display a placeholder. This affects the icon only, not the integration's functionality or minimum Home Assistant version.
 
@@ -114,6 +114,14 @@ Version 2.7.4 organizes the entities on the heat pump's Home Assistant device pa
 The legacy estimated-energy entity is also disabled by default because its source data may not be available locally and the estimate is not a measured energy meter. Read-only copies of adjustable heating setpoints are disabled by default to avoid duplicate entities in the standard view. For energy monitoring, use a verified external electricity meter or independently validate the pump's electrical measurements before using them.
 
 No existing entity IDs or unique IDs have been changed or removed. The defaults apply to newly registered entities; existing Home Assistant installations retain their entity-registry preferences. To enable or disable an optional entity, open the heat pump's device page under **Settings > Devices & services**, select the entity, and change its enabled setting in the entity's settings. Enabling an optional entity does not guarantee that the corresponding datapoint or physical sensor is available on your model.
+
+### Show or hide additional raw property diagnostics
+
+The **Expose all received properties** option in the integration's **Configure** screen is intended for troubleshooting and development. When enabled, it exposes additional raw property diagnostics alongside the predefined entities.
+
+Starting with version 2.7.5, turning the option off automatically disables the additional raw diagnostics, including ones registered during a previous session, so they no longer clutter the active device view. Turning it back on restores those diagnostics that the integration disabled. Raw diagnostics you explicitly disabled yourself remain disabled.
+
+This option does not change the predefined monitoring, configuration or diagnostic entities, and does not delete entity IDs, raw-property registry entries or historical data. Previously registered raw diagnostics can remain in the entity registry while disabled. Restoring a raw diagnostic does not guarantee a current value: only properties available from the selected connection and actually received from the pump can be displayed. In Local LAN mode, asynchronous PG60 properties may need to arrive again after a reload; the toggle does not force the pump to report a missing property or invent data.
 
 ## Configuration
 
