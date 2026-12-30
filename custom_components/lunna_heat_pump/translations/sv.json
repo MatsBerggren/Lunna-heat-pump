@@ -2,21 +2,50 @@
     "config": {
         "step": {
             "user": {
+                "title": "Konfigurera Lunna värmepump",
+                "description": "Välj hur Home Assistant ska ansluta till värmepumpen.",
+                "data": {
+                    "connection_mode": "Anslutningsläge"
+                }
+            },
+            "cloud": {
+                "title": "Tuya Cloud API",
+                "description": "Ange dina uppgifter för Tuya IoT Platform och välj din region.",
                 "data": {
                     "access_id": "Access ID",
                     "access_key": "Access Key",
                     "device_id": "Enhets-ID",
                     "region": "Region",
-                    "scan_interval": "Sensoruppdateringsintervall (minuter)"
+                    "scan_interval": "Sensoruppdateringsintervall (minuter)",
+                    "include_all_properties": "Visa alla mottagna egenskaper"
+                }
+            },
+            "local": {
+                "title": "Lokal nätverksanslutning",
+                "description": "Anslut direkt till värmepumpen med dess lokala nyckel. Tuya Developer Platform behövs inte för normal lokal drift.",
+                "data": {
+                    "host": "Värmepumpens IP-adress eller värdnamn",
+                    "device_id": "Enhets-ID",
+                    "local_key": "Lokal nyckel",
+                    "device_name": "Enhetsnamn",
+                    "protocol_version": "Tuya-protokollversion",
+                    "enable_local_control": "Aktivera lokala styrkommandon (experimentellt)",
+                    "scan_interval": "Sensoruppdateringsintervall (minuter)",
+                    "include_all_properties": "Visa alla mottagna egenskaper"
                 },
-                "description": "Ange dina Tuya IoT Platform-uppgifter och välj din region",
-                "title": "Lunna Värmepump Inställning"
+                "data_description": {
+                    "enable_local_control": "Låt detta vara inaktiverat tills lokal övervakning har verifierats på din enhet."
+                }
             }
         },
         "error": {
             "cannot_connect": "Kunde inte ansluta",
             "invalid_auth": "Ogiltig autentisering",
-            "unknown": "Oväntat fel"
+            "unknown": "Oväntat fel",
+            "host_required": "Ange värmepumpens IP-adress eller värdnamn",
+            "device_id_required": "Ange enhets-ID",
+            "invalid_local_key": "Den lokala nyckeln måste vara 16 byte",
+            "name_required": "Ange ett enhetsnamn"
         },
         "abort": {
             "already_configured": "Enheten är redan konfigurerad"
@@ -25,11 +54,42 @@
     "options": {
         "step": {
             "init": {
+                "title": "Konfigurera Lunna värmepump",
+                "description": "Välj anslutningsläge och uppdateringsinställningar. Den befintliga konfigurationen och entitets-ID:n behålls.",
                 "data": {
-                    "scan_interval": "Sensoruppdateringsintervall (minuter)"
+                    "connection_mode": "Anslutningsläge",
+                    "scan_interval": "Sensoruppdateringsintervall (minuter)",
+                    "include_all_properties": "Visa alla mottagna egenskaper"
+                }
+            },
+            "local": {
+                "title": "Lokala nätverksinställningar",
+                "description": "Lämna den lokala nyckeln tom för att behålla en sparad nyckel eller hämta den en gång via den befintliga fungerande molnanslutningen. Om den lokala anslutningen redan är aktiv börjar ändrade anslutningsinställningar gälla när integrationen laddas om.",
+                "data": {
+                    "host": "Värmepumpens IP-adress eller värdnamn",
+                    "local_key": "Lokal nyckel (valfri om den redan är sparad)",
+                    "protocol_version": "Tuya-protokollversion",
+                    "enable_local_control": "Aktivera lokala styrkommandon (experimentellt)"
                 },
-                "description": "Konfigurera sensoruppdateringsintervall",
-                "title": "Lunna Värmepump Konfiguration"
+                "data_description": {
+                    "enable_local_control": "Låt detta vara inaktiverat tills lokal övervakning har verifierats på din enhet."
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Kunde inte ansluta",
+            "invalid_auth": "Ogiltig autentisering",
+            "cloud_credentials_required": "Molnuppgifter är inte konfigurerade för den här enheten",
+            "host_required": "Ange värmepumpens IP-adress eller värdnamn",
+            "local_key_required": "Ange den lokala nyckeln. Den kunde inte hämtas från den befintliga molnanslutningen.",
+            "invalid_local_key": "Den lokala nyckeln måste vara 16 byte"
+        }
+    },
+    "selector": {
+        "connection_mode": {
+            "options": {
+                "cloud": "Tuya Cloud API",
+                "local": "Lokalt nätverk (LAN)"
             }
         }
     },

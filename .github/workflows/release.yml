@@ -66,5 +66,9 @@ jobs:
         1. Go to Settings → Devices & Services
         2. Click Add Integration
         3. Search for Lunna Heat Pump
-        4. Enter your Tuya IoT credentials" \
+        4. Choose Local network (recommended) or Tuya Cloud
+        5. For local setup, enter the device host, ID, local key and protocol version
+        6. Existing cloud installations can migrate under Configure while preserving their entities
+
+        Local control is optional and disabled by default. See the README for setup details and known limitations." \
           --generate-notes

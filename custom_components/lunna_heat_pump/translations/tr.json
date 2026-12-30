@@ -2,21 +2,50 @@
     "config": {
         "step": {
             "user": {
+                "title": "Lunna Isı Pompası Kurulumu",
+                "description": "Home Assistant'ın ısı pompasına nasıl bağlanacağını seçin.",
+                "data": {
+                    "connection_mode": "Bağlantı modu"
+                }
+            },
+            "cloud": {
+                "title": "Tuya Cloud API",
+                "description": "Tuya IoT Platform bilgilerinizi girin ve bölgenizi seçin.",
                 "data": {
                     "access_id": "Access ID",
                     "access_key": "Access Key",
                     "device_id": "Cihaz ID",
                     "region": "Bölge",
-                    "scan_interval": "Sensör Yenileme Süresi (dakika)"
+                    "scan_interval": "Sensör Yenileme Süresi (dakika)",
+                    "include_all_properties": "Alınan tüm özellikleri göster"
+                }
+            },
+            "local": {
+                "title": "Yerel Ağ Bağlantısı",
+                "description": "Yerel anahtarını kullanarak ısı pompasına doğrudan bağlanın. Normal yerel çalışma için Tuya Developer Platform gerekli değildir.",
+                "data": {
+                    "host": "Isı pompasının IP adresi veya ana bilgisayar adı",
+                    "device_id": "Cihaz ID",
+                    "local_key": "Yerel anahtar",
+                    "device_name": "Cihaz adı",
+                    "protocol_version": "Tuya protokolü sürümü",
+                    "enable_local_control": "Yerel kontrol komutlarını (deneysel) etkinleştir",
+                    "scan_interval": "Sensör Yenileme Süresi (dakika)",
+                    "include_all_properties": "Alınan tüm özellikleri göster"
                 },
-                "description": "Tuya IoT Platform bilgilerinizi girin ve bölgenizi seçin",
-                "title": "Lunna Isı Pompası Kurulumu"
+                "data_description": {
+                    "enable_local_control": "Cihazınızın yerel izlemesi doğrulanana kadar devre dışı bırakın."
+                }
             }
         },
         "error": {
             "cannot_connect": "Bağlantı başarısız",
             "invalid_auth": "Geçersiz kimlik doğrulama",
-            "unknown": "Beklenmeyen hata"
+            "unknown": "Beklenmeyen hata",
+            "host_required": "Isı pompasının IP adresini veya ana bilgisayar adını girin",
+            "device_id_required": "Cihaz ID'sini girin",
+            "invalid_local_key": "Yerel anahtar 16 bayt olmalıdır",
+            "name_required": "Cihaz adını girin"
         },
         "abort": {
             "already_configured": "Cihaz zaten yapılandırılmış"
@@ -25,11 +54,42 @@
     "options": {
         "step": {
             "init": {
+                "title": "Lunna Isı Pompası Yapılandırması",
+                "description": "Bağlantı modunu ve yenileme ayarlarını seçin. Mevcut yapılandırma ve varlık kimlikleri korunur.",
                 "data": {
-                    "scan_interval": "Sensör Yenileme Süresi (dakika)"
+                    "connection_mode": "Bağlantı modu",
+                    "scan_interval": "Sensör Yenileme Süresi (dakika)",
+                    "include_all_properties": "Alınan tüm özellikleri göster"
+                }
+            },
+            "local": {
+                "title": "Yerel Ağ Ayarları",
+                "description": "Kaydedilmiş anahtarı korumak veya mevcut çalışan bulut bağlantısıyla bir kez almak için yerel anahtarı boş bırakın. Yerel bağlantı zaten etkinse değişiklikler yapılandırma yeniden yüklendiğinde uygulanır.",
+                "data": {
+                    "host": "Isı pompasının IP adresi veya ana bilgisayar adı",
+                    "local_key": "Yerel anahtar (önceden kaydedilmişse isteğe bağlı)",
+                    "protocol_version": "Tuya protokolü sürümü",
+                    "enable_local_control": "Yerel kontrol komutlarını (deneysel) etkinleştir"
                 },
-                "description": "Sensör yenileme süresini ayarlayın",
-                "title": "Lunna Isı Pompası Yapılandırması"
+                "data_description": {
+                    "enable_local_control": "Cihazınızın yerel izlemesi doğrulanana kadar devre dışı bırakın."
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Bağlantı başarısız",
+            "invalid_auth": "Geçersiz kimlik doğrulama",
+            "cloud_credentials_required": "Bu kayıt için bulut kimlik bilgileri yapılandırılmamış",
+            "host_required": "Isı pompasının IP adresini veya ana bilgisayar adını girin",
+            "local_key_required": "Yerel anahtarı girin. Mevcut bulut bağlantısından alınamadı.",
+            "invalid_local_key": "Yerel anahtar 16 bayt olmalıdır"
+        }
+    },
+    "selector": {
+        "connection_mode": {
+            "options": {
+                "cloud": "Tuya Cloud API",
+                "local": "Yerel ağ (LAN)"
             }
         }
     },

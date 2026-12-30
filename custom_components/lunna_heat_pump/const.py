@@ -33,7 +33,7 @@ except ImportError:
         BAR: str = "bar"
 
 DOMAIN = "lunna_heat_pump"
-VERSION = "2.6.1"
+VERSION = "2.7.0"
 
 PLATFORMS: List[str] = [
     Platform.SENSOR,
@@ -53,6 +53,15 @@ CONF_ACCESS_ID = "access_id"
 CONF_ACCESS_KEY = "access_key"
 CONF_DEVICE_ID = "device_id"
 CONF_REGION = "region"
+CONF_CONNECTION_MODE = "connection_mode"
+CONNECTION_CLOUD = "cloud"
+CONNECTION_LOCAL = "local"
+CONF_HOST = "host"
+CONF_LOCAL_KEY = "local_key"
+CONF_PROTOCOL_VERSION = "protocol_version"
+CONF_DEVICE_NAME = "device_name"
+CONF_ENABLE_LOCAL_CONTROL = "enable_local_control"
+DEFAULT_PROTOCOL_VERSION = 3.5
 
 # API Region
 DEFAULT_REGION = "EU"

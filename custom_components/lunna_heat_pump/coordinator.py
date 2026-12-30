@@ -31,6 +31,15 @@ from .const import (
     CONF_ACCESS_KEY,
     CONF_DEVICE_ID,
     CONF_REGION,
+    CONF_CONNECTION_MODE,
+    CONNECTION_CLOUD,
+    CONNECTION_LOCAL,
+    CONF_HOST,
+    CONF_LOCAL_KEY,
+    CONF_PROTOCOL_VERSION,
+    CONF_DEVICE_NAME,
+    CONF_ENABLE_LOCAL_CONTROL,
+    DEFAULT_PROTOCOL_VERSION,
     ERROR_AUTH,
     ERROR_CONN,
     DEFAULT_NAME,
@@ -38,6 +47,7 @@ from .const import (
     DEFAULT_MODEL,
     DEFAULT_ICON,
 )
+from .local_client import DP_TO_CODE, LocalTuyaClient, LocalTuyaError
 
 _LOGGER = logging.getLogger(__name__)
 _LOGGER.info("🔧 LUNNA HEAT PUMP v%s COORDINATOR LOADED", VERSION)
@@ -73,18 +83,23 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
         
         _LOGGER.info("⏰ Scan interval: %s minutes", scan_interval.total_seconds() / 60)
 
+        def configured(key, default=None):
+            return config_entry.options.get(key, config_entry.data.get(key, default))
+
+        self.connection_mode = configured(CONF_CONNECTION_MODE, CONNECTION_CLOUD)
         super().__init__(
             hass,
             _LOGGER,
             name=DOMAIN,
-            update_interval=scan_interval,
+            # Local mode schedules its own periodic status reads; otherwise
+            # frequent push updates can indefinitely postpone the next poll.
+            update_interval=None if self.connection_mode == CONNECTION_LOCAL else scan_interval,
         )
-        
-        self.access_id = config_entry.data[CONF_ACCESS_ID]
-        self.access_key = config_entry.data[CONF_ACCESS_KEY]
+        self.access_id = config_entry.data.get(CONF_ACCESS_ID)
+        self.access_key = config_entry.data.get(CONF_ACCESS_KEY)
         self.device_id = config_entry.data[CONF_DEVICE_ID]
-        self.region = config_entry.data[CONF_REGION]
-        self.api_endpoint = REGIONS[self.region]
+        self.region = config_entry.data.get(CONF_REGION)
+        self.api_endpoint = REGIONS.get(self.region)
         self.access_token = None
         self.device_name = DEFAULT_NAME  # Standardvärde
         self.is_online = True  # Online-status - anta online från början
@@ -93,6 +108,21 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
         _LOGGER.info("🔑 Device ID: %s", self.device_id)
 
         # Enhetsinfo - tillfälligt
+        self.device_name = configured(CONF_DEVICE_NAME, self.device_name)
+        self.local_host = configured(CONF_HOST)
+        self.local_key = configured(CONF_LOCAL_KEY)
+        self.local_protocol = float(configured(CONF_PROTOCOL_VERSION, DEFAULT_PROTOCOL_VERSION))
+        self.local_controls_enabled = configured(CONF_ENABLE_LOCAL_CONTROL, False)
+        self._local_client = None
+        self._local_lock = asyncio.Lock()
+        self._local_stop = asyncio.Event()
+        self._local_task = None
+        self._local_data = {}
+        self._last_pg60_status = None
+        self._local_poll_interval = scan_interval.total_seconds()
+        self._pg60_stale_seconds = max(180, 2 * scan_interval.total_seconds())
+        _LOGGER.info("Using %s connection", self.connection_mode)
+
         self.device_info = DeviceInfo(
             identifiers={(DOMAIN, self.device_id)},
             name=self.device_name,
@@ -105,6 +135,9 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
 
     async def get_device_info(self) -> dict:
         """Get device information from Tuya API."""
+        if self.connection_mode == CONNECTION_LOCAL:
+            # Keep the existing entity unique IDs (derived from the device name).
+            return {"name": self.device_name, "product_name": DEFAULT_MODEL}
         try:
             if not self.access_token:
                 await self._get_token()
@@ -220,6 +253,20 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
 
     async def send_command(self, code: str, value) -> bool:
         """Send command to device."""
+        if self.connection_mode == CONNECTION_LOCAL:
+            if not self.local_controls_enabled:
+                _LOGGER.warning("Local control is disabled; enable it in integration options")
+                return False
+            try:
+                result = await self._async_local_call("set_value", code, value)
+                if result:
+                    self._merge_local_dps(result)
+                    self.async_set_updated_data(dict(self._local_data))
+                await self.async_request_refresh()
+                return True
+            except LocalTuyaError as err:
+                _LOGGER.warning("Local command %s failed: %s", code, err)
+                return False
         try:
             if not self.access_token:
                 await self._get_token()
@@ -307,8 +354,161 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
             _LOGGER.warning(f"⚠️ Failed to decode {property_name}: {e}")
             return {}
 
+    async def _async_local_call(self, method, *args):
+        """Serialize TinyTuya socket operations and keep them off the event loop."""
+        async with self._local_lock:
+            if self._local_stop.is_set():
+                raise LocalTuyaError("Local connection is closing")
+            if self._local_client is None:
+                self._local_client = await self.hass.async_add_executor_job(
+                    LocalTuyaClient,
+                    self.device_id,
+                    self.local_host,
+                    self.local_key,
+                    self.local_protocol,
+                )
+            operation = getattr(self._local_client, method)
+            return await self.hass.async_add_executor_job(operation, *args)
+
+    def _merge_local_dps(self, dps):
+        """Merge a partial local report into the existing cloud-shaped data."""
+        timestamp = int(time.time() * 1000)
+        last_update = datetime.fromtimestamp(timestamp / 1000).strftime('%Y-%m-%d %H:%M:%S')
+        for dp_id, value in dps.items():
+            code = DP_TO_CODE.get(str(dp_id))
+            if code is None:
+                continue
+            if code.startswith("pg60_"):
+                value_type = "raw"
+            elif isinstance(value, bool):
+                value_type = "bool"
+            elif isinstance(value, int):
+                value_type = "value"
+            else:
+                value_type = "enum"
+            self._local_data[code] = {
+                "value": value, "timestamp": timestamp,
+                "type": value_type, "last_update": last_update,
+            }
+            if code.startswith("pg60_"):
+                # An invalid replacement must not leave the old decoded values
+                # looking current.
+                for existing in tuple(self._local_data):
+                    if existing.startswith(f"{code}_"):
+                        del self._local_data[existing]
+                if isinstance(value, str):
+                    decoded = self._decode_pg60_data(value, code)
+                    for decoded_key, decoded_value in decoded.items():
+                        self._local_data[decoded_key] = {
+                            "value": decoded_value, "timestamp": timestamp,
+                            "type": "decoded_temperature", "last_update": last_update,
+                        }
+                    if code == "pg60_status" and decoded:
+                        self._last_pg60_status = time.monotonic()
+
+    def _expire_stale_pg60(self):
+        """Do not present unchanged telemetry indefinitely if pushes stop."""
+        if self._last_pg60_status is None or (
+            time.monotonic() - self._last_pg60_status <= self._pg60_stale_seconds
+        ):
+            return False
+        for key in tuple(self._local_data):
+            if key == "pg60_status" or key.startswith("pg60_status_"):
+                del self._local_data[key]
+        self._last_pg60_status = None
+        _LOGGER.warning("No recent PG60 status report; telemetry is unknown until a new report arrives")
+        return True
+
+    async def _async_local_disconnect(self):
+        """Release a broken or closing connection and discard its cached values."""
+        async with self._local_lock:
+            client, self._local_client = self._local_client, None
+            if client is not None:
+                await self.hass.async_add_executor_job(client.close)
+        self._local_data.clear()
+        self._last_pg60_status = None
+        self.is_online = False
+
+    async def _async_local_status(self):
+        """Read ordinary datapoints without discarding earlier PG60 pushes."""
+        dps = await self._async_local_call("status")
+        self._merge_local_dps(dps)
+        self._expire_stale_pg60()
+        self.is_online = True
+        return dict(self._local_data)
+
+    async def _async_listen_local(self):
+        """Receive spontaneous reports and keep the Tuya session alive."""
+        last_heartbeat = time.monotonic()
+        last_status = last_heartbeat
+        retry_delay = 1
+        while not self._local_stop.is_set():
+            try:
+                if self._local_client is None:
+                    self.async_set_updated_data(await self._async_local_status())
+                    last_heartbeat = time.monotonic()
+                    last_status = last_heartbeat
+                if time.monotonic() - last_status >= self._local_poll_interval:
+                    self.async_set_updated_data(await self._async_local_status())
+                    last_status = time.monotonic()
+                    last_heartbeat = last_status
+                if time.monotonic() - last_heartbeat >= 12:
+                    dps = await self._async_local_call("heartbeat")
+                    last_heartbeat = time.monotonic()
+                else:
+                    dps = await self._async_local_call("receive")
+                if self._local_stop.is_set():
+                    break
+                if dps:
+                    self._merge_local_dps(dps)
+                    self.is_online = True
+                expired = self._expire_stale_pg60()
+                if dps or expired:
+                    self.async_set_updated_data(dict(self._local_data))
+                retry_delay = 1
+            except Exception as err:
+                if self._local_stop.is_set():
+                    break
+                await self._async_local_disconnect()
+                # Never expose a third-party exception, which may contain
+                # private device data, when reporting a connection failure.
+                reason = str(err) if isinstance(err, LocalTuyaError) else "Unexpected local receiver error"
+                self.async_set_update_error(UpdateFailed(reason))
+                try:
+                    await asyncio.wait_for(self._local_stop.wait(), timeout=retry_delay)
+                except asyncio.TimeoutError:
+                    pass
+                retry_delay = min(30, retry_delay * 2)
+
+    def async_start_local_listener(self):
+        """Start the background reader once the entry is set up."""
+        if self.connection_mode == CONNECTION_LOCAL and self._local_task is None:
+            self._local_task = self.hass.async_create_background_task(
+                self._async_listen_local(), f"{DOMAIN} local receiver"
+            )
+
+    async def async_close(self):
+        """Stop the listener before releasing the socket (also used by validation)."""
+        self._local_stop.set()
+        try:
+            if self._local_task is not None:
+                await self._local_task
+        except asyncio.CancelledError:
+            if self._local_task is None or not self._local_task.cancelled():
+                raise
+        finally:
+            self._local_task = None
+            if self._local_client is not None:
+                await self._async_local_disconnect()
+
     async def _async_update_data(self):
-        """Fetch data from Tuya API."""
+        """Fetch data using the configured connection."""
+        if self.connection_mode == CONNECTION_LOCAL:
+            try:
+                return await self._async_local_status()
+            except LocalTuyaError as err:
+                await self._async_local_disconnect()
+                raise UpdateFailed(str(err)) from err
         try:
             if not self.access_token:
                 await self._get_token()

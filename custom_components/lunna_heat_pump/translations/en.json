@@ -2,21 +2,50 @@
     "config": {
         "step": {
             "user": {
+                "title": "Lunna Heat Pump Setup",
+                "description": "Choose how Home Assistant should connect to the heat pump.",
+                "data": {
+                    "connection_mode": "Connection mode"
+                }
+            },
+            "cloud": {
+                "title": "Tuya Cloud API",
+                "description": "Enter your Tuya IoT Platform credentials and select your region.",
                 "data": {
                     "access_id": "Access ID",
                     "access_key": "Access Key",
                     "device_id": "Device ID",
                     "region": "Region",
-                    "scan_interval": "Sensor Refresh Interval (minutes)"
+                    "scan_interval": "Sensor Refresh Interval (minutes)",
+                    "include_all_properties": "Expose all received properties"
+                }
+            },
+            "local": {
+                "title": "Local Network Connection",
+                "description": "Connect directly to the heat pump using its local key. Tuya Developer Platform is not required for normal local operation.",
+                "data": {
+                    "host": "Heat pump IP address or hostname",
+                    "device_id": "Device ID",
+                    "local_key": "Local Key",
+                    "device_name": "Device name",
+                    "protocol_version": "Tuya protocol version",
+                    "enable_local_control": "Enable local control commands (experimental)",
+                    "scan_interval": "Sensor Refresh Interval (minutes)",
+                    "include_all_properties": "Expose all received properties"
                 },
-                "description": "Enter your Tuya IoT Platform credentials and select your region",
-                "title": "Lunna Heat Pump Setup"
+                "data_description": {
+                    "enable_local_control": "Leave disabled until local monitoring has been verified on your device."
+                }
             }
         },
         "error": {
             "cannot_connect": "Failed to connect",
             "invalid_auth": "Invalid authentication",
-            "unknown": "Unexpected error"
+            "unknown": "Unexpected error",
+            "host_required": "Enter the heat pump IP address or hostname",
+            "device_id_required": "Enter the device ID",
+            "invalid_local_key": "The local key must be 16 bytes",
+            "name_required": "Enter a device name"
         },
         "abort": {
             "already_configured": "Device is already configured"
@@ -25,11 +54,42 @@
     "options": {
         "step": {
             "init": {
+                "title": "Lunna Heat Pump Configuration",
+                "description": "Select the connection mode and update refresh settings. The existing config entry and entity IDs are retained.",
                 "data": {
-                    "scan_interval": "Sensor Refresh Interval (minutes)"
+                    "connection_mode": "Connection mode",
+                    "scan_interval": "Sensor Refresh Interval (minutes)",
+                    "include_all_properties": "Expose all received properties"
+                }
+            },
+            "local": {
+                "title": "Local Network Settings",
+                "description": "Leave the local key blank to retain the saved key or retrieve it once using the existing working cloud connection. When a local entry is already loaded, changed connection settings take effect on reload.",
+                "data": {
+                    "host": "Heat pump IP address or hostname",
+                    "local_key": "Local Key (optional if already saved)",
+                    "protocol_version": "Tuya protocol version",
+                    "enable_local_control": "Enable local control commands (experimental)"
                 },
-                "description": "Configure sensor refresh interval",
-                "title": "Lunna Heat Pump Configuration"
+                "data_description": {
+                    "enable_local_control": "Leave disabled until local monitoring has been verified on your device."
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "invalid_auth": "Invalid authentication",
+            "cloud_credentials_required": "Cloud credentials are not configured for this entry",
+            "host_required": "Enter the heat pump IP address or hostname",
+            "local_key_required": "Enter the local key. It could not be retrieved from the existing cloud connection.",
+            "invalid_local_key": "The local key must be 16 bytes"
+        }
+    },
+    "selector": {
+        "connection_mode": {
+            "options": {
+                "cloud": "Tuya Cloud API",
+                "local": "Local LAN"
             }
         }
     },

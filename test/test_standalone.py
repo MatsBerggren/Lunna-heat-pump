@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
 """
-Fristående test av Lunna Heat Pump integration
-Kör coordinator-logiken utan Home Assistant dependencies
+Standalone test of the Lunna Heat Pump integration.
 
-ANVÄNDNING:
-1. Dina credentials är redan konfigurerade nedan
-2. Kör: python test/test_standalone.py  
-3. Välj "1. Quick test" för snabb testning med fasta värden
+Run: python test/test_standalone.py
 
-ALTERNATIV:
-- Quick test: Använder fasta credentials automatiskt
-- Real API test: Låter dig mata in credentials manuellt  
-- Mock test: Kör med simulerad data
+Quick test reads the TUYA_ACCESS_ID, TUYA_ACCESS_KEY, TUYA_DEVICE_ID,
+and optional TUYA_REGION environment variables (EU by default).
+Real API test accepts credentials interactively with masked input.
+Mock test uses simulated data.
 """
 
 import asyncio
+from getpass import getpass
 import logging
 import time
 import hmac
@@ -51,26 +48,18 @@ except ImportError as e:
     SELECT_TYPES = {"work_mode": {"key": "mode", "name": "Work Mode"}}
     NUMBER_TYPES = {"heat_settemp": {"key": "heat_settemp", "name": "Target Temperature", "unit": "°C"}}
 
-# ===== FASTA TEST-VÄRDEN =====
-# ÄNDRA DESSA TILL DINA RIKTIGA VÄRDEN
-TEST_CONFIG = {
-    "access_id": "g74mt34aehe9s4pvuxvj",
-    "access_key": "ca16af18910e4617b85083ee5e967ee3", 
-    "device_id": "bf687f126e3950f592qxia",
-    "region": "EU"  # EU, US, CN, eller IN
-}
+# Read local credentials from the environment, never from tracked source code.
+ACCESS_ID = os.environ.get("TUYA_ACCESS_ID", "").strip()
+ACCESS_KEY = os.environ.get("TUYA_ACCESS_KEY", "").strip()
+DEVICE_ID = os.environ.get("TUYA_DEVICE_ID", "").strip()
+REGION = os.environ.get("TUYA_REGION", "EU").strip().upper()
 
-# Eller sätt dem direkt här för enkel testing:
-ACCESS_ID = "g74mt34aehe9s4pvuxvj"
-ACCESS_KEY = "ca16af18910e4617b85083ee5e967ee3"
-DEVICE_ID = "bf687f126e3950f592qxia" 
-REGION = "EU"
-
-# Sätt upp logging
+# Set up logging
 logging.basicConfig(
     level=logging.DEBUG,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
+logging.getLogger('urllib3').setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
 # Mock alla Home Assistant imports
@@ -176,7 +165,7 @@ class SimpleTuyaCoordinator:
             
             # För nu, använd bara default name
             self.device_name = f"{DEFAULT_NAME} ({self.device_id[:8]}...)"
-            logger.info(f"📱 Device name set: {self.device_name}")
+            logger.info("Device information initialized")
             
         except Exception as err:
             logger.error(f"❌ Error getting device info: {err}")
@@ -231,7 +220,7 @@ class SimpleTuyaCoordinator:
             }
             
             url = f"{self.api_endpoint}{path}"
-            logger.info(f"📡 Fetching data from: {url}")
+            logger.info("Fetching heat pump properties from Tuya API")
             
             response = requests.get(url, headers=headers, timeout=10)
             
@@ -683,26 +672,22 @@ async def test_real_api():
     print("\n🔥 LUNNA HEAT PUMP - Real API Test")
     print("=" * 60)
     
-    # Använd fasta värden eller låt användaren mata in
-    use_fixed_values = input("\nAnvänd fasta värden från TEST_CONFIG? (y/n): ").strip().lower() == 'y'
-    
-    if use_fixed_values:
+    # Use environment variables or enter credentials without echoing them.
+    use_environment = input("\nUse Tuya credentials from environment variables? (y/n): ").strip().lower() == "y"
+
+    if use_environment:
         access_id = ACCESS_ID
         access_key = ACCESS_KEY
         device_id = DEVICE_ID
         region = REGION
-        print(f"\n🔧 Använder fasta värden:")
-        print(f"  ACCESS_ID: {access_id[:8]}...")
-        print(f"  DEVICE_ID: {device_id}")
-        print(f"  REGION: {region}")
+        print(f"\nUsing environment credentials (region {region}).")
     else:
-        # Get credentials manually
-        print("\nMata in dina Tuya credentials:")
-        access_id = input("ACCESS_ID: ").strip()
-        access_key = input("ACCESS_KEY: ").strip()  
-        device_id = input("DEVICE_ID: ").strip()
-        region = input("REGION (EU/US/CN/IN): ").strip()
-    
+        print("\nEnter Tuya credentials:")
+        access_id = getpass("ACCESS_ID: ").strip()
+        access_key = getpass("ACCESS_KEY: ").strip()
+        device_id = getpass("DEVICE_ID: ").strip()
+        region = (input("REGION (EU/US/CN/IN, default EU): ").strip() or "EU").upper()
+
     if not all([access_id, access_key, device_id, region]):
         print("❌ All credentials are required!")
         return
@@ -808,24 +793,17 @@ def test_mock_data():
     simulate_sensor_values(mock_data)
 
 async def quick_test():
-    """Snabb test med fasta credentials - perfekt för utveckling"""
-    print("\n⚡ LUNNA HEAT PUMP - Quick Test (Fixed Credentials)")
+    """Quick test using credentials provided through environment variables."""
+    print("\nLUNNA HEAT PUMP - Quick Test (Environment Credentials)")
     print("=" * 60)
-    
-    # Kontrollera att credentials är satta
-    if ACCESS_ID == "ditt_access_id_här":
-        print("❌ Du måste sätta dina riktiga credentials i TEST_CONFIG först!")
-        print("\n📝 Editera följande variabler längst upp i filen:")
-        print("ACCESS_ID = 'din_riktiga_access_id'")
-        print("ACCESS_KEY = 'din_riktiga_access_key'")
-        print("DEVICE_ID = 'din_riktiga_device_id'")
+
+    if not all([ACCESS_ID, ACCESS_KEY, DEVICE_ID, REGION]):
+        print("Set TUYA_ACCESS_ID, TUYA_ACCESS_KEY, and TUYA_DEVICE_ID first.")
+        print("TUYA_REGION is optional (EU by default). Alternatively, choose Real API test to enter credentials.")
         return
-    
-    print(f"🔧 Använder fasta credentials:")
-    print(f"  ACCESS_ID: {ACCESS_ID[:8]}...")
-    print(f"  DEVICE_ID: {DEVICE_ID}")
-    print(f"  REGION: {REGION}")
-    
+
+    print(f"Using environment credentials (region {REGION}).")
+
     try:
         # Create coordinator
         coordinator = SimpleTuyaCoordinator(ACCESS_ID, ACCESS_KEY, DEVICE_ID, REGION)
@@ -863,7 +841,7 @@ async def main():
     print("🚀 LUNNA HEAT PUMP - Standalone Integration Test")
     print("=" * 60)
     
-    choice = input("\nVälj test:\n1. Quick test (fasta credentials)\n2. Test med riktiga API credentials\n3. Test med mock data\n4. Alla tester\nVal (1-4): ").strip()
+    choice = input("\nVälj test:\n1. Quick test (environment credentials)\n2. Test med riktiga API credentials\n3. Test med mock data\n4. Alla tester\nVal (1-4): ").strip()
     
     if choice == '1':
         await quick_test()

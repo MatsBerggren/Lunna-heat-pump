@@ -15,7 +15,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Lunna Heat Pump from a config entry."""
     _LOGGER.info("🚀 Starting Lunna Heat Pump v%s integration setup...", VERSION)
     _LOGGER.info("Entry ID: %s", entry.entry_id)
-    _LOGGER.info("Entry data: %s", {k: "***" if "key" in k.lower() else v for k, v in entry.data.items()})
     
     coordinator = TuyaScaleDataUpdateCoordinator(hass, entry)
     _LOGGER.info("📡 Created coordinator")
@@ -25,6 +24,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await coordinator.get_device_info()
         _LOGGER.info("✅ Device info retrieved successfully")
     except Exception as e:
+        await coordinator.async_close()
         _LOGGER.error("❌ Failed to get device info: %s", e)
         return False
     
@@ -33,6 +33,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         _LOGGER.info("✅ First refresh completed successfully")
         _LOGGER.info("Data keys available: %s", list(coordinator.data.keys()) if coordinator.data else "No data")
     except Exception as e:
+        await coordinator.async_close()
         _LOGGER.error("❌ First refresh failed: %s", e)
         return False
     
@@ -40,7 +41,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     _LOGGER.info("📝 Coordinator stored in hass.data")
     
     # Setup all platforms
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    try:
+        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    except Exception:
+        await coordinator.async_close()
+        hass.data[DOMAIN].pop(entry.entry_id, None)
+        raise
+    coordinator.async_start_local_listener()
     _LOGGER.info("🔧 All platforms setup completed")
     
     entry.async_on_unload(entry.add_update_listener(async_update_options))
@@ -56,6 +63,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
-        hass.data[DOMAIN].pop(entry.entry_id)
+        coordinator = hass.data[DOMAIN].pop(entry.entry_id)
+        await coordinator.async_close()
 
     return unload_ok
