@@ -35,7 +35,6 @@ async def async_setup_entry(
 class TuyaHeatpumpSelect(SelectEntity):
     """Representation of a Tuya Heatpump Select."""
 
-    _attr_translation_key = "work_mode"  # DETTA ÄR MYCKET VIKTIGT!
     _attr_has_entity_name = True
 
     def __init__(
@@ -51,7 +50,11 @@ class TuyaHeatpumpSelect(SelectEntity):
         device_name_slug = coordinator.device_name.lower().replace(" ", "_").replace("-", "_")
         self._attr_unique_id = f"{device_name_slug}_{select_type}"
         
-        # Translation key är redan satt, name behövs inte
+        # Retain the existing work-mode key, and give the sampling frequency
+        # its own label instead of displaying it as another work-mode select.
+        self._attr_translation_key = (
+            "work_mode" if select_type == "mode" else "sample_frequency"
+        )
         self._attr_icon = SELECT_TYPES[select_type].get('icon')
         
         # Set options from SELECT_TYPES definition
@@ -94,11 +97,11 @@ class TuyaHeatpumpSelect(SelectEntity):
         else:
             _LOGGER.warning("❌ Failed to change %s to %s", self._select_type, option)
             
-            # Visa svenskt felmeddelande till användaren
+            # Report the actual setting without assuming why the write failed.
+            setting = "Driftläget" if self._select_type == "mode" else "Samplingsfrekvensen"
             raise HomeAssistantError(
-                f"Arbetsläget kunde inte ändras. "
-                f"Din värmepump tillåter inte att detta läge ändras via fjärrstyrning. " 
-                f"Ändra läget direkt på värmepumpen."
+                f"{setting} kunde inte ändras via Home Assistant. "
+                "Kontrollera inställningen direkt på värmepumpen."
             )
 
     @property

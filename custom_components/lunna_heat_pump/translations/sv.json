@@ -95,8 +95,11 @@
     },
     "entity": {
         "select": {
+            "sample_frequency": {
+                "name": "Samplingsfrekvens"
+            },
             "work_mode": {
-                "name": "Arbetsläge",
+                "name": "Driftläge",
                 "state": {
                     "cool": "Kylläge",
                     "heat": "Värmeläge", 
@@ -113,22 +116,22 @@
                 "name": "Varmvattentemperatur"
             },
             "btw_temp": {
-                "name": "Ackumulatortankens temperatur"
+                "name": "Buffertankens temperatur"
             },
             "btw_inlet_temp": {
-                "name": "Ackumulatortankens inloppstemperatur"
+                "name": "Värmevatten in (BTW)"
             },
             "btw_outlet_temp": {
-                "name": "Ackumulatortankens utloppstemperatur"
+                "name": "Värmevatten ut (BTW)"
             },
             "heating_coil_temp": {
-                "name": "Kondensorns temperatur"
+                "name": "Värmebatteriets temperatur"
             },
             "cooling_coil_temp": {
                 "name": "Kylvärmeväxlarens temperatur"
             },
             "exhaust_coil_temp": {
-                "name": "Förångarens utgående temperatur"
+                "name": "Utgående köldmedietemperatur (exhaust coil)"
             },
             "evap_temp": {
                 "name": "Förångartemperatur"
@@ -155,7 +158,7 @@
                 "name": "Kompressorström"
             },
             "comp_type": {
-                "name": "Kompressortyp"
+                "name": "Kompressortyp (kod)"
             },
             "evi_outlet_temp": {
                 "name": "EVI utloppstemperatur"
@@ -167,10 +170,10 @@
                 "name": "Likspänning (DC)"
             },
             "dc_voltage_a": {
-                "name": "Likspänning A (DC)"
+                "name": "Fläkt 1 hastighet (råvärde)"
             },
             "dc_voltage_b": {
-                "name": "Likspänning B (DC)"
+                "name": "Fläkt 2 hastighet (råvärde)"
             },
             "l_pressure": {
                 "name": "Lågtryck"
@@ -185,10 +188,10 @@
                 "name": "Hög temperatur (köldmedium)"
             },
             "ground_in_temp": {
-                "name": "Köldbärare in (BT1)"
+                "name": "Köldbärartemperatur in"
             },
             "ground_out_temp": {
-                "name": "Köldbärare ut (BT2)"
+                "name": "Köldbärartemperatur ut"
             },
             "pump_operation_hour": {
                 "name": "Cirkulationspump drifttimmar"
@@ -197,13 +200,13 @@
                 "name": "Kompressor drifttimmar"
             },
             "btw_add1operation_hour": {
-                "name": "Tillskott steg 1 drifttimmar"
+                "name": "Eltillskott värme steg 1 drifttimmar"
             },
             "btw_add2operation_hour": {
-                "name": "Tillskott steg 2 drifttimmar"
+                "name": "Eltillskott värme steg 2 drifttimmar"
             },
             "dhw_add_operation_hour": {
-                "name": "Varmvatten tillskott drifttimmar"
+                "name": "Eltillskott varmvatten drifttimmar"
             },
             "pump_operation_times": {
                 "name": "Cirkulationspump startcykler"
@@ -212,19 +215,19 @@
                 "name": "Kompressor startcykler"
             },
             "btw_add1operation_times": {
-                "name": "Tillskott steg 1 startcykler"
+                "name": "Eltillskott värme steg 1 startcykler"
             },
             "btw_add2operation_times": {
-                "name": "Tillskott steg 2 startcykler"
+                "name": "Eltillskott värme steg 2 startcykler"
             },
             "dhw_add_operation_times": {
-                "name": "Varmvatten tillskott startcykler"
+                "name": "Eltillskott varmvatten startcykler"
             },
             "dxpump_operation_hour": {
-                "name": "Köldmediepump drifttimmar"
+                "name": "Köldbärarpumpens drifttimmar"
             },
             "dxpump_operation_times": {
-                "name": "Köldmediepump startcykler"
+                "name": "Köldbärarpumpens startcykler"
             },
             "ac_current": {
                 "name": "Ström (AC)"
@@ -233,13 +236,13 @@
                 "name": "Spänning (AC)"
             },
             "ac_total_energy": {
-                "name": "Total energiförbrukning"
+                "name": "Beräknad elenergi"
             },
             "power": {
-                "name": "Aktuell effekt"
+                "name": "Elektrisk effekt"
             },
             "heating_capacity": {
-                "name": "Värmeeffekt"
+                "name": "Avgiven värmeeffekt"
             },
             "cop": {
                 "name": "COP"
@@ -254,28 +257,28 @@
                 "name": "Värmekrets 3 temperatur"
             },
             "heating_zone_2_valve": {
-                "name": "Värmekrets 2 ventil"
+                "name": "Värmekrets 2 temperaturgräns (råvärde)"
             },
             "heating_zone_3_valve": {
-                "name": "Värmekrets 3 ventil"
+                "name": "Värmekrets 3 temperaturgräns (råvärde)"
             },
             "antifreeze_temperature": {
                 "name": "Frostskyddstemperatur"
             },
             "total_outlet_water_temperature": {
-                "name": "Framledningstemperatur"
+                "name": "Gemensam framledningstemperatur"
             },
             "main_ver": {
-                "name": "Huvudversion (programvara)"
+                "name": "Huvudkortets versionsnummer"
             },
             "target_temp": {
-                "name": "Börvärde"
+                "name": "Börvärde värme"
             },
             "max_temp_setting": {
-                "name": "Max börvärde"
+                "name": "Övre gräns för värmebörvärde"
             },
             "min_temp_setting": {
-                "name": "Min börvärde"
+                "name": "Nedre gräns för värmebörvärde"
             },
             "tank_temp": {
                 "name": "Börvärde varmvatten"
@@ -326,13 +329,13 @@
         },
         "number": {
             "heat_settemp": {
-                "name": "Börvärde"
+                "name": "Börvärde värme"
             },
             "heat_settempup": {
-                "name": "Max börvärde"
+                "name": "Övre gräns för värmebörvärde"
             },
             "heat_settemplow": {
-                "name": "Min börvärde"
+                "name": "Nedre gräns för värmebörvärde"
             }
         }
     }

@@ -96,6 +96,90 @@
     },
     "entity": {
         "sensor": {
+            "target_temp": {
+                "name": "Heating Setpoint"
+            },
+            "max_temp_setting": {
+                "name": "Upper Heating Setpoint Limit"
+            },
+            "min_temp_setting": {
+                "name": "Lower Heating Setpoint Limit"
+            },
+            "btw_temp": {
+                "name": "Buffer Tank Water Temperature"
+            },
+            "btw_inlet_temp": {
+                "name": "Buffer Tank Water Inlet Temperature"
+            },
+            "btw_outlet_temp": {
+                "name": "Buffer Tank Water Outlet Temperature"
+            },
+            "exhaust_coil_temp": {
+                "name": "Exhaust Coil Temperature"
+            },
+            "heating_coil_temp": {
+                "name": "Heating Coil Temperature"
+            },
+            "ground_in_temp": {
+                "name": "Ground-Source Inlet Temperature"
+            },
+            "ground_out_temp": {
+                "name": "Ground-Source Outlet Temperature"
+            },
+            "dxpump_operation_hour": {
+                "name": "Ground-Source Pump Operating Hours"
+            },
+            "dxpump_operation_times": {
+                "name": "Ground-Source Pump Starts"
+            },
+            "main_ver": {
+                "name": "Mainboard Version"
+            },
+            "comp_type": {
+                "name": "Compressor Type (Code)"
+            },
+            "total_outlet_water_temperature": {
+                "name": "Total Outlet Water Temperature"
+            },
+            "ac_total_energy": {
+                "name": "Estimated Electrical Energy"
+            },
+            "power": {
+                "name": "Electrical Power"
+            },
+            "heating_capacity": {
+                "name": "Heating Output Power"
+            },
+            "btw_add1operation_hour": {
+                "name": "Heating Auxiliary Electric Heater 1 Operating Hours"
+            },
+            "btw_add2operation_hour": {
+                "name": "Heating Auxiliary Electric Heater 2 Operating Hours"
+            },
+            "dhw_add_operation_hour": {
+                "name": "DHW Auxiliary Electric Heater Operating Hours"
+            },
+            "btw_add1operation_times": {
+                "name": "Heating Auxiliary Electric Heater 1 Starts"
+            },
+            "btw_add2operation_times": {
+                "name": "Heating Auxiliary Electric Heater 2 Starts"
+            },
+            "dhw_add_operation_times": {
+                "name": "DHW Auxiliary Electric Heater Starts"
+            },
+            "dc_voltage_a": {
+                "name": "Fan 1 Speed (Raw)"
+            },
+            "dc_voltage_b": {
+                "name": "Fan 2 Speed (Raw)"
+            },
+            "heating_zone_2_valve": {
+                "name": "Heating Zone 2 Temperature Threshold (Raw)"
+            },
+            "heating_zone_3_valve": {
+                "name": "Heating Zone 3 Temperature Threshold (Raw)"
+            },
             "tank_temp": {
                 "name": "DHW Temperature Setpoint"
             },
@@ -106,7 +190,21 @@
                 "name": "Maximum BTW Temperature Setpoint"
             }
         },
+        "number": {
+            "heat_settemp": {
+                "name": "Heating Setpoint"
+            },
+            "heat_settempup": {
+                "name": "Upper Heating Setpoint Limit"
+            },
+            "heat_settemplow": {
+                "name": "Lower Heating Setpoint Limit"
+            }
+        },
         "select": {
+            "sample_frequency": {
+                "name": "Sample Frequency"
+            },
             "work_mode": {
                 "name": "Work Mode",
                 "state": {

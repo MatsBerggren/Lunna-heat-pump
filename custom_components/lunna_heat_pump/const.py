@@ -33,7 +33,7 @@ except ImportError:
         BAR: str = "bar"
 
 DOMAIN = "lunna_heat_pump"
-VERSION = "2.7.1"
+VERSION = "2.7.2"
 
 PLATFORMS: List[str] = [
     Platform.SENSOR,
@@ -97,7 +97,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     # Direct mappable sensors from API
     "target_temp": {
         "key": "heat_settemp",
-        "name": "Target Temperature",
+        "name": "Heating Setpoint",
         "unit": "°C",
         "icon": "mdi:thermometer",
         "device_class": "temperature",
@@ -106,7 +106,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "max_temp_setting": {
         "key": "heat_settempup", 
-        "name": "Max Temperature Setting",
+        "name": "Upper Heating Setpoint Limit",
         "unit": "°C",
         "icon": "mdi:thermometer-high",
         "device_class": "temperature",
@@ -115,7 +115,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "min_temp_setting": {
         "key": "heat_settemplow",
-        "name": "Min Temperature Setting", 
+        "name": "Lower Heating Setpoint Limit",
         "unit": "°C",
         "icon": "mdi:thermometer-low",
         "device_class": "temperature",
@@ -134,7 +134,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "btw_temp": {
         "key": "pg60_status_1",  # Index 1 = BTW temp
-        "name": "BTW Temperature", 
+        "name": "Buffer Tank Water Temperature",
         "unit": "°C",
         "icon": "mdi:thermometer-water",
         "device_class": "temperature",
@@ -143,7 +143,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "btw_inlet_temp": {
         "key": "pg60_status_2",  # Index 2 = BTW inlet temp  
-        "name": "BTW Inlet Temperature",
+        "name": "Buffer Tank Water Inlet Temperature",
         "unit": "°C",
         "icon": "mdi:pipe-in",
         "device_class": "temperature",
@@ -152,7 +152,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "btw_outlet_temp": {
         "key": "pg60_status_3",  # Index 3 = BTW outlet temp
-        "name": "BTW Outlet Temperature",
+        "name": "Buffer Tank Water Outlet Temperature",
         "unit": "°C",
         "icon": "mdi:pipe-out",
         "device_class": "temperature",
@@ -258,7 +258,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "comp_type": {
         "key": "pg60_status_15",  # Index 15 = Compressor type
-        "name": "Compressor Type", 
+        "name": "Compressor Type (Code)",
         "unit": "",  # No unit for compressor type (numeric identifier)
         "icon": "mdi:engine-outline",
         "state_class": "measurement",
@@ -290,22 +290,22 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "state_class": "measurement",
         "enabled_default": True,
     },
+    # Likely fan speed channels: Modbus lists Fan1/Fan2 and only one DC
+    # voltage register; both channels often drop to zero when the compressor
+    # stops while index 18 remains nonzero. Units are not verified.
+    # Preserve the original sensor keys and report the raw values unchanged.
     "dc_voltage_a": {
-        "key": "pg60_status_19",  # Index 19 = DC voltage A
-        "name": "DC Voltage A", 
-        "unit": "V",  
-        "icon": "mdi:lightning-bolt",
-        "device_class": "voltage",
-        "state_class": "measurement",
+        "key": "pg60_status_19",
+        "name": "Fan 1 Speed (Raw)",
+        "unit": None,
+        "icon": "mdi:fan",
         "enabled_default": True,
     },
     "dc_voltage_b": {
-        "key": "pg60_status_20",  # Index 20 = DC voltage B
-        "name": "DC Voltage B", 
-        "unit": "V",  
-        "icon": "mdi:lightning-bolt",
-        "device_class": "voltage",
-        "state_class": "measurement",
+        "key": "pg60_status_20",
+        "name": "Fan 2 Speed (Raw)",
+        "unit": None,
+        "icon": "mdi:fan",
         "enabled_default": True,
     },
     "l_pressure": {
@@ -344,7 +344,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "ground_in_temp": {
         "key": "pg60_status_25",  # Index 25 = Ground inlet temp
-        "name": "Ground Inlet Temperature", 
+        "name": "Ground-Source Inlet Temperature",
         "unit": "°C",
         "icon": "mdi:thermometer-earth",
         "device_class": "temperature",
@@ -353,7 +353,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "ground_out_temp": {
         "key": "pg60_status_26",  # Index 26 = Ground outlet temp
-        "name": "Ground Outlet Temperature", 
+        "name": "Ground-Source Outlet Temperature",
         "unit": "°C",
         "icon": "mdi:thermometer-earth",
         "device_class": "temperature",
@@ -380,7 +380,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "btw_add1operation_hour": {
         "key": "pg60_status_29",  # Index 29 = BTW add1 operation hour
-        "name": "BTW Add1 Operation Hours", 
+        "name": "Heating Auxiliary Electric Heater 1 Operating Hours",
         "unit": "h",
         "icon": "mdi:water-pump",
         "device_class": "duration",
@@ -389,7 +389,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "btw_add2operation_hour": {
         "key": "pg60_status_30",  # Index 30 = BTW add2 operation hour
-        "name": "BTW Add2 Operation Hours", 
+        "name": "Heating Auxiliary Electric Heater 2 Operating Hours",
         "unit": "h",
         "icon": "mdi:water-pump",
         "device_class": "duration",
@@ -398,7 +398,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "dhw_add_operation_hour": {
         "key": "pg60_status_31",  # Index 31 = DHW add operation hour
-        "name": "DHW Add Operation Hours", 
+        "name": "DHW Auxiliary Electric Heater Operating Hours",
         "unit": "h",
         "icon": "mdi:water-boiler",
         "device_class": "duration",
@@ -423,7 +423,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "btw_add1operation_times": {
         "key": "pg60_status_34",  # Index 34 = BTW add1 operation times
-        "name": "BTW Add1 Operation Cycles", 
+        "name": "Heating Auxiliary Electric Heater 1 Starts",
         "unit": "",
         "icon": "mdi:counter",
         "state_class": "total_increasing",
@@ -431,7 +431,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "btw_add2operation_times": {
         "key": "pg60_status_35",  # Index 35 = BTW add2 operation times
-        "name": "BTW Add2 Operation Cycles", 
+        "name": "Heating Auxiliary Electric Heater 2 Starts",
         "unit": "",
         "icon": "mdi:counter",
         "state_class": "total_increasing",
@@ -439,7 +439,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "dhw_add_operation_times": {
         "key": "pg60_status_36",  # Index 36 = DHW add operation times
-        "name": "DHW Add Operation Cycles", 
+        "name": "DHW Auxiliary Electric Heater Starts",
         "unit": "",
         "icon": "mdi:counter",
         "state_class": "total_increasing",
@@ -447,7 +447,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "dxpump_operation_hour": {
         "key": "pg60_status_37",  # Index 37 = DX pump operation hour
-        "name": "DX Pump Operation Hours", 
+        "name": "Ground-Source Pump Operating Hours",
         "unit": "h",
         "icon": "mdi:pump-off",
         "device_class": "duration",
@@ -456,7 +456,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "dxpump_operation_times": {
         "key": "pg60_status_38",  # Index 38 = DX pump operation times
-        "name": "DX Pump Operation Cycles", 
+        "name": "Ground-Source Pump Starts",
         "unit": "",
         "icon": "mdi:counter",
         "state_class": "total_increasing",
@@ -482,7 +482,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "power": {
         "key": "pg60_status_41",  # Index 41 = Power
-        "name": "Power", 
+        "name": "Electrical Power",
         "unit": "W",
         "icon": "mdi:flash",
         "device_class": "power",
@@ -491,7 +491,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "heating_capacity": {
         "key": "pg60_status_42",  # Index 42 = Heating capacity
-        "name": "Heating Capacity", 
+        "name": "Heating Output Power",
         "unit": "W",
         "icon": "mdi:heating-coil",
         "device_class": "power",
@@ -532,20 +532,21 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "state_class": "measurement",
         "enabled_default": False,
     },
+    # The adjacent sequence matches Modbus 0x002C-0x0030, including zone
+    # temperature thresholds. Identity is likely, but PG60 scaling is not
+    # verified; expose raw values without units or measurement statistics.
     "heating_zone_2_valve": {
-        "key": "pg60_status_47",  # Index 47 = Heating zone 2 valve
-        "name": "Heating Zone 2 Valve", 
-        "unit": "%",
-        "icon": "mdi:valve",
-        "state_class": "measurement",
+        "key": "pg60_status_47",
+        "name": "Heating Zone 2 Temperature Threshold (Raw)",
+        "unit": None,
+        "icon": "mdi:thermometer-lines",
         "enabled_default": False,
     },
     "heating_zone_3_valve": {
-        "key": "pg60_status_48",  # Index 48 = Heating zone 3 valve
-        "name": "Heating Zone 3 Valve", 
-        "unit": "%",
-        "icon": "mdi:valve",
-        "state_class": "measurement",
+        "key": "pg60_status_48",
+        "name": "Heating Zone 3 Temperature Threshold (Raw)",
+        "unit": None,
+        "icon": "mdi:thermometer-lines",
         "enabled_default": False,
     },
     "antifreeze_temperature": {
@@ -568,7 +569,7 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "main_ver": {
         "key": "pg60_status_51",  # Index 51 = Main Ver.
-        "name": "Main Version", 
+        "name": "Mainboard Version",
         "unit": "",
         "icon": "mdi:information-outline",
         "state_class": "measurement",
@@ -643,7 +644,7 @@ SWITCH_TYPES = {
 NUMBER_TYPES: Dict[str, Dict[str, Any]] = {
     "heat_settemp": {
         "key": "heat_settemp",
-        "name": "Target Temperature",
+        "name": "Heating Setpoint",
         "unit": "°C",
         "min": 10,
         "max": 60,
@@ -652,7 +653,7 @@ NUMBER_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "heat_settempup": {
         "key": "heat_settempup", 
-        "name": "Max Temperature Setting",
+        "name": "Upper Heating Setpoint Limit",
         "unit": "°C",
         "min": 10,
         "max": 80,
@@ -662,7 +663,7 @@ NUMBER_TYPES: Dict[str, Dict[str, Any]] = {
     },
     "heat_settemplow": {
         "key": "heat_settemplow",
-        "name": "Min Temperature Setting",
+        "name": "Lower Heating Setpoint Limit",
         "unit": "°C", 
         "min": 0,
         "max": 60,

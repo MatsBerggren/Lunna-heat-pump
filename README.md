@@ -54,6 +54,23 @@ All predefined entities remain registered. Live telemetry still depends on recei
 
 A local target-temperature change and return to the original setpoint have been verified on one Lunna heat pump. Other local control commands have not been independently verified on live hardware. Local control remains experimental and is optional, disabled by default, so local monitoring can be used without issuing control commands.
 
+### PG60 status interpretation and sensor names
+
+Version 2.7.2 corrects several sensor names based on Lunna's Modbus documentation and observed local telemetry. Existing entity IDs and unique IDs are preserved so dashboards and automations continue to refer to the same entities.
+
+| DP 119 index | Updated interpretation | Evidence and limitations |
+| --- | --- | --- |
+| 19, 20 | Fan 1 and Fan 2 speed (provisional) | Modbus registers `0x0011` and `0x0012` are Fan1/Fan2 speed, while `0x0013` is the only documented DC voltage. Live observations showed that index 18 remained nonzero while indices 19 and 20 dropped to zero when the compressor stopped. The fan interpretation is strongly supported, but no unit or scaling is documented. |
+| 47, 48 | Zone 2 and Zone 3 temperature thresholds (provisional) | DP 119 indices 39–49 correspond structurally to the sequence of Modbus registers `0x0026`–`0x0030`. Registers `0x002E` and `0x002F` describe the zone thresholds, rather than valve positions. The correspondence and LAN scaling have not been independently verified. |
+
+These four provisionally mapped entities expose the raw decoded numbers without a measurement unit, additional scaling or a measurement state class. They do not generate new Home Assistant long-term measurement statistics until their units and interpretation can be confirmed. Historical values and statistics are not converted or deleted by this update.
+
+The total outlet water temperature (index 50) may report `-50` when its sensor is not installed or active. This possible sentinel has not been independently confirmed, so version 2.7.2 does not filter or rescale the value.
+
+### Estimated energy consumption
+
+The estimated energy consumption entity calculates energy from available AC voltage and current data over time rather than reading a measured energy meter. In Local LAN mode, the required source values may be absent, leaving the estimate unchanged. An unchanged estimate therefore does not demonstrate that the heat pump is consuming no energy. Use an independently measured energy meter for accurate energy monitoring.
+
 ### Cloud prerequisites (only when using cloud mode)
 
 1. Log in to the [Tuya IoT Platform](https://iot.tuya.com/).
@@ -64,7 +81,7 @@ A local target-temperature change and return to the original setpoint have been 
 
 ## Installation
 
-Version 2.7.1 requires Home Assistant 2023.3 or later for its background receiver API. Local monitoring and target-temperature control were verified on Home Assistant 2026.12.3; earlier versions have not been tested end to end.
+Version 2.7.2 requires Home Assistant 2023.3 or later for its background receiver API. Local monitoring and target-temperature control were verified on Home Assistant 2026.12.3; earlier versions have not been tested end to end.
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MatsBerggren&repository=Lunna-heat-pump&category=integration)
 

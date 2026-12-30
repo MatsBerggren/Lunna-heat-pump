@@ -95,6 +95,9 @@
     },
     "entity": {
         "select": {
+            "sample_frequency": {
+                "name": "Sample Frequency"
+            },
             "work_mode": {
                 "name": "Work Mode",
                 "state": {
@@ -113,13 +116,13 @@
                 "name": "DHW Temperature"
             },
             "btw_temp": {
-                "name": "BTW Temperature"
+                "name": "Buffer Tank Water Temperature"
             },
             "btw_inlet_temp": {
-                "name": "BTW Inlet Temperature"
+                "name": "Buffer Tank Water Inlet Temperature"
             },
             "btw_outlet_temp": {
-                "name": "BTW Outlet Temperature"
+                "name": "Buffer Tank Water Outlet Temperature"
             },
             "heating_coil_temp": {
                 "name": "Heating Coil Temperature"
@@ -155,7 +158,7 @@
                 "name": "Compressor Current"
             },
             "comp_type": {
-                "name": "Compressor Type"
+                "name": "Compressor Type (Code)"
             },
             "evi_outlet_temp": {
                 "name": "EVI Outlet Temperature"
@@ -167,10 +170,10 @@
                 "name": "DC Voltage"
             },
             "dc_voltage_a": {
-                "name": "DC Voltage A"
+                "name": "Fan 1 Speed (Raw)"
             },
             "dc_voltage_b": {
-                "name": "DC Voltage B"
+                "name": "Fan 2 Speed (Raw)"
             },
             "l_pressure": {
                 "name": "Low Pressure"
@@ -185,10 +188,10 @@
                 "name": "High Temperature"
             },
             "ground_in_temp": {
-                "name": "Ground Inlet Temperature"
+                "name": "Ground-Source Inlet Temperature"
             },
             "ground_out_temp": {
-                "name": "Ground Outlet Temperature"
+                "name": "Ground-Source Outlet Temperature"
             },
             "pump_operation_hour": {
                 "name": "Pump Operation Hours"
@@ -197,13 +200,13 @@
                 "name": "Compressor Operation Hours"
             },
             "btw_add1operation_hour": {
-                "name": "BTW Add1 Operation Hours"
+                "name": "Heating Auxiliary Electric Heater 1 Operating Hours"
             },
             "btw_add2operation_hour": {
-                "name": "BTW Add2 Operation Hours"
+                "name": "Heating Auxiliary Electric Heater 2 Operating Hours"
             },
             "dhw_add_operation_hour": {
-                "name": "DHW Add Operation Hours"
+                "name": "DHW Auxiliary Electric Heater Operating Hours"
             },
             "pump_operation_times": {
                 "name": "Pump Operation Cycles"
@@ -212,19 +215,19 @@
                 "name": "Compressor Operation Cycles"
             },
             "btw_add1operation_times": {
-                "name": "BTW Add1 Operation Cycles"
+                "name": "Heating Auxiliary Electric Heater 1 Starts"
             },
             "btw_add2operation_times": {
-                "name": "BTW Add2 Operation Cycles"
+                "name": "Heating Auxiliary Electric Heater 2 Starts"
             },
             "dhw_add_operation_times": {
-                "name": "DHW Add Operation Cycles"
+                "name": "DHW Auxiliary Electric Heater Starts"
             },
             "dxpump_operation_hour": {
-                "name": "DX Pump Operation Hours"
+                "name": "Ground-Source Pump Operating Hours"
             },
             "dxpump_operation_times": {
-                "name": "DX Pump Operation Cycles"
+                "name": "Ground-Source Pump Starts"
             },
             "ac_current": {
                 "name": "AC Current"
@@ -233,13 +236,13 @@
                 "name": "AC Voltage"
             },
             "ac_total_energy": {
-                "name": "AC Total Energy"
+                "name": "Estimated Electrical Energy"
             },
             "power": {
-                "name": "Power"
+                "name": "Electrical Power"
             },
             "heating_capacity": {
-                "name": "Heating Capacity"
+                "name": "Heating Output Power"
             },
             "cop": {
                 "name": "COP"
@@ -254,10 +257,10 @@
                 "name": "Heating Zone 3 Temperature"
             },
             "heating_zone_2_valve": {
-                "name": "Heating Zone 2 Valve"
+                "name": "Heating Zone 2 Temperature Threshold (Raw)"
             },
             "heating_zone_3_valve": {
-                "name": "Heating Zone 3 Valve"
+                "name": "Heating Zone 3 Temperature Threshold (Raw)"
             },
             "antifreeze_temperature": {
                 "name": "Antifreeze Temperature"
@@ -266,16 +269,16 @@
                 "name": "Total Outlet Water Temperature"
             },
             "main_ver": {
-                "name": "Main Version"
+                "name": "Mainboard Version"
             },
             "target_temp": {
-                "name": "Target Temperature"
+                "name": "Heating Setpoint"
             },
             "max_temp_setting": {
-                "name": "Max Temperature Setting"
+                "name": "Upper Heating Setpoint Limit"
             },
             "min_temp_setting": {
-                "name": "Min Temperature Setting"
+                "name": "Lower Heating Setpoint Limit"
             },
             "tank_temp": {
                 "name": "DHW Temperature Setpoint"
@@ -326,13 +329,13 @@
         },
         "number": {
             "heat_settemp": {
-                "name": "Target Temperature"
+                "name": "Heating Setpoint"
             },
             "heat_settempup": {
-                "name": "Max Temperature Setting"
+                "name": "Upper Heating Setpoint Limit"
             },
             "heat_settemplow": {
-                "name": "Min Temperature Setting"
+                "name": "Lower Heating Setpoint Limit"
             }
         }
     }

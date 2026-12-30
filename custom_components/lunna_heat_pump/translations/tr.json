@@ -95,6 +95,9 @@
     },
     "entity": {
         "select": {
+            "sample_frequency": {
+                "name": "Örnekleme Sıklığı"
+            },
             "work_mode": {
                 "name": "Çalışma Modu",
                 "state": {
@@ -113,22 +116,22 @@
                 "name": "DHW Sıcaklığı"
             },
             "btw_temp": {
-                "name": "BTW Sıcaklığı"
+                "name": "Tampon Tankı Su Sıcaklığı"
             },
             "btw_inlet_temp": {
-                "name": "BTW Giriş Sıcaklığı"
+                "name": "Tampon Tankı Su Giriş Sıcaklığı"
             },
             "btw_outlet_temp": {
-                "name": "BTW Çıkış Sıcaklığı"
+                "name": "Tampon Tankı Su Çıkış Sıcaklığı"
             },
             "heating_coil_temp": {
-                "name": "Isıtma Bobini Sıcaklığı"
+                "name": "Isıtma Serpantini Sıcaklığı"
             },
             "cooling_coil_temp": {
                 "name": "Soğutma Bobini Sıcaklığı"
             },
             "exhaust_coil_temp": {
-                "name": "Egzoz Bobini Sıcaklığı"
+                "name": "Soğutucu Akışkan Çıkış Sıcaklığı (Exhaust Coil)"
             },
             "evap_temp": {
                 "name": "Evaporatör Sıcaklığı"
@@ -155,7 +158,7 @@
                 "name": "Kompresör Akımı"
             },
             "comp_type": {
-                "name": "Kompresör Tipi"
+                "name": "Kompresör Tipi (Kod)"
             },
             "evi_outlet_temp": {
                 "name": "EVI Çıkış Sıcaklığı"
@@ -166,10 +169,10 @@
             "dc_voltage": {
                 "name": "DC Voltaj"
             },            "dc_voltage_a": {
-                "name": "DC Voltajı A"
+                "name": "Fan 1 Hızı (Ham Değer)"
             },
             "dc_voltage_b": {
-                "name": "DC Voltajı B"
+                "name": "Fan 2 Hızı (Ham Değer)"
             },            "l_pressure": {
                 "name": "Düşük Basınç"
             },
@@ -183,10 +186,10 @@
                 "name": "Yüksek Sıcaklık"
             },
             "ground_in_temp": {
-                "name": "Toprak Giriş Sıcaklığı"
+                "name": "Toprak Kaynağı Giriş Sıcaklığı"
             },
             "ground_out_temp": {
-                "name": "Toprak Çıkış Sıcaklığı"
+                "name": "Toprak Kaynağı Çıkış Sıcaklığı"
             },
             "pump_operation_hour": {
                 "name": "Pompa Çalışma Saatleri"
@@ -195,13 +198,13 @@
                 "name": "Kompresör Çalışma Saatleri"
             },
             "btw_add1operation_hour": {
-                "name": "BTW Ek1 Çalışma Saatleri"
+                "name": "Isıtma Yardımcı Elektrikli Isıtıcısı 1 Çalışma Saatleri"
             },
             "btw_add2operation_hour": {
-                "name": "BTW Ek2 Çalışma Saatleri"
+                "name": "Isıtma Yardımcı Elektrikli Isıtıcısı 2 Çalışma Saatleri"
             },
             "dhw_add_operation_hour": {
-                "name": "DHW Ek Çalışma Saatleri"
+                "name": "Kullanım Sıcak Suyu Yardımcı Elektrikli Isıtıcısı Çalışma Saatleri"
             },
             "pump_operation_times": {
                 "name": "Pompa Çalışma Döngüleri"
@@ -210,19 +213,19 @@
                 "name": "Kompresör Çalışma Döngüleri"
             },
             "btw_add1operation_times": {
-                "name": "BTW Ek1 Çalışma Döngüleri"
+                "name": "Isıtma Yardımcı Elektrikli Isıtıcısı 1 Başlatma Sayısı"
             },
             "btw_add2operation_times": {
-                "name": "BTW Ek2 Çalışma Döngüleri"
+                "name": "Isıtma Yardımcı Elektrikli Isıtıcısı 2 Başlatma Sayısı"
             },
             "dhw_add_operation_times": {
-                "name": "DHW Ek Çalışma Döngüleri"
+                "name": "Kullanım Sıcak Suyu Yardımcı Elektrikli Isıtıcısı Başlatma Sayısı"
             },
             "dxpump_operation_hour": {
-                "name": "DX Pompa Çalışma Saatleri"
+                "name": "Toprak Kaynaklı Pompa Çalışma Saatleri"
             },
             "dxpump_operation_times": {
-                "name": "DX Pompa Çalışma Döngüleri"
+                "name": "Toprak Kaynaklı Pompa Başlatma Sayısı"
             },
             "ac_current": {
                 "name": "AC Akımı"
@@ -231,13 +234,13 @@
                 "name": "AC Gerilimi"
             },
             "ac_total_energy": {
-                "name": "AC Toplam Enerji"
+                "name": "Tahmini Elektrik Enerjisi"
             },
             "power": {
-                "name": "Güç"
+                "name": "Elektrik Gücü"
             },
             "heating_capacity": {
-                "name": "Isıtma Kapasitesi"
+                "name": "Isıtma Çıkış Gücü"
             },
             "cop": {
                 "name": "COP"
@@ -252,28 +255,28 @@
                 "name": "Isıtma Bölgesi 3 Sıcaklık"
             },
             "heating_zone_2_valve": {
-                "name": "Isıtma Bölgesi 2 Valfi"
+                "name": "Isıtma Bölgesi 2 Sıcaklık Eşiği (Ham Değer)"
             },
             "heating_zone_3_valve": {
-                "name": "Isıtma Bölgesi 3 Valfi"
+                "name": "Isıtma Bölgesi 3 Sıcaklık Eşiği (Ham Değer)"
             },
             "antifreeze_temperature": {
                 "name": "Antifriz Sıcaklığı"
             },
             "total_outlet_water_temperature": {
-                "name": "Toplam Çıkış Su Sıcaklığı"
+                "name": "Ortak Çıkış Suyu Sıcaklığı"
             },
             "main_ver": {
-                "name": "Ana Sürüm"
+                "name": "Ana Kart Sürüm Numarası"
             },
             "target_temp": {
-                "name": "Hedef Sıcaklık"
+                "name": "Isıtma Ayar Sıcaklığı"
             },
             "max_temp_setting": {
-                "name": "Maksimum Sıcaklık Ayarı"
+                "name": "Isıtma Ayar Sıcaklığı Üst Sınırı"
             },
             "min_temp_setting": {
-                "name": "Minimum Sıcaklık Ayarı"
+                "name": "Isıtma Ayar Sıcaklığı Alt Sınırı"
             },
             "tank_temp": {
                 "name": "Kullanım Sıcak Suyu Sıcaklık Ayarı"
@@ -324,13 +327,13 @@
         },
         "number": {
             "heat_settemp": {
-                "name": "Hedef Sıcaklık"
+                "name": "Isıtma Ayar Sıcaklığı"
             },
             "heat_settempup": {
-                "name": "Maksimum Sıcaklık Ayarı"
+                "name": "Isıtma Ayar Sıcaklığı Üst Sınırı"
             },
             "heat_settemplow": {
-                "name": "Minimum Sıcaklık Ayarı"
+                "name": "Isıtma Ayar Sıcaklığı Alt Sınırı"
             }
         }
     }
