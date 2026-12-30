@@ -55,7 +55,7 @@
         "step": {
             "init": {
                 "title": "Lunna Heat Pump Configuration",
-                "description": "Select the connection mode and update refresh settings. The existing config entry and entity IDs are retained.",
+                "description": "Saved LAN address: {lan_host}. Select the connection mode and refresh settings. Choose Local LAN and continue to view or change the heat pump IP address or hostname, Tuya protocol version, and local key. Leave the key field blank to keep the saved key. The existing config entry and entity IDs are retained.",
                 "data": {
                     "connection_mode": "Connection mode",
                     "scan_interval": "Sensor Refresh Interval (minutes)",

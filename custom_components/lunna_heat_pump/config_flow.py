@@ -251,6 +251,7 @@ class TuyaScaleOptionsFlow(config_entries.OptionsFlow):
                     ),
                 }
             ),
+            description_placeholders={"lan_host": self._stored(CONF_HOST) or "—"},
             errors=errors,
         )
 

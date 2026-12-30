@@ -55,7 +55,7 @@
         "step": {
             "init": {
                 "title": "Konfigurera Lunna värmepump",
-                "description": "Välj anslutningsläge och uppdateringsinställningar. Den befintliga konfigurationen och entitets-ID:n behålls.",
+                "description": "Sparad LAN-adress: {lan_host}. Välj anslutningsläge och uppdateringsinställningar. Välj Lokalt nätverk (LAN) och fortsätt för att visa eller ändra värmepumpens IP-adress eller värdnamn, Tuya-protokollversion och lokal nyckel. Lämna nyckelfältet tomt för att behålla den sparade nyckeln. Den befintliga konfigurationen och entitets-ID:n behålls.",
                 "data": {
                     "connection_mode": "Anslutningsläge",
                     "scan_interval": "Sensoruppdateringsintervall (minuter)",

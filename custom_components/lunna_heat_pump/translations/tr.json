@@ -55,7 +55,7 @@
         "step": {
             "init": {
                 "title": "Lunna Isı Pompası Yapılandırması",
-                "description": "Bağlantı modunu ve yenileme ayarlarını seçin. Mevcut yapılandırma ve varlık kimlikleri korunur.",
+                "description": "Kayıtlı yerel ağ adresi: {lan_host}. Bağlantı modunu ve yenileme ayarlarını seçin. Isı pompasının IP adresini veya ana bilgisayar adını, Tuya protokol sürümünü ve yerel anahtarı görüntülemek veya değiştirmek için Yerel ağ (LAN) seçeneğini seçip devam edin. Kayıtlı anahtarı korumak için yerel anahtar alanını boş bırakın. Mevcut yapılandırma ve varlık kimlikleri korunur.",
                 "data": {
                     "connection_mode": "Bağlantı modu",
                     "scan_interval": "Sensör Yenileme Süresi (dakika)",

@@ -23,7 +23,7 @@ The integration has only been tested with the listed brands. If your heat pump i
 - Obtain the device ID and local key. If you already have this integration configured with a working Tuya Cloud project or trial, the local key can be retrieved during migration. The Developer Platform is not needed for subsequent local operation.
 - Tuya protocol 3.5 has been verified against a Lunna heat pump using [TinyTuya](https://github.com/jasonacox/tinytuya).
 
-Keep the local key private and do not include it in diagnostics or bug reports.
+Keep the local key private and do not include it in diagnostics or bug reports. The integration does not hardcode your credentials: Home Assistant stores them in the config entry's data or options, which may also be included in Home Assistant configuration backups. Protect access to your configuration storage and backups.
 
 ### How local PG60 telemetry works
 
@@ -81,7 +81,9 @@ The estimated energy consumption entity calculates energy from available AC volt
 
 ## Installation
 
-Version 2.7.2 requires Home Assistant 2023.3 or later for its background receiver API. Local monitoring and target-temperature control were verified on Home Assistant 2026.12.3; earlier versions have not been tested end to end.
+Version 2.7.3 requires Home Assistant 2023.3 or later for its background receiver API. Local monitoring and target-temperature control were verified on Home Assistant 2026.12.3; earlier versions have not been tested end to end.
+
+An original, generic heat-pump icon is bundled with the integration. Home Assistant 2026.3 and later can display this local brand image in the integration interface; older Home Assistant versions and the legacy HACS interface may still display a placeholder. This affects the icon only, not the integration's functionality or minimum Home Assistant version.
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MatsBerggren&repository=Lunna-heat-pump&category=integration)
 
@@ -108,10 +110,18 @@ Version 2.7.2 requires Home Assistant 2023.3 or later for its background receive
 4. For **Local LAN**, enter the device name, device ID, IP address or hostname, local key and protocol version. Keep local control disabled until you are ready to verify it separately.
 5. For **Cloud**, enter the Tuya IoT Platform credentials, Device ID and region.
 
+### View or change saved Local LAN settings
+
+1. Open **Settings > Devices & services > Lunna Heat Pump** and choose **Configure**.
+2. The first form shows the saved LAN address, if one has been configured. Select **Local LAN** and continue to the second form, **Local Network Settings**.
+3. Here you can edit the heat pump's IP address or hostname, Tuya protocol version and optional local control setting.
+4. The local key is not displayed. Leave the masked key field blank to keep the previously saved key, or enter a new key if it needs to be replaced.
+5. Save the settings. An existing Local LAN connection applies changed settings when the config entry reloads; the entity IDs remain unchanged.
+
 ### Migrate an existing cloud installation to Local LAN
 
 1. Open **Settings > Devices & services > Lunna Heat Pump** and choose **Configure** to open its options.
-2. Select **Local LAN** and enter the heat pump's IP address or hostname and protocol version.
+2. Select **Local LAN** and continue to the second form. Enter the heat pump's IP address or hostname and protocol version.
 3. Enter the local key, or leave it empty to allow retrieval through the existing working cloud configuration while your trial or API access is still active.
 4. Keep local control disabled for the initial verification and save the options. Existing device and predefined entity IDs are retained when migrating the same installation.
 5. Allow time for the pump to send its first PG60 status update and verify that the expected readings are present.
