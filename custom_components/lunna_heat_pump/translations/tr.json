@@ -276,13 +276,13 @@
                 "name": "Minimum Sıcaklık Ayarı"
             },
             "tank_temp": {
-                "name": "Tank Sıcaklığı"
+                "name": "Kullanım Sıcak Suyu Sıcaklık Ayarı"
             },
             "group1_temp_3": {
-                "name": "Grup1 Sıcaklık 3"
+                "name": "Otomatik Mod Sıcaklık Ayarı"
             },
             "high_temp": {
-                "name": "Yüksek Sıcaklık"
+                "name": "Azami Isıtma Suyu Sıcaklık Ayarı (BTW)"
             }
         },
         "binary_sensor": {

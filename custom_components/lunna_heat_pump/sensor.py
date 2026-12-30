@@ -116,6 +116,21 @@ class TuyaHeatpumpSensor(SensorEntity):
         
         return value
 
+    @property
+    def extra_state_attributes(self) -> dict[str, bool | str] | None:
+        """Expose the provenance of the last authentic Group1 LAN report."""
+        data_key = SENSOR_TYPES[self._sensor_type]['key']
+        if not data_key.startswith("pg60_group1_") or not self.coordinator.data:
+            return None
+
+        payload = self.coordinator.data.get(data_key, {})
+        cached = payload.get("cached")
+        received_at = payload.get("received_at")
+        # Cloud Group1 payloads and missing data have no local cache metadata.
+        if type(cached) is bool and isinstance(received_at, str):
+            return {"cached": cached, "received_at": received_at}
+        return None
+
     def _calculate_power(self) -> float | None:
         """Effektberäkning: P = V × I"""
         if not self.coordinator.data:

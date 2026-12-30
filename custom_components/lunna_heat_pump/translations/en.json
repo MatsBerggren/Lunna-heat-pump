@@ -278,13 +278,13 @@
                 "name": "Min Temperature Setting"
             },
             "tank_temp": {
-                "name": "Tank Temperature"
+                "name": "DHW Temperature Setpoint"
             },
             "group1_temp_3": {
-                "name": "Group1 Temperature 3"
+                "name": "Auto Mode Temperature Setpoint"
             },
             "high_temp": {
-                "name": "High Temperature"
+                "name": "Maximum BTW Temperature Setpoint"
             }
         },
         "binary_sensor": {

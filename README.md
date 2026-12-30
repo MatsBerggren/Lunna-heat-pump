@@ -29,9 +29,28 @@ Keep the local key private and do not include it in diagnostics or bug reports.
 
 The pump sends `pg60_status` (DP 119) asynchronously over an open local connection. The integration keeps this connection open to receive the updates, so PG60 values may take time to appear after startup or reconnection. A simple status request may not contain these values.
 
-A live read-only test confirmed that DP 119 was received over the local network and decoded into 60 values. The test did not receive `pg60_group1`–`pg60_group4` (DPs 120–123). The existing sensor definitions use DP 119 for 52 decoded sensor mappings and DP 120 for three additional temperature sensors. The other three groups currently have no defined sensors.
+A live read-only test confirmed that DP 119 was received over the local network and decoded into 60 values. The ordinary status and refresh queries did not return the PG60 raw settings groups. A subsequent live test changed the heating target temperature and restored the original setpoint; the pump spontaneously sent `pg60_group1` (DP 120) in response.
 
-All predefined entities remain registered. Sensors whose datapoints have not been received will have no current value. In particular, the three group 1 temperatures may remain unknown in local mode.
+Unlike DP 119, DP 120 represents **settings**, not live temperature measurements. Two decoded Group 1 samples match the following consecutive settings in Lunna's Modbus register documentation. The heating setpoint was additionally confirmed by the live target-temperature test; these registers have not been independently queried over Modbus.
+
+| Group 1 index | Modbus register | Setting |
+| --- | --- | --- |
+| 0 | `0x1043` | Domestic hot water (DHW) set temperature |
+| 1 | `0x1044` | Heating set temperature |
+| 2 | `0x1045` | Cooling set temperature |
+| 3 | `0x1046` | Automatic mode set temperature |
+| 4 | `0x1047` | Initial buffer tank water (BTW) temperature |
+| 5 | `0x1048` | Maximum BTW temperature |
+| 6 | `0x1049` | DHW temperature differential |
+| 7 | `0x104A` | BTW temperature differential |
+| 8 | `0x104B` | Silent mode frequency |
+| 9 | `0x104C` | Silent mode fan speed |
+| 10 | `0x104D` | Silent mode start time |
+| 11 | `0x104E` | Silent mode stop time |
+
+The Group 1 entities display the last confirmed settings with their original update timestamp. In particular, the three existing temperature entities backed by indices 0, 3 and 5 represent the DHW, automatic mode and maximum BTW settings, respectively. The last received valid Group 1 data are cached locally and restored on restart, so an unchanged setting does not become unknown simply because the pump has not reported it again. A cached setting is not a new reading and may have changed on the pump since that last report. A fresh Local LAN installation without a cache must wait for the first authentic DP 120 report; no values are invented from other datapoints.
+
+All predefined entities remain registered. Live telemetry still depends on receiving fresh updates. Local retrieval and the complete mappings of `pg60_group2`-`pg60_group4` (DPs 121-123) remain unverified, and these groups currently have no defined sensors. The settings register mapping above does not imply that writing PG60 blocks or accessing Modbus directly is supported.
 
 A local target-temperature change and return to the original setpoint have been verified on one Lunna heat pump. Other local control commands have not been independently verified on live hardware. Local control remains experimental and is optional, disabled by default, so local monitoring can be used without issuing control commands.
 
@@ -45,7 +64,7 @@ A local target-temperature change and return to the original setpoint have been 
 
 ## Installation
 
-Version 2.7.0 requires Home Assistant 2023.3 or later for its background receiver API. Local monitoring and target-temperature control were verified on Home Assistant 2026.12.3; earlier versions have not been tested end to end.
+Version 2.7.1 requires Home Assistant 2023.3 or later for its background receiver API. Local monitoring and target-temperature control were verified on Home Assistant 2026.12.3; earlier versions have not been tested end to end.
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MatsBerggren&repository=Lunna-heat-pump&category=integration)
 

@@ -33,7 +33,7 @@ except ImportError:
         BAR: str = "bar"
 
 DOMAIN = "lunna_heat_pump"
-VERSION = "2.7.0"
+VERSION = "2.7.1"
 
 PLATFORMS: List[str] = [
     Platform.SENSOR,
@@ -575,32 +575,32 @@ SENSOR_TYPES: Dict[str, Dict[str, Any]] = {
         "enabled_default": False,
     },
     
-    # Temperature sensors from decoded pg60_group1 data  
+    # Configuration setpoints from decoded pg60_group1 data. The captured
+    # values match the documented Modbus 0x1043–0x104E sequence; the Modbus
+    # interpretation is provisional until verified by paired register reads.
+    # Keep the original sensor keys and unique IDs for existing installations.
     "tank_temp": {
-        "key": "pg60_group1_0",  # Index 0 = 56°C
-        "name": "Tank Temperature",
+        "key": "pg60_group1_0",  # Modbus 0x1043: DHW Set T
+        "name": "DHW Temperature Setpoint",
         "unit": "°C", 
         "icon": "mdi:water-thermometer",
         "device_class": "temperature",
-        "state_class": "measurement",
         "enabled_default": True,
     },
     "group1_temp_3": {
-        "key": "pg60_group1_3",  # Index 3 = 20°C
-        "name": "Group1 Temperature 3", 
+        "key": "pg60_group1_3",  # Modbus 0x1046: AUTO Set T
+        "name": "Auto Mode Temperature Setpoint",
         "unit": "°C",
         "icon": "mdi:thermometer",
         "device_class": "temperature",
-        "state_class": "measurement",
         "enabled_default": False,
     },
     "high_temp": {
-        "key": "pg60_group1_5",  # Index 5 = 45°C
-        "name": "High Temperature",
+        "key": "pg60_group1_5",  # Modbus 0x1048: Max. BTW T
+        "name": "Maximum BTW Temperature Setpoint",
         "unit": "°C",
         "icon": "mdi:thermometer-chevron-up",
         "device_class": "temperature",
-        "state_class": "measurement",
         "enabled_default": False,
     }
 }

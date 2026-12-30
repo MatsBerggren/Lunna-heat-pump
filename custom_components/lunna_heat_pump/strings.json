@@ -95,6 +95,17 @@
         }
     },
     "entity": {
+        "sensor": {
+            "tank_temp": {
+                "name": "DHW Temperature Setpoint"
+            },
+            "group1_temp_3": {
+                "name": "Auto Mode Temperature Setpoint"
+            },
+            "high_temp": {
+                "name": "Maximum BTW Temperature Setpoint"
+            }
+        },
         "select": {
             "work_mode": {
                 "name": "Work Mode",

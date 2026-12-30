@@ -7,7 +7,10 @@ import hashlib
 import requests
 import json
 import asyncio
-from datetime import datetime, timedelta
+import base64
+import binascii
+import struct
+from datetime import datetime, timedelta, timezone
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import (
@@ -119,6 +122,28 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
         self._local_task = None
         self._local_data = {}
         self._last_pg60_status = None
+        # Group1 is a configuration block, not live telemetry. Keep only the
+        # last valid LAN report, with its original receipt timestamp.
+        self._group1_record = None
+        self._group1_saved_record = None
+        self._group1_storage_lock = asyncio.Lock()
+        self._group1_storage_loaded = False
+        self._group1_save_retry_at = 0.0
+        self._group1_store = None
+        entry_id = getattr(config_entry, "entry_id", None)
+        if (
+            self.connection_mode == CONNECTION_LOCAL
+            and isinstance(entry_id, str)
+            and entry_id
+        ):
+            # Config-flow validation creates a temporary entry without an ID;
+            # it must never read or write another entry's saved parameters.
+            from homeassistant.helpers.storage import Store
+
+            self._group1_store = Store(
+                hass, 1, f"{DOMAIN}.{entry_id}.pg60_group1",
+                private=True, atomic_writes=True,
+            )
         self._local_poll_interval = scan_interval.total_seconds()
         self._pg60_stale_seconds = max(180, 2 * scan_interval.total_seconds())
         _LOGGER.info("Using %s connection", self.connection_mode)
@@ -260,7 +285,7 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
             try:
                 result = await self._async_local_call("set_value", code, value)
                 if result:
-                    self._merge_local_dps(result)
+                    await self._async_merge_local_dps(result)
                     self.async_set_updated_data(dict(self._local_data))
                 await self.async_request_refresh()
                 return True
@@ -370,6 +395,117 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
             operation = getattr(self._local_client, method)
             return await self.hass.async_add_executor_job(operation, *args)
 
+    @staticmethod
+    def _decode_group1(raw):
+        """Strictly validate the original base64 parameter block."""
+        # 12 documented 32-bit words minimum; 60 is the protocol maximum
+        # used by this integration (a historical Group1 report had 57).
+        if not isinstance(raw, str) or not 64 <= len(raw) <= 320:
+            return None
+        try:
+            decoded = base64.b64decode(raw, validate=True)
+        except (ValueError, binascii.Error):
+            return None
+        if not 48 <= len(decoded) <= 240 or len(decoded) % 4:
+            return None
+        return {
+            f"pg60_group1_{index}": value[0]
+            for index, value in enumerate(struct.iter_unpack(">i", decoded))
+        }
+
+    @staticmethod
+    def _valid_group1_timestamp(timestamp):
+        """Check a stored receipt timestamp without fabricating a new time."""
+        return (
+            type(timestamp) is int
+            and 0 < timestamp <= int(time.time() * 1000) + 300_000
+        )
+
+    def _apply_group1_record(self, record, *, cached):
+        """Expose a valid Group1 report, preserving receipt metadata."""
+        decoded = self._decode_group1(record["raw"])
+        if decoded is None:
+            return
+        timestamp = record["received_at_ms"]
+        last_update = datetime.fromtimestamp(timestamp / 1000).strftime('%Y-%m-%d %H:%M:%S')
+        received_at = datetime.fromtimestamp(timestamp / 1000, tz=timezone.utc).isoformat()
+        meta = {
+            "timestamp": timestamp,
+            "last_update": last_update,
+            "received_at": received_at,
+            "cached": cached,
+        }
+        for existing in tuple(self._local_data):
+            if existing == "pg60_group1" or existing.startswith("pg60_group1_"):
+                del self._local_data[existing]
+        self._local_data["pg60_group1"] = {
+            "value": record["raw"], "type": "raw", **meta,
+        }
+        for key, value in decoded.items():
+            self._local_data[key] = {
+                "value": value, "type": "decoded_temperature", **meta,
+            }
+
+    async def _async_restore_group1(self):
+        """Load persisted parameters once, never replacing a live report."""
+        if self._group1_store is None or self._group1_storage_loaded:
+            return
+        async with self._group1_storage_lock:
+            if self._group1_storage_loaded:
+                return
+            try:
+                record = await self._group1_store.async_load()
+            except Exception:
+                _LOGGER.warning("Could not load the saved local PG60 Group1 report")
+                record = None
+            self._group1_storage_loaded = True
+            # A local command or receive may have obtained fresh Group1 while
+            # the storage load was in flight. That value always wins.
+            if self._group1_record is not None or record is None:
+                return
+            if (
+                not isinstance(record, dict)
+                or record.get("device_id") != self.device_id
+                or not self._valid_group1_timestamp(record.get("received_at_ms"))
+                or self._decode_group1(record.get("raw")) is None
+            ):
+                _LOGGER.warning("Ignoring an invalid or mismatched saved PG60 Group1 report")
+                return
+            # Retain exactly the supported fields, not arbitrary stored data.
+            self._group1_record = self._group1_saved_record = {
+                "device_id": record["device_id"],
+                "raw": record["raw"],
+                "received_at_ms": record["received_at_ms"],
+            }
+            self._apply_group1_record(self._group1_record, cached=True)
+
+    async def _async_save_group1(self, *, force=False):
+        """Commit a genuine LAN report immediately using HA's async Store."""
+        if self._group1_store is None:
+            return
+        async with self._group1_storage_lock:
+            record = self._group1_record
+            if record is None or record is self._group1_saved_record:
+                return
+            if not force and time.monotonic() < self._group1_save_retry_at:
+                return
+            try:
+                # The record is replaced, never mutated, as new reports arrive.
+                await self._group1_store.async_save(record)
+            except Exception:
+                # Keep the valid in-memory report; retry later without failing
+                # the heat-pump connection or disclosing the stored payload.
+                self._group1_save_retry_at = time.monotonic() + 60
+                _LOGGER.warning("Could not save the local PG60 Group1 report")
+                return
+            self._group1_saved_record = record
+            self._group1_save_retry_at = 0.0
+
+    async def _async_merge_local_dps(self, dps):
+        """Merge received datapoints and persist the newest valid Group1."""
+        self._merge_local_dps(dps)
+        await self._async_save_group1()
+
     def _merge_local_dps(self, dps):
         """Merge a partial local report into the existing cloud-shaped data."""
         timestamp = int(time.time() * 1000)
@@ -377,6 +513,21 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
         for dp_id, value in dps.items():
             code = DP_TO_CODE.get(str(dp_id))
             if code is None:
+                continue
+            if code == "pg60_group1":
+                if self._decode_group1(value) is not None:
+                    self._group1_record = {
+                        "device_id": self.device_id,
+                        "raw": value,
+                        "received_at_ms": timestamp,
+                    }
+                    self._apply_group1_record(self._group1_record, cached=False)
+                else:
+                    # Do not let a corrupt report overwrite a genuine one or
+                    # give old values a new timestamp.
+                    if self._group1_record is not None:
+                        self._apply_group1_record(self._group1_record, cached=True)
+                    _LOGGER.warning("Ignoring an invalid local PG60 Group1 report")
                 continue
             if code.startswith("pg60_"):
                 value_type = "raw"
@@ -420,19 +571,22 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
         return True
 
     async def _async_local_disconnect(self):
-        """Release a broken or closing connection and discard its cached values."""
+        """Discard stale telemetry but keep last confirmed Group1 parameters."""
         async with self._local_lock:
             client, self._local_client = self._local_client, None
             if client is not None:
                 await self.hass.async_add_executor_job(client.close)
         self._local_data.clear()
+        if self._group1_record is not None:
+            self._apply_group1_record(self._group1_record, cached=True)
         self._last_pg60_status = None
         self.is_online = False
 
     async def _async_local_status(self):
         """Read ordinary datapoints without discarding earlier PG60 pushes."""
+        await self._async_restore_group1()
         dps = await self._async_local_call("status")
-        self._merge_local_dps(dps)
+        await self._async_merge_local_dps(dps)
         self._expire_stale_pg60()
         self.is_online = True
         return dict(self._local_data)
@@ -457,10 +611,13 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
                     last_heartbeat = time.monotonic()
                 else:
                     dps = await self._async_local_call("receive")
+                # Finish persisting a report already received from the LAN
+                # even if unload started while the socket read was pending.
+                if dps:
+                    await self._async_merge_local_dps(dps)
                 if self._local_stop.is_set():
                     break
                 if dps:
-                    self._merge_local_dps(dps)
                     self.is_online = True
                 expired = self._expire_stale_pg60()
                 if dps or expired:
@@ -498,8 +655,11 @@ class TuyaScaleDataUpdateCoordinator(DataUpdateCoordinator):
                 raise
         finally:
             self._local_task = None
-            if self._local_client is not None:
-                await self._async_local_disconnect()
+            try:
+                if self._local_client is not None:
+                    await self._async_local_disconnect()
+            finally:
+                await self._async_save_group1(force=True)
 
     async def _async_update_data(self):
         """Fetch data using the configured connection."""

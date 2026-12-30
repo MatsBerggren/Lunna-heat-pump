@@ -278,13 +278,13 @@
                 "name": "Min börvärde"
             },
             "tank_temp": {
-                "name": "Ackumulatortankens temperatur"
+                "name": "Börvärde varmvatten"
             },
             "group1_temp_3": {
-                "name": "Temperaturgivare 3 (grupp 1)"
+                "name": "Börvärde autoläge"
             },
             "high_temp": {
-                "name": "Hög temperatur"
+                "name": "Maximalt börvärde värmevatten (BTW)"
             }
         },
         "binary_sensor": {
